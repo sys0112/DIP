@@ -1,0 +1,28 @@
+<h4 mat-dialog-title>
+  <div role="toolbar" class="task-header fnt-wht">
+    <span>작업 선택</span>
+    <span class="fx-spacer"></span>
+    <button mat-icon-button class="task-exit-btn" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</h4>
+<div mat-dialog-content class="fnt-wht" style="display: flex; align-content: center; justify-content: center; flex-direction: column;">
+  <div style="display: flex; align-items: center; justify-content: center">
+    <mat-form-field appearance="fill" style="color: #dfdfdf; margin-left: 10px; margin-right: 10px; font-size: 12px;">
+      <mat-label style="color: #5f6368">선택해주세요</mat-label>
+      <mat-select #task [(value)]="selectTaskVal">
+        <mat-option *ngFor="let task of tasks" [value]="task.id" style="background-color: #5f6368; color: #dfdfdf">
+          {{task.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-icon-button style="margin-bottom: 13px; color: #5f6368" (click)="addTask()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  <div style="width: 100%; display: flex; align-content: center; justify-content: center; padding-bottom: 20px;">
+    <button mat-button style="color: #3567E0" (click)="addGeoData(task.value)"> 등록 </button>
+  </div>
+</div>

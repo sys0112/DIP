@@ -1,0 +1,24 @@
+<h4 mat-dialog-title>
+  <div role="toolbar" class="sign-in-header fnt-wht">
+    <span>로그인</span>
+    <span class="fx-spacer"></span>
+    <button mat-icon-button class="sign-in-exit-btn" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</h4>
+<div mat-dialog-content class="fnt-wht" style="display: flex; align-content: center; justify-content: center; flex-direction: column;">
+  <div style="display: flex; align-items: center; justify-content: center">
+    <app-alert></app-alert>
+    <form class="example-form">
+      <mat-form-field class="example-full-width">
+        <mat-label>식별 키</mat-label>
+        <input #key matInput [value]="keyVal">
+      </mat-form-field>
+    </form>
+  </div>
+  <div style="width: 100%; display: flex; align-content: center; justify-content: center; padding-bottom: 20px;">
+    <button mat-button style="color: #5f6368" (click)="signUp()"> 계정 만들기 </button>
+    <button mat-button style="color: #3567E0" (click)="signIn(key.value)"> 로그인 </button>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+/**
+http://mcg.mbitson.com/#!?mcgpalette0=%23ececec&themename=mcgtheme
+ */
+@use '@angular/material' as mat;
+/* For use in src/lib/core/theming/_palette.scss */
+$md-mcgpalette0: (
+  50 : #fdfdfd,
+  100 : #f9f9f9,
+  200 : #f6f6f6,
+  300 : #f2f2f2,
+  400 : #efefef,
+  500 : #ececec,
+  600 : #eaeaea,
+  700 : #e7e7e7,
+  800 : #e4e4e4,
+  900 : #dfdfdf,
+  A100 : #ffffff,
+  A200 : #ffffff,
+  A400 : #ffffff,
+  A700 : #ffffff,
+  contrast: (
+    50 : #000000,
+    100 : #000000,
+    200 : #000000,
+    300 : #000000,
+    400 : #000000,
+    500 : #000000,
+    600 : #000000,
+    700 : #000000,
+    800 : #000000,
+    900 : #000000,
+    A100 : #000000,
+    A200 : #000000,
+    A400 : #000000,
+    A700 : #000000,
+  )
+);
+
+
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+// TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
+//  The following line adds:
+//    1. Default typography styles for all components
+//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
+//  If you specify typography styles for the components you use elsewhere, you should delete this line.
+//  If you don't need the default component typographies but still want the hierarchy styles,
+//  you can delete this line and instead use:
+//    `@include mat.legacy-typography-hierarchy(mat.define-legacy-typography-config());`
+@include mat.all-legacy-component-typographies();
+@include mat.legacy-core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$corona-city-client-primary: mat.define-palette($md-mcgpalette0);
+$corona-city-client-accent: mat.define-palette($md-mcgpalette0, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$corona-city-client-warn: mat.define-palette($md-mcgpalette0);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$corona-city-client-theme: mat.define-light-theme((
+  color: (
+    primary: $corona-city-client-primary,
+    accent: $corona-city-client-accent,
+    warn: $corona-city-client-warn,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-legacy-component-themes($corona-city-client-theme);
+

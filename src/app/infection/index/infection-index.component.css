@@ -1,0 +1,113 @@
+.dft-font {
+  font-size: 11px;
+  color: #dfdfdf;
+}
+.mat-icon {
+  font-size: 21px;
+  font-weight: lighter;
+}
+
+.loca-info-mat-icon {
+  font-size: 19px;
+  font-weight: lighter;
+}
+.duration-select-box {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  margin: 7px 10px;
+}
+.mat-button-toggle-group {
+  height: 32px;
+  align-items: center;
+  border: none;
+}
+.mat-button-toggle {
+  background: rgba(250,250,250,0.8);
+}
+.mat-button-toggle-checked {
+  background: rgb(210,210,210);
+}
+.infection-box-wrap {
+  position: absolute;
+  z-index: 1;
+  left: 60px;
+  margin: 10px
+}
+.infection-box-sub1 {
+  background-color: rgba(250,250,250,0.8);
+  font-size: 15px;
+  border: 1px solid #E8EAED;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.infection-img {
+  width: 30px;
+}
+.info-box-wrap {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: 0;
+  margin: 80px 10px
+}
+.info-box {
+  width: 70px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: rgba(250,250,250,0.8);
+  color: black;
+  margin-bottom: 5px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.info-box-sub1 {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.info-box-sub2 {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.info-box-sub3 {
+  font-size: 6px;
+}
+
+.cfm-pat {
+  color: #E52C0C;
+}
+.udr-isp {
+  color: #EF8C0F;
+}
+.qutn {
+  color: #3567E0;
+}
+.dead {
+  color: #2B2B2B;
+}
+#cesiumContainer {
+  width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
+}
+.api-info-wrap {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: 50px;
+  bottom: 5px;
+}
+
+.legend-wrap {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: 15px;
+  bottom: 70px;
+}
+.api-info-wrap > div {
+  color: #dfdfdf;
+}

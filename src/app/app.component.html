@@ -1,0 +1,59 @@
+<!--<div><button (click)="run()">떡상 가즈아!</button></div>-->
+<!--<div><button (click)="hitgo()">히트맵 가즈아!</button></div>-->
+<mat-drawer-container style="display: flex; width: 100%; height: 100%" [hasBackdrop]="false">
+  <mat-drawer #drawer mode="over" class="sch-input-menu">
+    <app-all-menu *ngIf="menuType === 0"></app-all-menu>
+    <app-search-menu *ngIf="menuType === 1"></app-search-menu>
+    <app-move-anals-menu *ngIf="menuType === 2"></app-move-anals-menu>
+  </mat-drawer>
+  <mat-drawer-content style="display: flex; width: 100%">
+    <app-loca-info></app-loca-info>
+    <div class="menu">
+      <div class="menu-child">
+        <div>
+          <button mat-icon-button
+                  matTooltip="메뉴"
+                  [matTooltipPosition]="'right'"
+                  class="fnt-wht menu-icon md-button md-small" (click)="dispMenu(0, drawer)">
+            <mat-icon>menu</mat-icon>
+          </button>
+        </div>
+        <div>
+          <button mat-icon-button
+                  matTooltip="질병 도시"
+                  [matTooltipPosition]="'right'"
+                  class="fnt-wht menu-icon md-button md-small" routerLink="/corona" >
+            <mat-icon>blur_on</mat-icon>
+          </button>
+        </div>
+        <div>
+          <button mat-icon-button
+                  matTooltip="위치 검색"
+                  [matTooltipPosition]="'right'"
+                  class="fnt-wht menu-icon" (click)="dispMenu(1, drawer)">
+            <mat-icon>search</mat-icon>
+          </button>
+        </div>
+        <div>
+          <button mat-icon-button
+                  matTooltip="내위치"
+                  [matTooltipPosition]="'right'"
+                  class="fnt-wht menu-icon" (click)="flyToThis()">
+            <mat-icon>my_location</mat-icon>
+          </button>
+        </div>
+        <div>
+          <button mat-icon-button
+                  matTooltip="자료수집 현황"
+                  [matTooltipPosition]="'right'"
+                  class="fnt-wht menu-icon" routerLink="/dashboard">
+            <mat-icon>dashboard</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 9.03">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

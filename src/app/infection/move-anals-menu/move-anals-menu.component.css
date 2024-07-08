@@ -1,0 +1,39 @@
+.sch-input-menu-btn {
+  width: 35px;
+  height: 35px;
+}
+.sch-input-warp {
+  display: flex;
+  align-content: center;
+  justify-content: space-around;
+  height: 40px;
+  border: 1px solid #5f6368;
+  border-radius: 5px;
+  margin: 12px 10px 12px 10px;
+}
+.list-btn {
+  padding: 10px 20px 10px 20px; width: 100%; border-radius: 0px;
+}
+.list-btn-item {
+  display: flex; align-content: center;
+}
+
+.scroll-container {
+  max-height: 600px;
+  overflow-y: scroll;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 10px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: #303235;
+  border-radius: 10px;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+.scroll-container::-webkit-scrollbar-track {
+  background-color: grey;
+  border-radius: 10px;
+  box-shadow: inset 0px 0px 5px white;
+}
