@@ -8,10 +8,8 @@ export const environment = {
   //http://www.utic.go.kr/guide/utisRefCctv.do
   //policeAPIKey: 'vz77VQkmBqPEzvdCpgeZafTWPdZHd6kMB3mlhrzbBVLgdyGh6ApQHuhIu5S31ds'
   production: false,
-  vworldAPIKey: 'D3E172B5-6859-3C89-A447-0A8408BE14CB',
-  policeAPIKey: 'vz77VQkmBqPEzvdCpgeZafTWPdZHd6kMB3mlhrzbBVLgdyGh6ApQHuhIu5S31ds',
   server :  'http://203.245.2.252',
-  geoserver : 'http://203.245.2.252/geoserver',
+  geoserver : 'http://182.213.27.103:50005/geoserver',
   // server : 'http://localhost:4200',
   // geoserver : 'http://localhost:4200/geoserver',
   apiserver : 'http://203.245.2.252/api',
