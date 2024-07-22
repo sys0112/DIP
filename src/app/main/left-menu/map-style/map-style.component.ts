@@ -28,11 +28,6 @@ export class MapStyleComponent {
 
   constructor(private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService) {
-    $(() => {
-      $('.custom-h3').click(() => {
-        $('.list-check').slideToggle('fast');
-      });
-    });
   }
 
   changeLayer(layerType: string) {

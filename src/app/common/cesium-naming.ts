@@ -3,6 +3,8 @@ export class CesiumNaming {
 
   public static STYLE_ENTITY_AREA  = 'style-entity-area-';
   public static STYLE_ENTITY_ROAD  = 'style-entity-road-';
+  public static STYLE_ENTITY_SGG  = 'style-entity-sgg-';
+  public static STYLE_ENTITY_EMD  = 'style-entity-emd-';
   public static STYLE_ENTITY_RIVER = 'style-entity-river-';
 
 

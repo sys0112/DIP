@@ -20,6 +20,13 @@ export class CesiumEntityService {
     });
   }
 
+  showEntitiesById(viewer: any, targetEntityId: string, state: boolean) {
+    viewer.entities.values.forEach((entity: any) => {
+      if (entity.id && entity.id.indexOf(targetEntityId) === 0) {
+        entity.show = state;
+      }
+    });
+  }
   removeAllEntities(viewer: any) {
     viewer.entities.removeAll();
   }

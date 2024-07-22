@@ -13,6 +13,10 @@ export class CesiumBackgroundService {
 
   backgroundSeoulArea: any;
   backgroundSeoulAreaLabel: any;
+  backgroundSeoulAreaH: any;
+  backgroundSeoulAreaLabelH: any;
+  backgroundSeoulAreaM: any;
+  backgroundSeoulAreaLabelM: any;
   backgroundSihungArea: any;
   backgroundSihungAreaLabel: any;
 
@@ -23,43 +27,54 @@ export class CesiumBackgroundService {
 
   backgroundSeoulRiver: any;
   backgroundSihungRiver: any;
-
+  flag  = false;
   // backgroundCameraEventHandler: Cesium.Event.RemoveCallback;
 
   constructor(private cesiumEntityService: CesiumEntityService) {
     this.backgroundSeoulArea  = new Cesium.GeoJsonDataSource('backgroundSeoulArea');
     this.backgroundSeoulAreaLabel = new Cesium.GeoJsonDataSource('backgroundSeoulLabel');
-    this.backgroundSihungArea = new Cesium.GeoJsonDataSource('backgroundSihungArea');
-    this.backgroundSihungAreaLabel = new Cesium.GeoJsonDataSource('backgroundSihungLabel');
-
-    this.backgroundSeoulRoad = new Cesium.GeoJsonDataSource('backgroundSeoulRoad');
-    this.backgroundSeoulRoadLabel = new Cesium.GeoJsonDataSource('backgroundSeoulRoadLabel');
-    this.backgroundSihungRoad = new Cesium.GeoJsonDataSource('backgroundSihungRoad');
-    this.backgroundSihungRoadLabel = new Cesium.GeoJsonDataSource('backgroundSihungRoadLabel');
-
-    this.backgroundSeoulRiver = new Cesium.GeoJsonDataSource('backgroundSeoulRiver');
-    this.backgroundSihungRiver = new Cesium.GeoJsonDataSource('backgroundSihungRiver');
+    setTimeout(() => {
+      this.flag = true;
+    },5000)
   }
+
+
+  loadArea2(viewer: any) {
+    this.backgroundSeoulAreaH  = new Cesium.GeoJsonDataSource('backgroundSeoulAreaH');
+    this.backgroundSeoulAreaLabelH = new Cesium.GeoJsonDataSource('backgroundSeoulLabelH');
+    this.backgroundSeoulAreaM  = new Cesium.GeoJsonDataSource('backgroundSeoulAreaM');
+    this.backgroundSeoulAreaLabelM = new Cesium.GeoJsonDataSource('backgroundSeoulLabelM');
+
+    this.backgroundSeoulAreaH = this.loadPolygon(viewer, this.backgroundSeoulAreaH, GeoResource.SEOUL_SIDO_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2,true, CesiumNaming.STYLE_ENTITY_SGG);
+    this.backgroundSeoulAreaLabelH = this.loadLabel(viewer, this.backgroundSeoulAreaLabelH, GeoResource.SEOUL_SIDO_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_SGG, true,
+      new Cesium.DistanceDisplayCondition(70000, 500000));
+    this.backgroundSeoulAreaM = this.loadPolygon(viewer, this.backgroundSeoulAreaM, GeoResource.SEOUL_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2, false, CesiumNaming.STYLE_ENTITY_EMD);
+    this.backgroundSeoulAreaLabelM = this.loadLabel(viewer, this.backgroundSeoulAreaLabelM, GeoResource.SEOUL_SGG_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_EMD, false,
+      new Cesium.DistanceDisplayCondition(1000, 100000));
+    this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_EMD, false);
+  }
+
+
 
   loadArea(viewer: any, viewLevel:AreaViewerLevel) {
     this.clearArea(viewer);
     if(viewLevel == AreaViewerLevel.HIGH) { // 시 Level
-      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SEOUL_SIDO_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SEOUL_SIDO_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSeoulAreaLabel = this.loadLabel(viewer, this.backgroundSeoulAreaLabel, GeoResource.SEOUL_SIDO_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
-      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSihungAreaLabel = this.loadLabel(viewer, this.backgroundSihungAreaLabel, GeoResource.SIHUNG_SGG_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
     }
     else if(viewLevel == AreaViewerLevel.MIDDLE) { // 구 Level
-      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SEOUL_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SEOUL_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSeoulAreaLabel = this.loadLabel(viewer, this.backgroundSeoulAreaLabel, GeoResource.SEOUL_SGG_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
-      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSihungAreaLabel = this.loadLabel(viewer, this.backgroundSihungAreaLabel, GeoResource.SIHUNG_SGG_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
     }
     // AreaViewerLevel.LOW
     else {  // 동 Level
-      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SONGPA_UMD_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSeoulArea = this.loadPolygon(viewer, this.backgroundSeoulArea, GeoResource.SONGPA_UMD_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSeoulAreaLabel = this.loadLabel(viewer, this.backgroundSeoulAreaLabel, GeoResource.SONGPA_UMD_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
-      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_UMD_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 10);
+      this.backgroundSihungArea = this.loadPolygon(viewer, this.backgroundSihungArea, GeoResource.SIHUNG_UMD_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2);
       this.backgroundSihungAreaLabel = this.loadLabel(viewer, this.backgroundSihungAreaLabel, GeoResource.SIHUNG_UMD_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_AREA);
     }
   }
@@ -89,12 +104,50 @@ export class CesiumBackgroundService {
   }
 
   clearArea(viewer: any) {
-    viewer.dataSources.remove(this.backgroundSeoulArea);
-    viewer.dataSources.remove(this.backgroundSeoulAreaLabel);
-    viewer.dataSources.remove(this.backgroundSihungArea);
-    viewer.dataSources.remove(this.backgroundSihungAreaLabel);
+    viewer.dataSources.remove(this.backgroundSeoulArea, false);
+    viewer.dataSources.remove(this.backgroundSeoulAreaLabel, false);
+    viewer.dataSources.remove(this.backgroundSihungArea, false);
+    viewer.dataSources.remove(this.backgroundSihungAreaLabel, false);
     this.cesiumEntityService.removeEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_AREA);
   }
+
+  allHideArea(viewer: any) {
+    if(this.flag === false) {
+      return;
+    }
+
+    this.backgroundSeoulAreaH.show = false;
+    this.backgroundSeoulAreaLabelH.show = false;
+    this.backgroundSeoulAreaM.show = false;
+    this.backgroundSeoulAreaLabelM.show = false;
+    this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_SGG, false);
+    this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_EMD, false);
+  }
+
+  showArea(viewer: any, areaLevel: AreaViewerLevel) {
+    if(this.flag === false) {
+      return;
+    }
+    if (areaLevel === AreaViewerLevel.HIGH) {
+
+      this.backgroundSeoulAreaH.show = true;
+      this.backgroundSeoulAreaLabelH.show = true;
+      this.backgroundSeoulAreaM.show = false;
+      this.backgroundSeoulAreaLabelM.show = false;
+      this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_SGG, true);
+      this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_EMD, false);
+    } else {
+
+      this.backgroundSeoulAreaH.show = false;
+      this.backgroundSeoulAreaLabelH.show = false;
+      this.backgroundSeoulAreaM.show = true;
+      this.backgroundSeoulAreaLabelM.show = true;
+      this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_SGG, false);
+      this.cesiumEntityService.showEntitiesById(viewer, CesiumNaming.STYLE_ENTITY_EMD, true);
+    }
+
+  }
+
 
   clearRoad(viewer: any) {
     // viewer.dataSources.remove(this.backgroundSeoulRoad);
@@ -109,40 +162,75 @@ export class CesiumBackgroundService {
     viewer.dataSources.remove(this.backgroundSihungRiver);
   }
 
-  loadPolygon(viewer: any, geoData: any, fileName: string, fillColor: any, strokeColor: any, strokeWidth: number) {
+  loadPolygon(viewer: any, geoData: any, fileName: string, fillColor: any, strokeColor: any, strokeWidth: number, visible?: boolean, labelEnum?: string) {
+    if (!geoData) {
+      console.error('Invalid geoData object');
+      return;
+    }
+    if(!labelEnum) {
+      debugger;
+      labelEnum = CesiumNaming.STYLE_ENTITY_AREA;
+    }
     geoData.load(fileName, {
       fill: fillColor,
       stroke: strokeColor,
       strokeWidth: strokeWidth,
       clampToGround : true
     }).then((dataSource:any) => {
-      // dataSource.entities.values.forEach((entity:any) => {
-      //   // entity.polygon.material = Cesium.Color.CYAN.withAlpha(0.5);
-      //   //entity.polygon.outline = true;
-      //   //entity.polygon.outlineColor = Cesium.Color.BLACK;
-      //   entity.polygon.heightReference = Cesium.HeightReference.CLAMP_TO_GROUND;
-      // });
+      dataSource.show = visible;
       viewer.dataSources.add(dataSource);
+      const entities = dataSource.entities.values;
+      for (let i = 0; i < entities.length; i++) {
+        const entity = entities[i];
+        const polygon = entity.polygon;
+
+        if (polygon) {
+          const hierarchy = polygon.hierarchy.getValue();
+          const positions = hierarchy.positions;
+          const material = new Cesium.PolylineOutlineMaterialProperty({
+            color: strokeColor,
+            outlineWidth: strokeWidth,
+            outlineColor: Cesium.Color.BLACK,
+          });
+
+          viewer.entities.add({
+            id: labelEnum + CesiumNaming.UUID(),
+            show: visible,
+            polyline: {
+              positions: positions,
+              material: material,
+              width: strokeWidth,
+              clampToGround: true,
+            },
+          });
+        }
+      }
       console.log(dataSource);
     });
 
     return geoData;
   }
 
-  loadLabel(viewer: any,  geoData: any, fileName: string, fillColor: any, idNaming: string) {
+  loadLabel(viewer: any,  geoData: any, fileName: string, fillColor: any, idNaming: string, visible?: boolean, distance?: number) {
+    if (!geoData) {
+      console.error('Invalid geoData object');
+      return;
+    }
     geoData.load(fileName).then((dataSource: any) => {
       let entities = dataSource.entities.values;
       for (let i = 0; i < entities.length; i++) {
         viewer.entities.add({
           id: idNaming + CesiumNaming.UUID(),
+          show: visible,
           position: dataSource.entities.values[i].position,
           label: {
             text: dataSource.entities.values[i].properties.NM,
-            font: "17px Helvetica bold",
+            font: "17px Pretendard Bold",
             fillColor: Cesium.Color.BLACK,
             outlineColor: Cesium.Color.BLACK,
             outlineWidth: 1,
-            zIndex: 9999
+            distanceDisplayCondition: distance,
+            zIndex: 9999,
           },
         });
       }

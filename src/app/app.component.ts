@@ -38,7 +38,7 @@ export class AppComponent implements OnInit{
   chartDetailActive:boolean = true;
 
   /** 하단 높이, 각도 정보 **/
-  cameraHeight = '';
+  cameraHeight: any = '';
   cameraAngle = '';
 
   /** cctv 컴포넌트 활성화 유무 **/
@@ -52,17 +52,23 @@ export class AppComponent implements OnInit{
     });
 
     this.viewer = this.cesiumService.initViewer();
+    this.cesiumBackgroundService.loadArea2(this.viewer);
+    this.viewer.camera.moveEnd.addEventListener(() => {
+      this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
+      // debugger;
+      this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
+      if (this.cameraHeight  > 50000) {
+        this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);
+      } else {
+        this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.MIDDLE);
+      }
+    });
 
-    this.cesiumBackgroundService.loadRiver(this.viewer);
-    this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.LOW);
-    this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
+    // this.cesiumBackgroundService.loadRiver(this.viewer);
+    // this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.LOW);
 
     this.buildingTile = this.cesiumTileService.load3DBuildingTile(this.viewer);
 
-    this.viewer.camera.moveEnd.addEventListener(() => {
-      this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
-      this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
-    });
 
     $('.cesium-viewer-bottom').hide();
   }

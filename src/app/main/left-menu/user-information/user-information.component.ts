@@ -28,11 +28,6 @@ export class UserInformationComponent {
 
   constructor(private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService) {
-    $(() => {
-      $('.custom-h3').click(() => {
-        $('.list-check').slideToggle('fast');
-      });
-    });
   }
 
   changeLayer(layerType: string) {
@@ -53,23 +48,18 @@ export class UserInformationComponent {
 
   loadNone() {
     this.changeAllCheckbox(false, false, false);
-    this.cesiumBackgroundService.clearArea(this.viewer);
-    this.cesiumBackgroundService.clearRoad(this.viewer);
-    this.cesiumBackgroundService.clearRiver(this.viewer);
+    // this.cesiumBackgroundService.clearArea(this.viewer);
+    this.cesiumBackgroundService.allHideArea(this.viewer);
   }
 
   loadPart() {
     this.changeAllCheckbox(true, true, false);
-    this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
-    this.cesiumBackgroundService.loadRiver(this.viewer);
-    this.cesiumBackgroundService.clearRoad(this.viewer);
+    this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);
   }
 
   loadAll() {
     this.changeAllCheckbox(true,true,true);
     this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
-    this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.HIGH);
-    this.cesiumBackgroundService.loadRiver(this.viewer);
   }
 
   changeAllCheckbox(areaCheckbox:boolean, riverCheckbox:boolean, roadCheckbox:boolean) {
@@ -114,6 +104,7 @@ export class UserInformationComponent {
   }
 
   openCustom() {
+    $('.list-check').slideToggle('fast');
     if(this.customLayerOpenStatus)
       this.customLayerOpenStatus = false;
     else
