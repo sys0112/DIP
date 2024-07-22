@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "wtdwf-client-cesium": {
+    "dosiwa-client-cesium": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -22,7 +22,7 @@
               "pdfmake",
               "xlsx"
             ],
-            "outputPath": "dist/wtdwf-client-cesium",
+            "outputPath": "dist/dosiwa-client-cesium",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": [
@@ -95,10 +95,10 @@
           },
           "configurations": {
             "production": {
-              "browserTarget": "wtdwf-client-cesium:build:production"
+              "browserTarget": "dosiwa-client-cesium:build:production"
             },
             "development": {
-              "browserTarget": "wtdwf-client-cesium:build:development"
+              "browserTarget": "dosiwa-client-cesium:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -106,7 +106,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "wtdwf-client-cesium:build"
+            "browserTarget": "dosiwa-client-cesium:build"
           }
         },
         "test": {

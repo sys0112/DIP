@@ -7,32 +7,18 @@
   <!-- 메뉴 -->
   <div class="menu-wrap">
     <ul class="menu">
-      <li class="bar"><a href="#mypage"><span class="tooltip">KDTWF</span></a>
-        <app-user-information></app-user-information>
+      <li class="bar"><a href="#mypage"><span class="tooltip">Dosiwa</span></a>
+        <app-user-information
+          [viewer]="viewer"
+          [buildingTile]="buildingTile"></app-user-information>
       </li>
-      <li class="map"><a href="#map"><span class="tooltip">맵스타일</span></a>
+      <li class="map"><a href="#map"><span class="tooltip">시뮬레이션</span></a>
         <app-map-style
           [viewer]="viewer"
           [buildingTile]="buildingTile">
         </app-map-style>
       </li>
-      <li class="traffic"><a href="#traffic"><span class="tooltip">교통</span></a>
-        <app-transport></app-transport>
-      </li>
-      <!-- 에너지 -->
-      <li class="energy"><a href="#energy"><span class="tooltip">에너지</span></a>
-        <app-energe></app-energe>
-      </li>
-      <!-- 환경 -->
-      <li class="environment"><a href="#environment"><span class="tooltip">환경</span></a>
-        <app-environment></app-environment>
-      </li>
-      <!-- 행정·주거·생활복지 -->
-      <li class="welfare"><a href="#welfare"><span class="tooltip">행정·주거·생활복지</span></a>
-        <app-life></app-life>
-      </li>
     </ul>
-    <a href="#" class="guide"></a>
   </div>
 
   <!-- 교통 START -->

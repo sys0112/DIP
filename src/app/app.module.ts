@@ -36,8 +36,16 @@ import {TransportComponent} from './main/left-menu/transport/transport.component
 import {ChattingModule} from "./main/module/chatting/chatting.module";
 import {CctvModule} from "./main/module/cctv/cctv.module";
 import {ChartModule} from "./main/module/chart/chart/chart.module";
-import {HttpClientModule} from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { DatePickerModule } from './components/common/date-picker/date-picker.module';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { environment } from '../environments/environment';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
+// TranslateLoader 초기화 함수
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, environment.basePath + '/assets/i18n/', '.json');
+}
 @NgModule({
   declarations: [
     AppComponent,
@@ -76,9 +84,17 @@ import {HttpClientModule} from '@angular/common/http';
   imports: [
     BrowserModule,
     ChartModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     HttpClientModule,
     ChattingModule,
-    CctvModule
+    CctvModule,
+    DatePickerModule
   ],
   providers: [],
   bootstrap: [AppComponent]

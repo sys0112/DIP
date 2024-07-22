@@ -1,17 +1,50 @@
-<div class="depth-second-wrap" id="mypage">
-  <h2>KDTWF <span class="close white"></span></h2>
-  <div class="mypage-wrap">
-    <div class="user-info">
-      <strong><label>홍길동</label> / 과장 </strong>
-      <span>email@email.co.kr</span>
-    </div>
-    <ul class="mypage-menu">
-      <!-- 임시추가 END -->
-      <li>
-        <ul class="mypage-menu-second">
-          <li class="use-guide"><span></span> 이용안내</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
+<div class="depth-second-wrap map-style" id="mypage">
+  <h2>도시와 농촌 <span class="close white"></span></h2>
+  <ul class="settings">
+    <li [ngClass]="{'layer-on' : layerType == 'none'}" (click)="changeLayer('none')">
+      <h3><i class="ri-checkbox-blank-circle-line"></i> 정보표시 안함</h3>
+      <p>행정경계선, 수역, 도로명주소 모두 표시안함</p>
+    </li>
+    <li [ngClass]="{'layer-on' : layerType == 'part'}" (click)="changeLayer('part')">
+      <h3><i class="ri-contrast-fill"></i> 일부정보 표시</h3>
+      <p>행정경계선, 수역 등 일부정보 표시</p>
+    </li>
+    <li [ngClass]="{'layer-on' : layerType == 'all'}" (click)="changeLayer('all')">
+      <h3><i class="ri-checkbox-blank-circle-fill"></i> 모든정보 표시</h3>
+      <p>행정경계선, 수역, 도로명주소 모두 표시</p>
+    </li>
+    <li [ngClass]="{'layer-on' : layerType == 'custom'}" (click)="changeLayer('custom')">
+      <h3 class="custom-h3" (click)="openCustom()"><i class="ri-equalizer-fill"></i> 맞춤 설정 <i class="collapse-call" [ngClass]="{'rotate' : customLayerOpenStatus}"></i></h3>
+      <p>나만의 디자인을 선택 할 수 있습니다.</p>
+      <ul class="list-check">
+        <li (click)="onCheckboxChange(0, $event)">
+          <label>행정경계선</label>
+          <input #areaCheckbox id="areaCheckbox" type="checkbox" checked>
+        </li>
+        <li (click)="onCheckboxChange(1, $event)">
+          <label>수역</label>
+          <input #riverCheckbox id="riverCheckbox" type="checkbox" checked>
+        </li>
+        <li (click)="onCheckboxChange(2, $event)">
+          <label>도로명주소</label>
+          <input #roadCheckbox id="roadCheckbox" type="checkbox">
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="title-layer">레이어 관리</div>
+  <ul class="list-layer">
+    <li>
+      <label>지형도</label>
+      <div (click)="loadTerrain(!tileTerrainStatus)" class="switch off">
+        <span></span>
+      </div>
+    </li>
+    <li>
+      <label>3D 빌딩 사용</label>
+      <div (click)="load3DBuilding(!tileBuildingStatus)" class="switch on">
+        <span></span>
+      </div>
+    </li>
+  </ul>
 </div>

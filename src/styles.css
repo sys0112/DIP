@@ -1,5 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import "./assets/static/fonts/pretendard-subset.css";
+
+
+
+@layer base {
+  html {
+    font-family: Pretendard, system-ui, sans-serif;
+  }
+}
+
