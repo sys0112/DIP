@@ -21,6 +21,10 @@ export class CctvService {
     let maxX = 127.19;
     let minY = 37.44;
     let maxY = 37.69;
+    minX = 127.2756504569716
+    maxX = 128.65209649875746
+    minY = 36.01220683499378
+    maxY = 37.258334282131955
     let cctvRequest: CctvRequest = new CctvRequest(minX, maxX, minY, maxY);
     return this.dataRequestService.requestGetWithParams('https://openapi.its.go.kr:9443/cctvInfo', cctvRequest.getHttpParams());
   }
@@ -37,7 +41,7 @@ export class CctvService {
           horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(10000, 200000),
           },
         });
       }

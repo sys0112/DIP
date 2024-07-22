@@ -47,7 +47,7 @@ export class CesiumBackgroundService {
 
     this.backgroundSeoulAreaH = this.loadPolygon(viewer, this.backgroundSeoulAreaH, GeoResource.SEOUL_SIDO_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2,true, CesiumNaming.STYLE_ENTITY_SGG);
     this.backgroundSeoulAreaLabelH = this.loadLabel(viewer, this.backgroundSeoulAreaLabelH, GeoResource.SEOUL_SIDO_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_SGG, true,
-      new Cesium.DistanceDisplayCondition(70000, 500000));
+      new Cesium.DistanceDisplayCondition(40000, 500000));
     this.backgroundSeoulAreaM = this.loadPolygon(viewer, this.backgroundSeoulAreaM, GeoResource.SEOUL_SGG_POLYGON, CesiumColor.WHITE_ALPHA, CesiumColor.WHITE, 2, false, CesiumNaming.STYLE_ENTITY_EMD);
     this.backgroundSeoulAreaLabelM = this.loadLabel(viewer, this.backgroundSeoulAreaLabelM, GeoResource.SEOUL_SGG_LABEL, CesiumColor.WHITE, CesiumNaming.STYLE_ENTITY_EMD, false,
       new Cesium.DistanceDisplayCondition(1000, 100000));

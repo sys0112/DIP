@@ -52,6 +52,8 @@ export class AppComponent implements OnInit{
     });
 
     this.viewer = this.cesiumService.initViewer();
+    this.viewer.scene.screenSpaceCameraController.minimumZoomDistance = 500;
+    this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
     this.cesiumBackgroundService.loadArea2(this.viewer);
     this.viewer.camera.moveEnd.addEventListener(() => {
       this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
