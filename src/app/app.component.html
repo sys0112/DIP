@@ -1,59 +1,121 @@
-<!--<div><button (click)="run()">떡상 가즈아!</button></div>-->
-<!--<div><button (click)="hitgo()">히트맵 가즈아!</button></div>-->
-<mat-drawer-container style="display: flex; width: 100%; height: 100%" [hasBackdrop]="false">
-  <mat-drawer #drawer mode="over" class="sch-input-menu">
-    <app-all-menu *ngIf="menuType === 0"></app-all-menu>
-    <app-search-menu *ngIf="menuType === 1"></app-search-menu>
-    <app-move-anals-menu *ngIf="menuType === 2"></app-move-anals-menu>
-  </mat-drawer>
-  <mat-drawer-content style="display: flex; width: 100%">
-    <app-loca-info></app-loca-info>
-    <div class="menu">
-      <div class="menu-child">
-        <div>
-          <button mat-icon-button
-                  matTooltip="메뉴"
-                  [matTooltipPosition]="'right'"
-                  class="fnt-wht menu-icon md-button md-small" (click)="dispMenu(0, drawer)">
-            <mat-icon>menu</mat-icon>
-          </button>
-        </div>
-        <div>
-          <button mat-icon-button
-                  matTooltip="질병 도시"
-                  [matTooltipPosition]="'right'"
-                  class="fnt-wht menu-icon md-button md-small" routerLink="/corona" >
-            <mat-icon>blur_on</mat-icon>
-          </button>
-        </div>
-        <div>
-          <button mat-icon-button
-                  matTooltip="위치 검색"
-                  [matTooltipPosition]="'right'"
-                  class="fnt-wht menu-icon" (click)="dispMenu(1, drawer)">
-            <mat-icon>search</mat-icon>
-          </button>
-        </div>
-        <div>
-          <button mat-icon-button
-                  matTooltip="내위치"
-                  [matTooltipPosition]="'right'"
-                  class="fnt-wht menu-icon" (click)="flyToThis()">
-            <mat-icon>my_location</mat-icon>
-          </button>
-        </div>
-        <div>
-          <button mat-icon-button
-                  matTooltip="자료수집 현황"
-                  [matTooltipPosition]="'right'"
-                  class="fnt-wht menu-icon" routerLink="/dashboard">
-            <mat-icon>dashboard</mat-icon>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div style="flex: 9.03">
-      <router-outlet></router-outlet>
-    </div>
-  </mat-drawer-content>
-</mat-drawer-container>
+
+<div class="wrapper">
+
+  <div class="map-area">
+    <app-cesium style="display:flex; margin-left:68px;width:100%;height: 100%" [viewer]="viewer"></app-cesium>
+  </div>
+  <!-- 메뉴 -->
+  <div class="menu-wrap">
+    <ul class="menu">
+      <li class="bar"><a href="#mypage"><span class="tooltip">KDTWF</span></a>
+        <app-user-information></app-user-information>
+      </li>
+      <li class="map"><a href="#map"><span class="tooltip">맵스타일</span></a>
+        <app-map-style
+          [viewer]="viewer"
+          [buildingTile]="buildingTile">
+        </app-map-style>
+      </li>
+      <li class="traffic"><a href="#traffic"><span class="tooltip">교통</span></a>
+        <app-transport></app-transport>
+      </li>
+      <!-- 에너지 -->
+      <li class="energy"><a href="#energy"><span class="tooltip">에너지</span></a>
+        <app-energe></app-energe>
+      </li>
+      <!-- 환경 -->
+      <li class="environment"><a href="#environment"><span class="tooltip">환경</span></a>
+        <app-environment></app-environment>
+      </li>
+      <!-- 행정·주거·생활복지 -->
+      <li class="welfare"><a href="#welfare"><span class="tooltip">행정·주거·생활복지</span></a>
+        <app-life></app-life>
+      </li>
+    </ul>
+    <a href="#" class="guide"></a>
+  </div>
+
+  <!-- 교통 START -->
+  <app-road-temperature></app-road-temperature>
+  <app-surface-water></app-surface-water>
+  <app-rainfall></app-rainfall>
+  <app-fog></app-fog>
+  <app-thunder-stroke></app-thunder-stroke>
+  <app-freezing></app-freezing>
+<!--  <app-freezing-detail></app-freezing-detail>-->
+<!--  <app-insight></app-insight>-->
+  <!-- 교통 END -->
+
+  <!-- 에너지 START -->
+  <app-solar></app-solar>
+  <!-- 에너지 END -->
+
+  <!-- 환경 START -->
+  <app-humidity></app-humidity>
+  <app-temp></app-temp>
+  <app-tornado></app-tornado>
+  <app-wind></app-wind>
+  <!-- 환경 END -->
+
+  <!-- 행정/주거/복지 START -->
+  <app-apoplexy></app-apoplexy> <!--뇌졸증가능 지수-->
+  <app-cold></app-cold> <!--감기가능 지수-->
+  <app-food-poisoning></app-food-poisoning> <!--식중독 지수-->
+  <app-forecast></app-forecast>  <!--기상예보-->
+  <app-heat-disease></app-heat-disease> <!--온열질환-->
+  <app-lung-disease></app-lung-disease> <!--천식폐질환가능 지수-->
+  <app-pollen></app-pollen> <!--꽃가루농도 위험지수-->
+  <!--위험기상정보 > 낙뢰-->
+  <app-thunder-storm></app-thunder-storm>
+  <!-- 행정/주거/복지 END -->
+
+  <!-- 퀵메뉴/지도정보-->
+  <app-top
+    [viewer]="viewer"
+    (setSubViewer)="onSubViewer($event)">
+  </app-top>
+  <app-map-information></app-map-information>
+  <app-bottom
+    [viewer]="viewer"
+    [cameraHeight]="cameraHeight"
+    [cameraAngle]="cameraAngle">
+  </app-bottom>
+
+  <!-- 우측 -->
+  <!-- 사이드 패널(통계정보) -->
+  <app-chart
+    *ngIf="chartActive"
+    (chartHideEvent)="onClickChartDetail($event)">
+  </app-chart>
+  <app-chart-detail
+    *ngIf="chartDetailActive">
+  </app-chart-detail>
+
+  <!-- 기타 팝업 -->
+  <app-cctv
+    *ngIf="cctvComponentActive"
+    [cctvComponentData]="cctvComponentData"
+    [viewer]="viewer"
+    (cctvComponentOutData)="onCctv($event)">
+  </app-cctv>
+<!--  &lt;!&ndash; 마커 섹션 &ndash;&gt;-->
+<!--  <app-freezing-billboard></app-freezing-billboard>-->
+<!--  &lt;!&ndash;cctv&ndash;&gt;-->
+<!--&lt;!&ndash;  <app-cctv [curMap]="map"></app-cctv>&ndash;&gt;-->
+
+<!--  &lt;!&ndash; 서울 기상정보 cctv &ndash;&gt;-->
+<!--  <app-seoul-weather-Component></app-seoul-weather-Component>-->
+
+<!--  &lt;!&ndash; 노면온도 예측정보 레이어 &ndash;&gt;-->
+<!--  <app-road-temp-predict-layer-component></app-road-temp-predict-layer-component>-->
+
+<!--  &lt;!&ndash; 수막 예측정보 레이어 &ndash;&gt;-->
+<!--  <app-surface-water-predict-layer-component></app-surface-water-predict-layer-component>-->
+
+<!--  &lt;!&ndash; 결빙 예측정보 레이어 &ndash;&gt;-->
+<!--  <app-freezing-predict-layer-component></app-freezing-predict-layer-component>-->
+
+<!--  &lt;!&ndash; 안개/시정 예측정보 레이어 &ndash;&gt;-->
+<!--  <app-fog-visible-forecast-layer-component></app-fog-visible-forecast-layer-component>-->
+
+</div>

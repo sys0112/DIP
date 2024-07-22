@@ -1,0 +1,126 @@
+import {Injectable} from '@angular/core';
+import {CesiumCameraService} from "./cesium-camera.service";
+import {CesiumCameraTestService} from "./cesium-camera-test.service";
+declare const Cesium: any;
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CesiumService {
+
+  private viewer: any;
+  private subViewer: any;
+
+  private cameraEventListenerBySubViewerCamera: any;
+
+  constructor(private cesiumCameraService: CesiumCameraService,
+              private cesiumCameraTestService: CesiumCameraTestService) { }
+
+  initViewer() {
+
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NjgxYmRmZi03NDAyLTRmODctYTNmNy1jYTdkYjA3Y2EzYjkiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4NzV9.BFP3I0LaY_plMhIMisnmNtNo3QNc5XRTJnyFYHPB33c';
+    // Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwODQyYTcyMS1kMThjLTQ2NjctYjU4My1mYjAxNzUyMmY5NWIiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4Mjh9.D4A_98tWKFLDfcGB0TMCL5m8yrohjamGkDFgsHvmcfg';
+
+    let options = {
+      // use Sentinel-2 instead of the default Bing Maps because Bing Maps sessions is limited
+      imageryProvider: new Cesium.IonImageryProvider({ assetId: 2 }),
+      terrainProvider: Cesium.createWorldTerrain(), //기본 지형정보
+      baseLayerPicker: false,
+      geocoder: false,
+      infoBox: false,
+      scene3DOnly: true,
+      timeline: false,
+      animation: false,
+      navigationHelpButton : false,
+      homeButton: false,
+      fullscreenButton: false,
+      contextOptions: {
+        webgl: {
+          preserveDrawingBuffer: true
+        }
+      }
+    }
+    this.viewer = new Cesium.Viewer('cesium-container', options);
+
+    this.cesiumCameraService.setDefaultZoomAmount(this.viewer, 30000);
+    this.cesiumCameraService.setDefaultFlyTo(this.viewer);
+
+    // this.viewer.scene.globe.material = Cesium.createElevationBandMaterial({
+    //   scene : this.viewer.scene,
+    //   layers : [{
+    //     entries : [{
+    //       height : 0,
+    //       color : new Cesium.Color(0.0, 0.0, 0.0, 1.0)
+    //     }, {
+    //       height : 1200,
+    //       color : new Cesium.Color(1.0, 1.0, 1.0, 1.0)
+    //     }],
+    //     extendDownwards : true,
+    //     extendUpwards : true,
+    //   }, {
+    //     entries : [{
+    //       height : 7000.0,
+    //       color : new Cesium.Color(1.0, 0.0, 0.0, 0.5)
+    //     }, {
+    //       height : 7100.0,
+    //       color : new Cesium.Color(1.0, 0.0, 0.0, 0.5)
+    //     }]
+    //   }]
+    // });
+
+    // this.viewer.scene.primitives.add(Cesium.createOsmBuildings());
+
+    // this.cesiumCameraTestService.getLocationInformation(this.viewer);
+    return this.viewer;
+  }
+
+  /** 참조 소스
+   * https://sandcastle.cesium.com/?src=Multiple%20Synced%20Views.html&label=All
+   * **/
+  initSubViewer() {
+
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NjgxYmRmZi03NDAyLTRmODctYTNmNy1jYTdkYjA3Y2EzYjkiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4NzV9.BFP3I0LaY_plMhIMisnmNtNo3QNc5XRTJnyFYHPB33c';
+    let options = {
+      // terrainProvider: Cesium.createWorldTerrain(), //지형정보
+      baseLayerPicker: false,
+      geocoder: false,
+      infoBox: false,
+      scene3DOnly: true,
+      timeline: false,
+      animation: false,
+      navigationHelpButton : false,
+      homeButton: false,
+      fullscreenButton: false,
+      contextOptions: {
+        webgl: {
+          preserveDrawingBuffer: true
+        }
+      }
+    }
+    this.subViewer = new Cesium.Viewer('cesium-container-sub', options);
+
+    // Since the 2D view follows the 3D view, we disable any
+    // camera movement on the 2D view
+    this.subViewer.scene.screenSpaceCameraController.enableRotate = false;
+    this.subViewer.scene.screenSpaceCameraController.enableTranslate = false;
+    this.subViewer.scene.screenSpaceCameraController.enableZoom = false;
+    this.subViewer.scene.screenSpaceCameraController.enableTilt = false;
+    this.subViewer.scene.screenSpaceCameraController.enableLook = false;
+
+    // Apply our sync function every time the 3D camera view changes
+    this.cameraEventListenerBySubViewerCamera = this.viewer.camera.changed.addEventListener( () => {
+      this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
+    });
+
+    this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
+    this.viewer.camera.percentageChanged = 0.01;
+
+    return this.subViewer;
+  }
+
+  destroySubViewer() {
+    this.cameraEventListenerBySubViewerCamera();
+    this.subViewer.destroy();
+    this.subViewer = null;
+  }
+}

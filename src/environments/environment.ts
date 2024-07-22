@@ -1,9 +1,21 @@
 // This file can be replaced during build by using the `fileReplacements` array.
-// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+ // production: false,
+ // vworldAPIKey: 'D1F1A2F2-F5B4-37FE-9E9E-61AD63511717',
+  //http://www.utic.go.kr/guide/utisRefCctv.do
+  //policeAPIKey: 'vz77VQkmBqPEzvdCpgeZafTWPdZHd6kMB3mlhrzbBVLgdyGh6ApQHuhIu5S31ds'
+  production: false,
+  vworldAPIKey: 'D3E172B5-6859-3C89-A447-0A8408BE14CB',
+  policeAPIKey: 'vz77VQkmBqPEzvdCpgeZafTWPdZHd6kMB3mlhrzbBVLgdyGh6ApQHuhIu5S31ds',
+  server :  'http://203.245.2.252',
+  geoserver : 'http://203.245.2.252/geoserver',
+  // server : 'http://localhost:4200',
+  // geoserver : 'http://localhost:4200/geoserver',
+  apiserver : 'http://203.245.2.252/api',
+  cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb'
 };
 
 /*
@@ -13,4 +25,4 @@ export const environment = {
  * This import should be commented out in production mode because it will have a negative impact
  * on performance if an error is thrown.
  */
-// import 'zone.js/dist/zone-error';  // Included with Angular CLI.
+// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.

@@ -1,57 +1,95 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
-import {ViewerService} from "./viewer.service";
-import {AppService} from "./app.service";
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {CesiumService} from "./cesium/service/cesium.service";
+import {CesiumComponent} from "./cesium/cesium.component";
+declare const Cesium: any;
+import {DataShareService} from "./main/common-service/data-share.service";
+import {CctvComponentData} from "./interface/cctv.interface";
+import {CctvComponent} from "./main/module/cctv/cctv.component";
+import {AreaViewerLevel, CesiumBackgroundService} from "./cesium/service/cesium-background.service";
+import {CesiumTileService} from "./cesium/service/cesium-tile.service";
 
-
-/**
- * HTML의 메뉴에 의존됩니다.
- */
-export enum MenuType {
-  ALL,
-  SEARCH,
-  MOVE_ANALS
-}
+declare const $:any;
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit {
-  @ViewChild('searchInputMenu') searchInputMenu: ElementRef | undefined;
-  menuType: MenuType = 0;
-  leftMenu: any;
+export class AppComponent implements OnInit{
 
-  constructor(private viewerSvc: ViewerService, private appSvc: AppService) {
-  }
+  @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
+  @ViewChild(CctvComponent) cctvComponent: CctvComponent | undefined;
 
-  ngOnInit(): void {
-    this.changeLeftMenuSub();
-    this.toggleLeftMenuSub();
-  }
+  constructor(private cesiumService: CesiumService,
+              private dataShareService: DataShareService,
+              private cesiumBackgroundService: CesiumBackgroundService,
+              private cesiumTileService: CesiumTileService) { }
 
-  dispMenu(menuType: MenuType, leftMenu: any): any {
-    this.menuType = menuType;
-    this.leftMenu = leftMenu;
-    leftMenu.toggle();
-  }
+  title = '기상DT';
 
-  /**
-   * toggle 하지 않고 메뉴를 바꿉니다
-   */
-  changeLeftMenuSub(): any {
-    this.appSvc.appMenuChangeEvent.subscribe(p => {
-      this.menuType = p;
+  /** viewer 객체 **/
+  viewer: any = undefined;
+  subViewer: any = undefined;
+
+  /** 빌딩 타일 객체 **/
+  buildingTile: any = undefined;
+
+  chartActive:boolean = true;
+  chartDetailActive:boolean = true;
+
+  /** 하단 높이, 각도 정보 **/
+  cameraHeight = '';
+  cameraAngle = '';
+
+  /** cctv 컴포넌트 활성화 유무 **/
+  cctvComponentActive: boolean | undefined = false;
+  cctvComponentData: CctvComponentData | undefined;
+
+  ngOnInit() {
+    this.dataShareService.currentMessage.subscribe(cctvComponentData => {
+      this.cctvComponentData = cctvComponentData;
+      this.onCctv(cctvComponentData);
     });
-  }
 
-  toggleLeftMenuSub(): any {
-    this.appSvc.appMenuToggleEvent.subscribe(p => {
-      this.leftMenu.toggle();
+    this.viewer = this.cesiumService.initViewer();
+
+    this.cesiumBackgroundService.loadRiver(this.viewer);
+    this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.LOW);
+    this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
+
+    this.buildingTile = this.cesiumTileService.load3DBuildingTile(this.viewer);
+
+    this.viewer.camera.moveEnd.addEventListener(() => {
+      this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
+      this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
     });
+
+    $('.cesium-viewer-bottom').hide();
   }
 
-  flyToThis(): void {
-    alert('기능구현 예정');
+  onClickChartDetail($event: { chartType: string, chartData: any, chartDataType: string }) {}
+
+  onSubViewer($event: {subViewerState: any}) {
+    if($event.subViewerState == 'open') {
+      this.cesiumComponent?.openSubViewer();
+      this.subViewer = this.cesiumService.initSubViewer();
+    }
+    else {
+      this.subViewer = null;
+      this.cesiumService.destroySubViewer();
+      this.cesiumComponent?.closeSubViewer();
+    }
+  }
+
+  onCctv(cctvComponentData: any) {
+    console.log(cctvComponentData);
+    console.log('onCctv : appComponent', cctvComponentData.isComponentActive);
+    if(cctvComponentData.isComponentActive) {
+      this.cctvComponentActive = cctvComponentData.isComponentActive;
+      this.cctvComponentData = cctvComponentData;
+    }
+    else {
+      this.cctvComponentActive = false;
+    }
   }
 }

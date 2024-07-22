@@ -1,0 +1,39 @@
+<div class="layer floating-box rainfall" id="rainfall">
+  <div class="floating-box-head">
+    <h2><span class="icon rainfall"></span>강수량 지수</h2>
+    <span class="close layer white" id="closeRainFallComponent" (click)="closeRainFallComponent()"></span>
+  </div>
+  <div class="floating-box-body">
+    <div class="legend-wrap" style="margin-bottom: 0px;">
+           <label>강수량 범례</label>
+      <div class="dropdown">
+        <strong class="dropdown-toggle">강수량 범례</strong>
+        <ul class="dropdown-menu">
+          <li><a href="#rainfall-legend">강우</a></li>
+          <li><a href="#snowfall-legend">강설</a></li>
+        </ul>
+      </div>
+      <div class="unit">mm/h</div>
+      <ul class="legend">
+        <li class="warning"><span></span> 경고<label class="range" style="margin-bottom: 5px;">15mm/hr 이상</label></li>
+        <li class="attention"><span></span> 주의<label class="range" style="margin-bottom: 5px;">3~15mm/hr</label></li>
+        <li class="interesting"><span></span> 관심<label class="range" style="margin-bottom: 5px;">3mm/hr 미만</label></li>
+        <li class="nice"><span></span> 쾌적<label class="range" style="margin-bottom: 5px;">0</label></li>
+      </ul>
+    </div>
+    <div class="select-time">
+      <label><span class="icon calendar"></span> 시간선택</label>
+      <input type="text" value="2022년 08월 14일">
+    </div>
+    <button class="btn-action">액션</button>
+    <div class="insight-wrap collapse-wrap">
+      <h3>인사이트 <i class="collapse-call"></i></h3>
+      <div class="collapse">
+        <ul class="list-insight">
+          <li><a href="#">예측 강우량 분석 자료</a></li>
+        </ul>
+        <button class="btn-insight-register">인사이트 등록</button>
+      </div>
+    </div>
+  </div>
+</div>

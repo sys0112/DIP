@@ -1,0 +1,23 @@
+<!-- 퀵메뉴 -->
+<div class="quick-menu">
+  <ul>
+    <li class="dual-monitor"><a href="#" (click)="setDualViewer()"></a></li>
+    <li class="view"><a href="#"></a>
+      <ul class="quick-dropdown-menu">
+        <li><a href="#" (click)="setUp2DMap()">2D 맵</a></li>
+        <li><a href="#" (click)="setUp3DMap()">3D 맵</a></li>
+      </ul>
+    </li>
+    <li class="measurement"><a href="#"></a>
+      <ul class="quick-dropdown-menu">
+        <li><a href="#" (click)="startDistanceMeasurement()">거리 측정</a></li>
+        <li><a href="#" (click)="startHeightMeasurement()">표고 측정</a></li>
+        <li><a href="#" (click)="startAreaMeasurement()">면적 측정</a></li>
+        <li><a href="#" (click)="clearMeasurement()">전체 삭제</a></li>
+      </ul>
+    </li>
+    <li class="capture"><a href="#" (click)="downloadNowWindow()"></a></li>
+    <li class="share"><a href="#"></a></li>
+    <li class="cctv"><a href="#" (click)="setCctv()"></a></li>
+  </ul>
+</div>

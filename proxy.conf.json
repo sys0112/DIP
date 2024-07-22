@@ -1,0 +1,29 @@
+{
+  "/vworld/*": {
+    "target": "http://api.vworld.kr/req/wfs",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/vworld": ""
+    }
+  },
+  "/geoserver/*": {
+    "target": "http://203.245.2.252/geoserver",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/geoserver": ""
+    }
+  },
+  "/api/*": {
+    "target": "http://203.245.2.252:3300",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

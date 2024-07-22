@@ -1,116 +1,86 @@
-import {APP_INITIALIZER, NgModule} from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { CesiumDirective } from './cesium.directive';
-import {HttpClientModule} from "@angular/common/http";
-import {BrowserAnimationsModule, NoopAnimationsModule} from '@angular/platform-browser/animations';
-import {MatLegacyButtonModule as MatButtonModule} from "@angular/material/legacy-button";
-import {MatIconModule} from "@angular/material/icon";
-import {MatLegacyInputModule as MatInputModule} from "@angular/material/legacy-input";
-import {MatLegacyListModule as MatListModule} from "@angular/material/legacy-list";
-import { LocaInfoComponent } from './corona-loca-info/loca-info/loca-info.component';
-import {MatLegacyProgressBarModule as MatProgressBarModule} from "@angular/material/legacy-progress-bar";
-import {MatLegacyDialogModule as MatDialogModule} from "@angular/material/legacy-dialog";
-import {MAT_DATE_FORMATS, MatNativeDateModule, MatRippleModule} from '@angular/material/core';
-import {MatLegacyOptionModule as MatOptionModule} from '@angular/material/legacy-core';
-import {MatLegacySelectModule as MatSelectModule} from "@angular/material/legacy-select";
-import {MatToolbarModule} from "@angular/material/toolbar";
-import {MatLegacySnackBarModule as MatSnackBarModule} from "@angular/material/legacy-snack-bar";
-import {TaskDialogComponent} from "./task/task-main/task-dialog.component";
-import { TaskInsertComponent } from './task/task-insert/task-insert.component';
-import { SignUpComponent } from './sign/sign-up/sign-up.component';
-import { SignInComponent } from './sign/sign-in/sign-in.component';
-import { AlertComponent } from './sign/alert/alert.component';
-import { LegendComponent } from './legend/legend.component';
-import {HttpConfigInterceptorService} from "./sign/http-config-interceptor.service";
-import {MatSidenavModule} from "@angular/material/sidenav";
-import {MatButtonToggleModule} from '@angular/material/button-toggle';
-import {MatDatepickerModule} from '@angular/material/datepicker';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {MatMomentDateModule} from '@angular/material-moment-adapter';
-import {MatLegacyCardModule as MatCardModule} from '@angular/material/legacy-card';
-import {DashboardIndexComponent} from './dashboard/index/dashboard-index.component';
-import { CardComponent } from './dashboard/card/card.component';
-import {MatGridListModule} from '@angular/material/grid-list';
-import { CardScheduleComponent } from './dashboard/card-schedule/card-schedule.component';
-import { CardCrawlingComponent } from './dashboard/card-crawling/card-crawling.component';
-import { MapCrawlingComponent } from './dashboard/map-crawling/map-crawling.component';
-import { TableCrawlingComponent } from './dashboard/table-crawling/table-crawling.component';
-import {MatLegacyTableModule as MatTableModule} from '@angular/material/legacy-table';
-import {MatLegacyPaginatorModule as MatPaginatorModule} from '@angular/material/legacy-paginator';
-import {MatLegacyTooltipModule as MatTooltipModule} from '@angular/material/legacy-tooltip';
-import { SettingsComponent } from './config/settings/settings.component';
-import { InfectionSettingComponent } from './config/infection-setting/infection-setting.component';
-import { EnumToArrayPipe } from './utiles/enum-to-array.pipe';
-import {MatBottomSheetModule} from '@angular/material/bottom-sheet';
-import { InfectionIdxToValuePipe } from './utiles/index-to-value.pipe';
-import {SearchMenuComponent} from './infection/search-menu/search-menu.component';
-import {MoveAnalsMenuComponent} from './infection/move-anals-menu/move-anals-menu.component';
-import {MenuItemComponent} from './infection/search-menu/menu-item/menu-item.component';
-import {SelectDurationDateComponent} from './infection/select-duration-date/select-duration-date.component';
-import {AllMenuComponent} from './infection/all-menu/all-menu.component';
-import {InfectionIndexComponent} from './infection/index/infection-index.component';
+import {AppComponent} from './app.component';
+import {SolarComponent} from "./main/left-menu/energe/solar/solar.component";
+import {HumidityComponent} from "./main/left-menu/environment/humidity/humidity.component";
+import {TempComponent} from "./main/left-menu/environment/temp/temp.component";
+import {TornadoComponent} from "./main/left-menu/environment/tornado/tornado.component";
+import {WindComponent} from "./main/left-menu/environment/wind/wind.component";
+import {ApoplexyComponent} from "./main/left-menu/life/apoplexy/apoplexy.component";
+import {ColdComponent} from "./main/left-menu/life/cold/cold.component";
+import {ForecastComponent} from "./main/left-menu/life/forecast/forecast.component";
+import {HeatDiseaseComponent} from "./main/left-menu/life/heat-disease/heat-disease.component";
+import {LungDiseaseComponent} from "./main/left-menu/life/lung-disease/lung-disease.component";
+import {PollenComponent} from "./main/left-menu/life/pollen/pollen.component";
+import {ThunderStormComponent} from "./main/left-menu/life/thunder-storm/thunder-storm.component";
+import {FoodPoisoningComponent} from "./main/left-menu/life/food-poisoning/food-poisoning.component";
+import {FogComponent} from "./main/left-menu/transport/fog/fog.component";
+import {FreezingComponent} from "./main/left-menu/transport/freezing/freezing.component";
+import {ThunderStrokeComponent} from "./main/left-menu/transport/thunder-stroke/thunder-stroke.component";
+import {RainfallComponent} from "./main/left-menu/transport/rainfall/rainfall.component";
+import {SurfaceWaterComponent} from "./main/left-menu/transport/surface-water/surface-water.component";
+import {RoadTemperatureComponent} from "./main/left-menu/transport/road-temperature/road-temperature.component";
+import {ChartDetailComponent} from "./main/module/chart/chart-detail/chart-detail.component";
+import {CesiumComponent} from "./cesium/cesium.component";
+import {BottomComponent} from './main/quick-menu/bottom/bottom.component';
+import {MapInformationComponent} from './main/quick-menu/map-information/map-information.component';
+import {TopComponent} from './main/quick-menu/top/top.component';
+import {MapStyleComponent} from './main/left-menu/map-style/map-style.component';
+import {UserInformationComponent} from './main/left-menu/user-information/user-information.component';
+import {EnergeComponent} from './main/left-menu/energe/energe.component';
+import {EnvironmentComponent} from './main/left-menu/environment/environment.component';
+import {LifeComponent} from './main/left-menu/life/life.component';
+import {TransportComponent} from './main/left-menu/transport/transport.component';
+
+import {ChattingModule} from "./main/module/chatting/chatting.module";
+import {CctvModule} from "./main/module/cctv/cctv.module";
+import {ChartModule} from "./main/module/chart/chart/chart.module";
+import {HttpClientModule} from '@angular/common/http';
 
 @NgModule({
   declarations: [
     AppComponent,
-    CesiumDirective,
-    LocaInfoComponent,
-    TaskDialogComponent,
-    TaskInsertComponent,
-    SignUpComponent,
-    SignInComponent,
-    AlertComponent,
-    LegendComponent,
-    AllMenuComponent,
-    SearchMenuComponent,
-    MoveAnalsMenuComponent,
-    MenuItemComponent,
-    SelectDurationDateComponent,
-    InfectionIndexComponent,
-    DashboardIndexComponent,
-    CardComponent,
-    CardScheduleComponent,
-    CardCrawlingComponent,
-    MapCrawlingComponent,
-    TableCrawlingComponent,
-    SettingsComponent,
-    InfectionSettingComponent,
-    EnumToArrayPipe,
-    InfectionIdxToValuePipe
+    SolarComponent,
+    HumidityComponent,
+    TempComponent,
+    TornadoComponent,
+    WindComponent,
+    ApoplexyComponent,
+    ColdComponent,
+    FoodPoisoningComponent,
+    ForecastComponent,
+    HeatDiseaseComponent,
+    LungDiseaseComponent,
+    PollenComponent,
+    ThunderStormComponent,
+    FoodPoisoningComponent,
+    FogComponent,
+    FreezingComponent,
+    ThunderStrokeComponent,
+    RainfallComponent,
+    SurfaceWaterComponent,
+    RoadTemperatureComponent,
+    ChartDetailComponent,
+    CesiumComponent,
+    BottomComponent,
+    MapInformationComponent,
+    TopComponent,
+    MapStyleComponent,
+    UserInformationComponent,
+    EnergeComponent,
+    EnvironmentComponent,
+    LifeComponent,
+    TransportComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
+    ChartModule,
     HttpClientModule,
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatListModule,
-    MatDialogModule,
-    MatOptionModule,
-    MatSelectModule,
-    BrowserAnimationsModule,
-    MatToolbarModule,
-    MatSnackBarModule,
-    MatSidenavModule,
-    MatButtonToggleModule,
-    MatDatepickerModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatNativeDateModule,
-    MatMomentDateModule,
-    MatCardModule,
-    MatGridListModule,
-    MatTableModule,
-    MatPaginatorModule,
-    MatTooltipModule,
-    MatBottomSheetModule,
-    MatRippleModule
+    ChattingModule,
+    CctvModule
   ],
-  providers: [HttpConfigInterceptorService],
-  bootstrap: [AppComponent],
+  providers: [],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

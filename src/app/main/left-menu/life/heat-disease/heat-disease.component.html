@@ -1,0 +1,45 @@
+<div class="layer floating-box heat_disease" id="heat_disease">
+  <div class="floating-box-head">
+    <h2><span class="icon heat_disease"></span>온열질환 지수</h2>
+    <span class="close layer white" id="closeHeatDiseaseComponent" (click)="closeHeatDiseaseComponent()"></span>
+  </div>
+  <div class="floating-box-body">
+    <div class="legend-wrap">
+      <!--        <label>꽃가루위험농도 지수 범례</label>-->
+      <div class="dropdown">
+        <strong class="dropdown-toggle">노인 온열질환 범례</strong>
+        <ul class="dropdown-menu">
+          <li><a href="#">노인</a></li>
+          <li><a href="#">어린이</a></li>
+          <li><a href="#">농촌</a></li>
+          <li><a href="#">비닐하우스</a></li>
+          <li><a href="#">취약주거환경</a></li>
+          <li><a href="#">도로</a></li>
+          <li><a href="#">건설현장</a></li>
+        </ul>
+      </div>
+      <ul class="legend">
+        <li class="warning"><span></span> 경고</li>
+        <li class="attention"><span></span> 주의</li>
+        <li class="interesting"><span></span> 관심</li>
+        <li class="nice"><span></span> 쾌적</li>
+      </ul>
+    </div>
+    <div class="select-time">
+      <label><span class="icon calendar"></span> 시간선택</label>
+      <input type="text" value="2022년 08월 14일">
+    </div>
+    <button class="btn-action">액션</button>
+    <div class="insight-wrap collapse-wrap">
+      <h3>인사이트 <i class="collapse-call"></i></h3>
+      <div class="collapse">
+        <ul class="list-insight">
+<!--          <li><a href="#">결빙취약구간 산정</a></li>-->
+<!--          <li><a href="#">결빙사고다발구간 분석</a></li>-->
+<!--          <li><a href="#">상습결빙구간 분석</a></li>-->
+        </ul>
+        <button class="btn-insight-register">인사이트 등록</button>
+      </div>
+    </div>
+  </div>
+</div>

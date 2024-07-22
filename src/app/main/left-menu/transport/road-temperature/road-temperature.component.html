@@ -1,0 +1,35 @@
+<div class="layer floating-box road_surface_temperature" id="road_surface_temperature">
+  <div class="floating-box-head">
+    <h2><span class="icon road-temperature"></span>노면온도예측</h2>
+    <span class="close layer white" id="closeRoadTempComponent" (click)="closeRoadTempComponent()"></span>
+  </div>
+  <div class="floating-box-body">
+    <div class="legend-wrap">
+      <label>노면온도예측 범례</label>
+      <div class="legend">
+        <div class="progressbar-wrap">
+          <div class="unit">°C</div>
+          <strong class="progressbar"></strong>
+          <div class="temp-limited">
+            <span class="low">-20</span>
+            <span class="high">50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="select-time">
+      <label><span class="icon calendar"></span> 시간선택</label>
+      <input type="text" value="2022년 10월 12일">
+    </div>
+    <button class="btn-action">액션</button>
+    <div class="insight-wrap collapse-wrap">
+      <h3>인사이트 <i class="collapse-call"></i></h3>
+      <div class="collapse">
+        <ul class="list-insight">
+          <li><a href="#">상세복사량 산출 자료</a></li>
+        </ul>
+        <button class="btn-insight-register">인사이트 등록</button>
+      </div>
+    </div>
+  </div>
+</div>

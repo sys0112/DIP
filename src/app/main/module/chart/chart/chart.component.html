@@ -1,0 +1,130 @@
+<div id="side-wrap-original" class="side-wrap original">
+  <div class="statistics-wrap">
+    <span class="wrap-collapse" id="chart-side-btn">
+      <i class="rotate"></i>
+    </span>
+    <div class="statistics-head">
+      <div class="input-button">
+        <input type="text" class="form-control" value="송파구">
+        <a href="#" class="search"></a>
+      </div>
+      <div class="date">
+        <label>기준날짜</label>
+        <strong>2022년 08월 14일</strong>
+      </div>
+    </div>
+    <div class="statistics-body">
+      <!-- 과거 데이터 -->
+      <div class="section past" style="z-index:3">
+        <div class="collapse-wrap">
+          <h2>과거 데이터 <i class="collapse-call"></i></h2>
+          <div class="collapse">
+            <h3>{{ selectedPastChart }}
+              <div class="dropdown outlined rounded">
+                <strong class="dropdown-toggle">통계목록 선택</strong>
+                <ul class="dropdown-menu">
+                  <li><a href="#" (click)="selectChart('기온','past','temp')">기온</a></li>
+                  <li><a href="#" (click)="selectChart('풍속/기압','past','wind')">풍속/기압</a></li>
+                  <li><a href="#" (click)="selectChart('습도','past','hum')">습도</a></li>
+                  <li><a href="#" (click)="selectChart('강수량','past','rain')">강수량</a></li>
+                  <li><a href="#" (click)="selectChart('노면온도','past','groundTemp')">노면온도</a></li>
+                </ul>
+              </div>
+            </h3>
+            <div class="chart-area" attr.chart-type={{this.chartType}}>
+              <app-chart-past (click)="hideChart('past', pastChartData, 'day')"></app-chart-past>
+              <div class="condition-select">
+                <label style="width:48px;">구분</label>
+                <div class="dropdown no-border" style="width:65px;">
+                  <strong class="dropdown-toggle">{{selectedPastConditionType}}&nbsp;</strong>
+                  <ul class="dropdown-menu">
+                    <li (click)="selectedPastConditionType = '계절'"><a href="#">계절</a></li>
+                    <li (click)="selectedPastConditionType = '년'"><a href="#">년</a></li>
+                    <li (click)="selectedPastConditionType = '월'"><a href="#">월</a></li>
+                    <li (click)="selectedPastConditionType = '일'"><a href="#">일</a></li>
+                  </ul>
+                </div>
+                <label style="width:48px;">기간</label>
+              </div>
+              <app-chart-condition-past-season *ngIf="selectedPastConditionType === '계절'" (requestChartData)="drawPastChart($event)"></app-chart-condition-past-season>
+              <app-chart-condition-past-year *ngIf="selectedPastConditionType === '년'" (requestChartData)="drawPastChart($event)"></app-chart-condition-past-year>
+              <app-chart-condition-past-month *ngIf="selectedPastConditionType === '월'" (requestChartData)="drawPastChart($event)"></app-chart-condition-past-month>
+              <app-chart-condition-past-day *ngIf="selectedPastConditionType === '일'" (requestChartData)="drawPastChart($event)"></app-chart-condition-past-day>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 실시간 데이터 -->
+      <div class="section real-time" style="z-index:2">
+        <div class="collapse-wrap">
+          <h2>실시간 데이터 <i class="collapse-call"></i></h2>
+          <div class="collapse">
+            <h3>{{ selectedNowChart }}
+              <div class="dropdown outlined rounded">
+                <strong class="dropdown-toggle">통계목록 선택</strong>
+                <ul class="dropdown-menu">
+                  <li><a href="#" (click)="selectChart('기온','now','temp')">기온</a></li>
+                  <li><a href="#" (click)="selectChart('풍속/기압','now','wind')">풍속/기압</a></li>
+                  <li><a href="#" (click)="selectChart('습도','now','hum')">습도</a></li>
+                  <li><a href="#" (click)="selectChart('강수량','now','rain')">강수량</a></li>
+                  <li><a href="#" (click)="selectChart('노면온도','now','groundTemp')">노면온도</a></li>
+                </ul>
+              </div>
+            </h3>
+            <div class="chart-area" attr.chart-type={{this.chartType}}>
+              <app-chart-now (click)="hideChart('now', nowChartData, 'hour')"></app-chart-now>
+              <div class="condition-select">
+                <label><span>기준날짜</span>로부터</label>
+                <div class="dropdown color">
+                  <strong class="dropdown-toggle">+24</strong>
+                  <ul class="dropdown-menu">
+                    <li><a href="#">+24</a></li>
+                    <li><a href="#">+48</a></li>
+                    <li><a href="#">+72</a></li>
+                  </ul>
+                </div>
+                <label>시간</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 예측 데이터 -->
+      <div class="section forecast" style="z-index:1">
+        <div class="collapse-wrap">
+          <h2>예측 데이터 <i class="collapse-call"></i></h2>
+          <div class="collapse">
+            <h3>{{ selectedFutureChart }}
+              <div class="dropdown outlined rounded">
+                <strong class="dropdown-toggle">통계목록 선택</strong>
+                <ul class="dropdown-menu">
+                  <li><a href="#" (click)="selectChart('기온','future','temp')">기온</a></li>
+                  <li><a href="#" (click)="selectChart('풍속/기압','future','wind')">풍속/기압</a></li>
+                  <li><a href="#" (click)="selectChart('습도','future','hum')">습도</a></li>
+                  <li><a href="#" (click)="selectChart('강수량','future','rain')">강수량</a></li>
+                  <li><a href="#" (click)="selectChart('노면온도','future','groundTemp')">노면온도</a></li>
+                </ul>
+              </div>
+            </h3>
+            <div class="chart-area" attr.chart-type={{this.chartType}}>
+              <app-chart-future  (click)="hideChart('future', futureChartData, 'day')"></app-chart-future>
+              <div class="condition-select">
+                <label>구분</label>
+                <strong>
+                  <div class="dropdown no-border" style="width:80px;">
+                    <strong class="dropdown-toggle">단기</strong>
+                    <ul class="dropdown-menu">
+                      <li><a href="#">단기</a></li>
+                      <li><a href="#">중기</a></li>
+                      <li><a href="#">장기</a></li>
+                    </ul>
+                  </div>
+                </strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

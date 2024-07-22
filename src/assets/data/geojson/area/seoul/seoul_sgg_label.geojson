@@ -1,0 +1,32 @@
+{
+"type": "FeatureCollection",
+"name": "sgg_seoul_label",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "NM": "강동구", "ADM_SE": "11740", "ID": 125 }, "geometry": { "type": "Point", "coordinates": [ 127.147014600540302, 37.550451355834845 ] } },
+{ "type": "Feature", "properties": { "NM": "송파구", "ADM_SE": "11710", "ID": 126 }, "geometry": { "type": "Point", "coordinates": [ 127.115291074777659, 37.505620756517935 ] } },
+{ "type": "Feature", "properties": { "NM": "강남구", "ADM_SE": "11680", "ID": 127 }, "geometry": { "type": "Point", "coordinates": [ 127.064456530799603, 37.490757007387778 ] } },
+{ "type": "Feature", "properties": { "NM": "서초구", "ADM_SE": "11650", "ID": 128 }, "geometry": { "type": "Point", "coordinates": [ 127.017257491995323, 37.483857977004462 ] } },
+{ "type": "Feature", "properties": { "NM": "관악구", "ADM_SE": "11620", "ID": 129 }, "geometry": { "type": "Point", "coordinates": [ 126.945335513396216, 37.467376557445476 ] } },
+{ "type": "Feature", "properties": { "NM": "동작구", "ADM_SE": "11590", "ID": 130 }, "geometry": { "type": "Point", "coordinates": [ 126.951427253662985, 37.504881605309919 ] } },
+{ "type": "Feature", "properties": { "NM": "영등포구", "ADM_SE": "11560", "ID": 131 }, "geometry": { "type": "Point", "coordinates": [ 126.910169413163956, 37.522309845851701 ] } },
+{ "type": "Feature", "properties": { "NM": "금천구", "ADM_SE": "11545", "ID": 132 }, "geometry": { "type": "Point", "coordinates": [ 126.900817668593049, 37.460569123257116 ] } },
+{ "type": "Feature", "properties": { "NM": "구로구", "ADM_SE": "11530", "ID": 133 }, "geometry": { "type": "Point", "coordinates": [ 126.848334616274684, 37.497326920144019 ] } },
+{ "type": "Feature", "properties": { "NM": "강서구", "ADM_SE": "11500", "ID": 134 }, "geometry": { "type": "Point", "coordinates": [ 126.831359523371361, 37.562337866989964 ] } },
+{ "type": "Feature", "properties": { "NM": "양천구", "ADM_SE": "11470", "ID": 135 }, "geometry": { "type": "Point", "coordinates": [ 126.855787096085862, 37.519003531428773 ] } },
+{ "type": "Feature", "properties": { "NM": "마포구", "ADM_SE": "11440", "ID": 136 }, "geometry": { "type": "Point", "coordinates": [ 126.908264021161614, 37.559312219476439 ] } },
+{ "type": "Feature", "properties": { "NM": "서대문구", "ADM_SE": "11410", "ID": 137 }, "geometry": { "type": "Point", "coordinates": [ 126.93906323252925, 37.577786455470985 ] } },
+{ "type": "Feature", "properties": { "NM": "은평구", "ADM_SE": "11380", "ID": 138 }, "geometry": { "type": "Point", "coordinates": [ 126.927028328478002, 37.619215352284215 ] } },
+{ "type": "Feature", "properties": { "NM": "노원구", "ADM_SE": "11350", "ID": 139 }, "geometry": { "type": "Point", "coordinates": [ 127.075033648210905, 37.652516328756491 ] } },
+{ "type": "Feature", "properties": { "NM": "도봉구", "ADM_SE": "11320", "ID": 140 }, "geometry": { "type": "Point", "coordinates": [ 127.032366995069268, 37.669105278540144 ] } },
+{ "type": "Feature", "properties": { "NM": "강북구", "ADM_SE": "11305", "ID": 141 }, "geometry": { "type": "Point", "coordinates": [ 127.013531252089692, 37.637128742718104 ] } },
+{ "type": "Feature", "properties": { "NM": "성북구", "ADM_SE": "11290", "ID": 142 }, "geometry": { "type": "Point", "coordinates": [ 127.01808554530767, 37.600726786720855 ] } },
+{ "type": "Feature", "properties": { "NM": "중랑구", "ADM_SE": "11260", "ID": 143 }, "geometry": { "type": "Point", "coordinates": [ 127.092883940892946, 37.597819019281864 ] } },
+{ "type": "Feature", "properties": { "NM": "동대문구", "ADM_SE": "11230", "ID": 144 }, "geometry": { "type": "Point", "coordinates": [ 127.054848213655021, 37.581957252662818 ] } },
+{ "type": "Feature", "properties": { "NM": "광진구", "ADM_SE": "11215", "ID": 145 }, "geometry": { "type": "Point", "coordinates": [ 127.085745765562663, 37.546721656685456 ] } },
+{ "type": "Feature", "properties": { "NM": "성동구", "ADM_SE": "11200", "ID": 146 }, "geometry": { "type": "Point", "coordinates": [ 127.041058792002829, 37.55103004299685 ] } },
+{ "type": "Feature", "properties": { "NM": "용산구", "ADM_SE": "11170", "ID": 147 }, "geometry": { "type": "Point", "coordinates": [ 126.979907628129524, 37.531385558184077 ] } },
+{ "type": "Feature", "properties": { "NM": "중구", "ADM_SE": "11140", "ID": 148 }, "geometry": { "type": "Point", "coordinates": [ 126.995968293445856, 37.560142872150635 ] } },
+{ "type": "Feature", "properties": { "NM": "종로구", "ADM_SE": "11110", "ID": 149 }, "geometry": { "type": "Point", "coordinates": [ 126.975026773065153, 37.586292250375521 ] } }
+]
+}

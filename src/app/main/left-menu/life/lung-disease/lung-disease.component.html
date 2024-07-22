@@ -1,0 +1,46 @@
+<div class="layer floating-box lung_disease" id="lung_disease">
+  <div class="floating-box-head">
+    <h2><span class="icon lung_disease"></span>천식예측</h2>
+    <span class="close layer white" id="closeLungDiseaseComponent" (click)="closeLungDiseaseComponent()"></span>
+  </div>
+  <div class="floating-box-body">
+    <div class="legend-wrap">
+      <div class="dropdown">
+        <strong class="dropdown-toggle">9세 미만(A0)</strong>
+        <ul class="dropdown-menu">
+          <li><a href="#">9세 미만(A0)</a></li>
+          <li><a href="#">10대(A1)</a></li>
+          <li><a href="#">20대(A2)</a></li>
+          <li><a href="#">30대(A3)</a></li>
+          <li><a href="#">40대(A4)</a></li>
+          <li><a href="#">50대(A5)</a></li>
+          <li><a href="#">60대(A6)</a></li>
+          <li><a href="#">전체연령(AA)</a></li>
+        </ul>
+      </div>
+<!--      <label>천식폐질환가능 지수 범례</label>-->
+      <ul class="legend">
+        <li class="warning"><span></span> 경고</li>
+        <li class="attention"><span></span> 주의</li>
+        <li class="interesting"><span></span> 관심</li>
+        <li class="nice"><span></span> 쾌적</li>
+      </ul>
+    </div>
+    <div class="select-time">
+      <label><span class="icon calendar"></span> 시간선택</label>
+      <input type="text" value="2022년 08월 14일">
+    </div>
+    <button class="btn-action">액션</button>
+    <div class="insight-wrap collapse-wrap">
+      <h3>인사이트 <i class="collapse-call"></i></h3>
+      <div class="collapse">
+        <ul class="list-insight">
+<!--          <li><a href="#">결빙취약구간 산정</a></li>-->
+<!--          <li><a href="#">결빙사고다발구간 분석</a></li>-->
+<!--          <li><a href="#">상습결빙구간 분석</a></li>-->
+        </ul>
+        <button class="btn-insight-register">인사이트 등록</button>
+      </div>
+    </div>
+  </div>
+</div>

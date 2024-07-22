@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "sido_gyeonggi",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "ID": 2, "NM": "경기도", "ADM_SE": null }, "geometry": { "type": "Point", "coordinates": [ 127.045307797951423, 37.90508311019618 ] } }
+]
+}
