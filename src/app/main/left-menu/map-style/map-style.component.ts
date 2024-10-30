@@ -4,7 +4,14 @@ import {CesiumTileService} from "../../../cesium/service/cesium-tile.service";
 
 declare const $:any;
 declare const Cesium: any;
-
+interface RegionBounds {
+  [key: string]: {
+    west: number;
+    south: number;
+    east: number;
+    north: number;
+  }
+}
 interface GeoJSONFeature {
   type: string;
   geometry: {
@@ -32,6 +39,86 @@ interface Location {
   type: 'geojson' | 'wms';  // 위치 타입 구분
 }
 
+const REGION_BOUNDS: RegionBounds = {
+  'cheongju_seowon': {
+    west: 127.2852,
+    south: 36.4466,
+    east: 127.3874,
+    north: 36.6139
+  },
+  'chungju': {
+    west: 127.7243,
+    south: 36.8227,
+    east: 128.1143,
+    north: 37.2414
+  },
+  'cheongju_sangdang': {
+    west: 127.3374,
+    south: 36.4053,
+    east: 127.6043,
+    north: 36.7527
+  },
+  'yeongdong': {
+    west: 127.6043,
+    south: 36.0688,
+    east: 127.9843,
+    north: 36.3714
+  },
+  'cheongju_cheongwon': {
+    west: 127.2443,
+    south: 36.6121,
+    east: 127.4874,
+    north: 36.7489
+  },
+  'boeun': {
+    west: 127.5043,
+    south: 36.3614,
+    east: 127.8143,
+    north: 36.6014
+  },
+  'goesan': {
+    west: 127.5743,
+    south: 36.5614,
+    east: 127.9943,
+    north: 36.8914
+  },
+  'jecheon': {
+    west: 127.8443,
+    south: 36.8314,
+    east: 128.1843,
+    north: 37.2714
+  },
+  'cheongju_heungdeok': {
+    west: 127.2143,
+    south: 36.5314,
+    east: 127.3743,
+    north: 36.6914
+  },
+  'jeungpyeong': {
+    west: 127.5243,
+    south: 36.7514,
+    east: 127.6243,
+    north: 36.9114
+  },
+  'okcheon': {
+    west: 127.4825,
+    south: 36.1688,
+    east: 127.8939,
+    north: 36.4478
+  },
+  'danyang': {
+    west: 128.1443,
+    south: 36.8214,
+    east: 128.4843,
+    north: 37.1914
+  },
+  'eumseong': {
+    west: 127.3443,
+    south: 36.8914,
+    east: 127.6443,
+    north: 37.2114
+  }
+};
 @Component({
   selector: 'app-map-style',
   templateUrl: './map-style.component.html',
@@ -9475,70 +9562,6 @@ export class MapStyleComponent {
 
   }
 
-  openCustom() {
-    if(this.customLayerOpenStatus)
-      this.customLayerOpenStatus = false;
-    else
-      this.customLayerOpenStatus = true;
-  }
-
-  load3DBuilding(tilesetBuildingStatus: boolean) {
-    this.viewer.scene.primitives._primitives[0].show = tilesetBuildingStatus;
-    this.tileBuildingStatus = tilesetBuildingStatus;
-  }
-
-  loadTerrain(tileTerrainStatus: boolean) {
-    this.cesiumTileService.loadTerrain(this.viewer, tileTerrainStatus);
-    this.tileTerrainStatus = tileTerrainStatus;
-  }
-  wmsLayer(num: number) {
-    if (this.activeWmsLayer === num) {
-      // 이미 활성화된 레이어를 클릭한 경우, 레이어를 제거합니다
-      this.removeWmsLayer();
-      this.activeWmsLayer = null;
-    } else {
-      // 다른 레이어가 선택된 경우, 기존 레이어를 제거하고 새 레이어를 추가합니다
-      this.removeWmsLayer();
-      this.addWmsLayer(num);
-      this.activeWmsLayer = num;
-    }
-  }
-  private addWmsLayer(num: number) {
-    const wmsUrl = 'http://182.213.27.103:50011/geoserver/floorcity/wms';
-    const layerName = num === 15 ? 'floorcity:flood_sim_h_0003' : 'floorcity:flood_sim_h_0006';
-
-    const west = 127.2852253307985;
-    const south = 36.74663125386315;
-    const east = 127.58737660953265;
-    const north = 37.01388560691621;
-
-    const layer = new Cesium.WebMapServiceImageryProvider({
-      url: wmsUrl,
-      layers: layerName,
-      parameters: {
-        service: 'WMS',
-        version: '1.1.0',
-        request: 'GetMap',
-        styles: '',
-        format: 'image/png',
-        transparent: true
-      },
-      rectangle: Cesium.Rectangle.fromDegrees(west, south, east, north)
-    });
-
-    const addedLayer = this.viewer.imageryLayers.addImageryProvider(layer);
-    this.wmsLayers = [{ num: num, layer: addedLayer }];
-
-    // 레이어 추가 후 해당 위치로 이동
-    this.flyToRectangle(west, south, east, north);
-  }
-  private flyToRectangle(west: number, south: number, east: number, north: number) {
-    this.viewer.camera.flyTo({
-      destination: Cesium.Rectangle.fromDegrees(west, south, east, north),
-      duration: 1
-    });
-  }
-
   private removeWmsLayer() {
     if (this.wmsLayers.length > 0) {
       this.viewer.imageryLayers.remove(this.wmsLayers[0].layer);
@@ -9560,13 +9583,8 @@ export class MapStyleComponent {
     // WMS 레이어 추가
     const wmsUrl = 'http://182.213.27.103:50011/geoserver/floorcity/wms';
 
-    // 옥천군의 경계 좌표 (다른 지역은 해당 지역의 좌표로 수정 필요)
-    const bounds = {
-      west: 127.48251774171155,
-      south: 36.16877410011551,
-      east: 127.89390427742106,
-      north: 36.44782164801193
-    };
+    const bounds = REGION_BOUNDS[selectedLoc.value];
+    if (!bounds) return;
 
     const layer = new Cesium.WebMapServiceImageryProvider({
       url: wmsUrl,
@@ -9578,13 +9596,7 @@ export class MapStyleComponent {
         styles: '',
         format: 'image/png',
         transparent: true
-      },
-      rectangle: Cesium.Rectangle.fromDegrees(
-        bounds.west,
-        bounds.south,
-        bounds.east,
-        bounds.north
-      )
+      }
     });
 
     const addedLayer = this.viewer.imageryLayers.addImageryProvider(layer);
@@ -9596,9 +9608,6 @@ export class MapStyleComponent {
     }];
 
     this.activeLayer = layerName;
-
-    // 해당 영역으로 이동
-    this.flyToRectangle(bounds.west, bounds.south, bounds.east, bounds.north);
   }
 
   // onLayerChange 함수 수정
@@ -9623,7 +9632,7 @@ export class MapStyleComponent {
     if (!selectedLoc) return;
 
     if (selectedLoc.type === 'geojson') {
-      // 기존 GeoJSON 처리 로직
+      // 기존 GeoJSON 처리 로직 유지
       const geojsonData = {
         "type": "FeatureCollection",
         "features": this.getFeaturesByLocation(this.selectedLocation)
@@ -9653,19 +9662,33 @@ export class MapStyleComponent {
         });
       });
     }
-    // WMS 타입인 경우 기본 레이어 표시 준비
+    // WMS 타입인 경우
     else if (selectedLoc.type === 'wms') {
-      // 선택된 지역의 기본 max 레이어 찾기
-      const defaultLayer = this.availableLayers.find(layer =>
-        layer.admin_area_eng_name === selectedLoc.value &&
-        layer.time_step === 'max'
-      );
+      const bounds = REGION_BOUNDS[selectedLoc.value];
+      if (bounds) {
+        // 선택된 지역의 기본 max 레이어 찾기
+        const defaultLayer = this.availableLayers.find(layer =>
+          layer.admin_area_eng_name === selectedLoc.value &&
+          layer.time_step === 'max'
+        );
 
-      if (defaultLayer) {
-        this.selectedDuration = defaultLayer.duration;
-        this.selectedRainfall = defaultLayer.rainfall;
-        // 자동으로 레이어 표시
-        this.analyzeFlood();
+        if (defaultLayer) {
+          this.selectedDuration = defaultLayer.duration;
+          this.selectedRainfall = defaultLayer.rainfall;
+          // 자동으로 레이어 표시
+          this.analyzeFlood();
+        }
+
+        // 해당 지역으로 카메라 이동
+        this.viewer.camera.flyTo({
+          destination: Cesium.Rectangle.fromDegrees(
+            bounds.west,
+            bounds.south,
+            bounds.east,
+            bounds.north
+          ),
+          duration: 1
+        });
       }
     }
   }
