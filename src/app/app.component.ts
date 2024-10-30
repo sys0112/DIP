@@ -4,7 +4,6 @@ import {CesiumComponent} from "./cesium/cesium.component";
 declare const Cesium: any;
 import {DataShareService} from "./main/common-service/data-share.service";
 import {CctvComponentData} from "./interface/cctv.interface";
-import {CctvComponent} from "./main/module/cctv/cctv.component";
 import {AreaViewerLevel, CesiumBackgroundService} from "./cesium/service/cesium-background.service";
 import {CesiumTileService} from "./cesium/service/cesium-tile.service";
 
@@ -18,14 +17,13 @@ declare const $:any;
 export class AppComponent implements OnInit{
 
   @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
-  @ViewChild(CctvComponent) cctvComponent: CctvComponent | undefined;
 
   constructor(private cesiumService: CesiumService,
               private dataShareService: DataShareService,
               private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService) { }
 
-  title = '도시와홍수';
+  title = 'Urban and City Flood AI Simulation Anti Disaster System';
 
   /** viewer 객체 **/
   viewer: any = undefined;
