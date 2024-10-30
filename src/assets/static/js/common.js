@@ -205,9 +205,9 @@ $(function () {
   // quick-menu position
   function elPosition() {
     $('.original').css({'right': 0 - $('.side-wrap').width(), 'z-index': -9999}); // 김선우 추가
-    $('.quick-menu').css('left', $('.side-wrap').offset().left - $('.quick-menu').width() - 16);
-    $('.zoom-wrap').css('left', $('.side-wrap').offset().left - $('.zoom-wrap').width() - 16);
-    $('.altitude-angle').css('left', $('.side-wrap').offset().left - $('.altitude-angle').width() - 16);
+    $('.quick-menu').css('left', $('.side-wrap').offset().left - $('.quick-menu').width() - 50);
+    $('.zoom-wrap').css('left', $('.side-wrap').offset().left - $('.zoom-wrap').width() - 50);
+    $('.altitude-angle').css('left', $('.side-wrap').offset().left - $('.altitude-angle').width() - 50);
   }
 
   elPosition();

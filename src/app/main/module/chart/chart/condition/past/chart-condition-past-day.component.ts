@@ -71,8 +71,6 @@ export class ChartConditionPastDayComponent implements OnInit, AfterViewChecked 
   }
 
   async requestChartDataAndEmit() {
-    this.chartData = await this.chartService.getChartDataByCondition(this.chartConditionData);
-    this.requestChartData.emit(this.chartData);
   }
 
 }

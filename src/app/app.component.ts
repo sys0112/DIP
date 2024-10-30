@@ -25,7 +25,7 @@ export class AppComponent implements OnInit{
               private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService) { }
 
-  title = '기상DT';
+  title = '도시와홍수';
 
   /** viewer 객체 **/
   viewer: any = undefined;
@@ -46,11 +46,6 @@ export class AppComponent implements OnInit{
   cctvComponentData: CctvComponentData | undefined;
 
   ngOnInit() {
-    this.dataShareService.currentMessage.subscribe(cctvComponentData => {
-      this.cctvComponentData = cctvComponentData;
-      this.onCctv(cctvComponentData);
-    });
-
     this.viewer = this.cesiumService.initViewer();
     this.viewer.scene.screenSpaceCameraController.minimumZoomDistance = 500;
     this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
@@ -86,18 +81,6 @@ export class AppComponent implements OnInit{
       this.subViewer = null;
       this.cesiumService.destroySubViewer();
       this.cesiumComponent?.closeSubViewer();
-    }
-  }
-
-  onCctv(cctvComponentData: any) {
-    console.log(cctvComponentData);
-    console.log('onCctv : appComponent', cctvComponentData.isComponentActive);
-    if(cctvComponentData.isComponentActive) {
-      this.cctvComponentActive = cctvComponentData.isComponentActive;
-      this.cctvComponentData = cctvComponentData;
-    }
-    else {
-      this.cctvComponentActive = false;
     }
   }
 }

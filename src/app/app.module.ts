@@ -15,12 +15,7 @@ import {LungDiseaseComponent} from "./main/left-menu/life/lung-disease/lung-dise
 import {PollenComponent} from "./main/left-menu/life/pollen/pollen.component";
 import {ThunderStormComponent} from "./main/left-menu/life/thunder-storm/thunder-storm.component";
 import {FoodPoisoningComponent} from "./main/left-menu/life/food-poisoning/food-poisoning.component";
-import {FogComponent} from "./main/left-menu/transport/fog/fog.component";
-import {FreezingComponent} from "./main/left-menu/transport/freezing/freezing.component";
-import {ThunderStrokeComponent} from "./main/left-menu/transport/thunder-stroke/thunder-stroke.component";
 import {RainfallComponent} from "./main/left-menu/transport/rainfall/rainfall.component";
-import {SurfaceWaterComponent} from "./main/left-menu/transport/surface-water/surface-water.component";
-import {RoadTemperatureComponent} from "./main/left-menu/transport/road-temperature/road-temperature.component";
 import {ChartDetailComponent} from "./main/module/chart/chart-detail/chart-detail.component";
 import {CesiumComponent} from "./cesium/cesium.component";
 import {BottomComponent} from './main/quick-menu/bottom/bottom.component';
@@ -41,6 +36,7 @@ import { DatePickerModule } from './components/common/date-picker/date-picker.mo
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { environment } from '../environments/environment';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { FormsModule } from '@angular/forms';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -63,12 +59,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PollenComponent,
     ThunderStormComponent,
     FoodPoisoningComponent,
-    FogComponent,
-    FreezingComponent,
-    ThunderStrokeComponent,
     RainfallComponent,
-    SurfaceWaterComponent,
-    RoadTemperatureComponent,
     ChartDetailComponent,
     CesiumComponent,
     BottomComponent,
@@ -79,7 +70,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     EnergeComponent,
     EnvironmentComponent,
     LifeComponent,
-    TransportComponent
   ],
   imports: [
     BrowserModule,
@@ -93,6 +83,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     }),
     HttpClientModule,
     ChattingModule,
+    FormsModule,
     CctvModule,
     DatePickerModule
   ],

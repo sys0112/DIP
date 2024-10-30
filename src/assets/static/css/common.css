@@ -37,7 +37,7 @@ i.collapse-call:hover {opacity:.5;}
 i.collapse-call.rotate {transform:rotate(180deg);transition:.3s;}
 
 /* layer close */
-.close.white {width:13px;height:13px;background:url("../images/icon_close_white.png") no-repeat center;}
+.close.white {width:12px;height:12px;background:url("../images/icon_close_white.png") no-repeat center;}
 .close.black {width:14px;height:14px;background:url("../images/icon_close_black.png") no-repeat center;transition: .3s;cursor:pointer;}
 .close:hover {transform:rotate(180deg);transition: .3s; cursor: pointer;}
 
@@ -54,8 +54,8 @@ i.collapse-call.rotate {transform:rotate(180deg);transition:.3s;}
 .lds-ellipsis div {
   position: absolute;
   top: 33px;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #e4e4e4;
   animation-timing-function: cubic-bezier(0, 1, 1, 0);

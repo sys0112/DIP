@@ -36,7 +36,5 @@ export class ChartConditionPastYearComponent implements OnInit {
   }
 
   async requestChartDataAndEmit() {
-    this.chartData = await this.chartService.getChartDataByCondition(this.chartConditionData);
-    this.requestChartData.emit(this.chartData);
   }
 }
