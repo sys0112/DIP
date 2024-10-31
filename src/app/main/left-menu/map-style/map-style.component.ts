@@ -1,9 +1,63 @@
-import {Component, ElementRef, Input, ViewChild} from '@angular/core';
+import { Component, ElementRef, Injectable, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {AreaViewerLevel, CesiumBackgroundService} from "../../../cesium/service/cesium-background.service";
 import {CesiumTileService} from "../../../cesium/service/cesium-tile.service";
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 declare const $:any;
 declare const Cesium: any;
+// water-level.interface.ts
+export interface WaterLevelResponse {
+  content: WaterLevelData[];
+  links: any[];
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WaterLevelService {
+  private readonly API_KEY = '98FE9053-BB62-431E-ADE6-0BC54AEE023A';
+  private readonly BASE_URL = 'https://api.hrfco.go.kr';
+
+  constructor(private http: HttpClient) {}
+
+  getWaterLevel(observationCode: string): Observable<WaterLevelResponse> {
+    const now = new Date();
+    const end = this.formatDate(now);
+    const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
+    debugger;
+    const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
+    return this.http.get<WaterLevelResponse>(url);
+  }
+
+  private formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}${month}${day}${hours}${minutes}`;
+  }
+}
+
+export interface WaterLevelData {
+  wlobscd: string;    // 관측소 코드
+  ymdhm: string;      // 관측시간
+  wl: string;         // 수위
+  fw: string;         // 유량
+  links: any[];
+}
+// map-style.component.ts
+interface DamLevel {
+  facilityName: string;
+  observationCode: string;
+  warningLevel: string;
+  latitude: number;
+  longitude: number;
+  status?: string;
+  currentLevel?: number;
+}
+
 interface RegionBounds {
   [key: string]: {
     west: number;
@@ -124,7 +178,7 @@ const REGION_BOUNDS: RegionBounds = {
   templateUrl: './map-style.component.html',
   styleUrls: ['./map-style.component.css']
 })
-export class MapStyleComponent {
+export class MapStyleComponent implements OnInit, OnDestroy{
 
   @Input() viewer: any;
   @Input() buildingTile: any;
@@ -141,9 +195,24 @@ export class MapStyleComponent {
   activeWmsLayer: number | null = null;
   wmsLayers: any = [];
   constructor(private cesiumBackgroundService: CesiumBackgroundService,
-              private cesiumTileService: CesiumTileService) {
+              private cesiumTileService: CesiumTileService,
+              private waterLevelService: WaterLevelService) {
   }
 
+  private updateInterval: any;
+
+
+  ngOnInit() {
+    if (this.showDamLevels) {
+      this.showDams();
+      this.startWaterLevelUpdates();
+    }
+  }
+
+  ngOnDestroy() {
+    this.hideDams();
+    this.stopWaterLevelUpdates();
+  }
   durations = [30, 60, 90, 120];
   rainfalls = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
 
@@ -152,6 +221,537 @@ export class MapStyleComponent {
   activeLayer: string | null = null;
 
   // 새로운 속성들
+
+  showDamLevels: boolean = true;
+  damLevels: DamLevel[] = [
+    {
+      facilityName: "단양군(단양1교)",
+      observationCode: "1003645",
+      warningLevel: "4.00m/5.00m",
+      latitude: 36.931304,
+      longitude: 128.33573
+    },
+    {
+      facilityName: "충주시(탄금교)",
+      observationCode: "1005605",
+      warningLevel: "",
+      latitude: 36.988623,
+      longitude: 127.88904
+    },
+    {
+      facilityName: "단양군(상진대교)",
+      observationCode: "1003644",
+      warningLevel: "",
+      latitude: 36.980458,
+      longitude: 128.34527
+    },
+    {
+      facilityName: "충주시(명서교)",
+      observationCode: "1003662",
+      warningLevel: "",
+      latitude: 37.070587,
+      longitude: 128.02991
+    },
+    {
+      facilityName: "괴산군(수전교)",
+      observationCode: "1004645",
+      warningLevel: "",
+      latitude: 36.76768,
+      longitude: 127.84327
+    },
+    {
+      facilityName: "제천시(청풍교)",
+      observationCode: "1003655",
+      warningLevel: "",
+      latitude: 37.002769,
+      longitude: 128.18007
+    },
+    {
+      facilityName: "충주시(목계교)",
+      observationCode: "1005640",
+      warningLevel: "",
+      latitude: 37.076049,
+      longitude: 127.88098
+    },
+    {
+      facilityName: "충주시(팔봉교)",
+      observationCode: "1004685",
+      warningLevel: "",
+      latitude: 36.89966,
+      longitude: 127.92112
+    },
+    {
+      facilityName: "충주시(향산리)",
+      observationCode: "1004690",
+      warningLevel: "",
+      latitude: 36.925463,
+      longitude: 127.92491
+    },
+    {
+      facilityName: "영동군(초강교)",
+      observationCode: "3004685",
+      warningLevel: "4.50m/5.50m",
+      latitude: 36.21118,
+      longitude: 127.71592
+    },
+    {
+      facilityName: "청주시(여암교)",
+      observationCode: "3011630",
+      warningLevel: "4.30m/4.80m",
+      latitude: 36.772289,
+      longitude: 127.5095
+    },
+    {
+      facilityName: "증평군(반탄교)",
+      observationCode: "3011625",
+      warningLevel: "2.50m/3.50m",
+      latitude: 36.784395,
+      longitude: 127.57248
+    },
+    {
+      facilityName: "영동군(호탄리)",
+      observationCode: "3004650",
+      warningLevel: "",
+      latitude: 36.131792,
+      longitude: 127.65016
+    },
+    {
+      facilityName: "영동군(심천교)",
+      observationCode: "3005690",
+      warningLevel: "",
+      latitude: 36.230963,
+      longitude: 127.72173
+    },
+    {
+      facilityName: "옥천군(이원대교)",
+      observationCode: "3006650",
+      warningLevel: "",
+      latitude: 36.240399,
+      longitude: 127.66971
+    },
+    {
+      facilityName: "보은군(산성교)",
+      observationCode: "3007610",
+      warningLevel: "",
+      latitude: 36.52024,
+      longitude: 127.71834
+    },
+    {
+      facilityName: "보은군(이평교)",
+      observationCode: "3007620",
+      warningLevel: "2.50m/3.50m",
+      latitude: 36.48963,
+      longitude: 127.72273
+    },
+    {
+      facilityName: "보은군(탄부교)",
+      observationCode: "3007640",
+      warningLevel: "",
+      latitude: 36.437284,
+      longitude: 127.8115
+    },
+    {
+      facilityName: "옥천군(산계교)",
+      observationCode: "3007660",
+      warningLevel: "4.00m/5.50m",
+      latitude: 36.318124,
+      longitude: 127.75832
+    },
+    {
+      facilityName: "청주시(흥덕교)",
+      observationCode: "3011645",
+      warningLevel: "4.00m/5.00m",
+      latitude: 36.646577,
+      longitude: 127.48137
+    },
+    {
+      facilityName: "청주시(팔결교)",
+      observationCode: "3011635",
+      warningLevel: "",
+      latitude: 36.714655,
+      longitude: 127.47539
+    },
+    {
+      facilityName: "청주시(환희교)",
+      observationCode: "3011660",
+      warningLevel: "3.40m/4.40m",
+      latitude: 36.673825,
+      longitude: 127.36267
+    },
+    {
+      facilityName: "청주시(미호천교)",
+      observationCode: "3011665",
+      warningLevel: "7.00m/8.00m",
+      latitude: 36.623383,
+      longitude: 127.35081
+    },
+    {
+      facilityName: "진천군(신정교)",
+      observationCode: "3011615",
+      warningLevel: "1.80m/2.30m",
+      latitude: 36.855179,
+      longitude: 127.46228
+    },
+    {
+      facilityName: "괴산군(목도교)",
+      observationCode: "1004693",
+      warningLevel: "5.20m/6.10m",
+      latitude: 36.86985,
+      longitude: 127.85591
+    },
+    {
+      facilityName: "단양군(오사리)",
+      observationCode: "1003630",
+      warningLevel: "",
+      latitude: 37.102716,
+      longitude: 128.51368
+    },
+    {
+      facilityName: "단양군(북벽교)",
+      observationCode: "1003632",
+      warningLevel: "",
+      latitude: 37.085226,
+      longitude: 128.48541
+    },
+    {
+      facilityName: "옥천군(산계리)",
+      observationCode: "3007670",
+      warningLevel: "",
+      latitude: 36.314501,
+      longitude: 127.73559
+    },
+    {
+      facilityName: "영동군(금상교)",
+      observationCode: "3005670",
+      warningLevel: "",
+      latitude: 36.225915,
+      longitude: 127.91264
+    },
+    {
+      facilityName: "영동군(율리)",
+      observationCode: "3005680",
+      warningLevel: "",
+      latitude: 36.230747,
+      longitude: 127.80578
+    },
+    {
+      facilityName: "영동군(양강교)",
+      observationCode: "3004690",
+      warningLevel: "5.00m/6.00m",
+      latitude: 36.212087,
+      longitude: 127.70758
+    },
+    {
+      facilityName: "영동군(영동제2교)",
+      observationCode: "",
+      warningLevel: "",
+      latitude: 36.177863,
+      longitude: 127.77321
+    },
+    {
+      facilityName: "영동군(백화교)",
+      observationCode: "3005675",
+      warningLevel: "",
+      latitude: 36.259947,
+      longitude: 127.89682
+    },
+    {
+      facilityName: "제천시(부수동교)",
+      observationCode: "1003658",
+      warningLevel: "4.00m/4.50m",
+      latitude: 37.14885,
+      longitude: 128.00902
+    },
+    {
+      facilityName: "제천시(팔송교)",
+      observationCode: "1003660",
+      warningLevel: "",
+      latitude: 37.147196,
+      longitude: 128.11969
+    },
+    {
+      facilityName: "제천시(구곡교)",
+      observationCode: "1003661",
+      warningLevel: "4.50m/5.50m",
+      latitude: 37.112044,
+      longitude: 128.10618
+    },
+    {
+      facilityName: "괴산군(비도교)",
+      observationCode: "1004646",
+      warningLevel: "3.00m/3.50m",
+      latitude: 36.789956,
+      longitude: 127.87813
+    },
+    {
+      facilityName: "충주시(국원대교)",
+      observationCode: "1004695",
+      warningLevel: "5.00m/6.00m",
+      latitude: 36.966086,
+      longitude: 127.87151
+    },
+    {
+      facilityName: "괴산군(추산교)",
+      observationCode: "1004670",
+      warningLevel: "",
+      latitude: 36.893749,
+      longitude: 127.81423
+    },
+    {
+      facilityName: "단양군(우화교)",
+      observationCode: "1003646",
+      warningLevel: "",
+      latitude: 36.933645,
+      longitude: 128.31903
+    },
+    {
+      facilityName: "청주시(옥화1교)",
+      observationCode: "1004620",
+      warningLevel: "",
+      latitude: 36.615333,
+      longitude: 127.70154
+    },
+    {
+      facilityName: "보은군(대양교)",
+      observationCode: "3007645",
+      warningLevel: "",
+      latitude: 36.421737,
+      longitude: 127.79834
+    },
+    {
+      facilityName: "단양군(덕천교)",
+      observationCode: "1003642",
+      warningLevel: "",
+      latitude: 37.005528,
+      longitude: 128.38917
+    },
+    {
+      facilityName: "단양군(가대교)",
+      observationCode: "1003636",
+      warningLevel: "",
+      latitude: 37.040042,
+      longitude: 128.40511
+    },
+    {
+      facilityName: "진천군(금곡교)",
+      observationCode: "3011617",
+      warningLevel: "",
+      latitude: 36.846933,
+      longitude: 127.53187
+    },
+    {
+      facilityName: "청주시(용평교)",
+      observationCode: "3011643",
+      warningLevel: "",
+      latitude: 36.611903,
+      longitude: 127.49781
+    },
+    {
+      facilityName: "진천군(가산교)",
+      observationCode: "3011620",
+      warningLevel: "",
+      latitude: 36.876413,
+      longitude: 127.47716
+    },
+    {
+      facilityName: "진천군(인산리)",
+      observationCode: "3011623",
+      warningLevel: "",
+      latitude: 36.865932,
+      longitude: 127.50603
+    },
+    {
+      facilityName: "진천군(오갑교)",
+      observationCode: "3011624",
+      warningLevel: "",
+      latitude: 36.845812,
+      longitude: 127.50487
+    },
+    {
+      facilityName: "옥천군(옥각교)",
+      observationCode: "3008630",
+      warningLevel: "3.40m/4.40m",
+      latitude: 36.318337,
+      longitude: 127.55569
+    },
+    {
+      facilityName: "음성군(총천교)",
+      observationCode: "1007610",
+      warningLevel: "3.20m/3.90m",
+      latitude: 37.070646,
+      longitude: 127.60457
+    },
+    {
+      facilityName: "청주시(대청댐)",
+      observationCode: "3008110",
+      warningLevel: "",
+      latitude: 36.47787,
+      longitude: 127.4807
+    },
+    {
+      facilityName: "진안군(용담댐)",
+      observationCode: "3001110",
+      warningLevel: "",
+      latitude: 35.945174,
+      longitude: 127.52459
+    },
+    {
+      facilityName: "충주시(충주댐)",
+      observationCode: "1003110",
+      warningLevel: "",
+      latitude: 37.00655,
+      longitude: 127.9929
+    },
+    {
+      facilityName: "괴산댐(괴산군)",
+      observationCode: "1004310",
+      warningLevel: "",
+      latitude: 36.75938,
+      longitude: 127.8433
+    }
+  ];
+
+// Keep this declaration:
+  private damEntities: { [key: string]: { point: any; label: any } } = {};
+  isPanelCollapsed: boolean = false;
+  selectedDam: DamLevel | null = null;
+
+  togglePanel() {
+    this.isPanelCollapsed = !this.isPanelCollapsed;
+  }
+
+  toggleDamLevels() {
+    // 체크박스 상태가 변경될 때마다 전체 제거 후 필요시 다시 생성
+    this.hideDams();
+    if (this.showDamLevels) {
+      this.showDams();
+    }
+  }
+
+  private showDams() {
+    if (!this.viewer) return;
+
+    this.damLevels.forEach(dam => {
+      // 이미 존재하는 엔티티는 생성하지 않음
+      if (this.damEntities[dam.facilityName]) return;
+
+      const pointEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        point: {
+          pixelSize: 10,
+          color: Cesium.Color.BLUE,
+          outlineColor: Cesium.Color.WHITE,
+          outlineWidth: 2
+        }
+      });
+
+      const labelEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        label: {
+          text: dam.facilityName,
+          font: '12px sans-serif',
+          fillColor: Cesium.Color.WHITE,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          outlineWidth: 2,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -10),
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.7)
+        }
+      });
+
+      this.damEntities[dam.facilityName] = {
+        point: pointEntity,
+        label: labelEntity
+      };
+    });
+  }
+
+  private hideDams() {
+    if (!this.viewer) return;
+
+    // 모든 엔티티 제거
+    Object.values(this.damEntities).forEach(entities => {
+      if (entities.point && this.viewer.entities.contains(entities.point)) {
+        this.viewer.entities.remove(entities.point);
+      }
+      if (entities.label && this.viewer.entities.contains(entities.label)) {
+        this.viewer.entities.remove(entities.label);
+      }
+    });
+    this.damEntities = {}; // 객체 초기화
+  }
+
+  flyToDam(dam: DamLevel) {
+    this.selectedDam = dam;
+    if (!this.viewer) return;
+
+    this.viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(
+        dam.longitude,
+        dam.latitude,
+        10000
+      ),
+      duration: 2
+    });
+  }
+
+
+  private startWaterLevelUpdates() {
+    // 즉시 첫 업데이트 실행
+    this.updateWaterLevels();
+
+    // 10분마다 업데이트
+    this.updateInterval = setInterval(() => {
+      this.updateWaterLevels();
+    }, 10 * 60 * 1000);
+  }
+
+  private stopWaterLevelUpdates() {
+    if (this.updateInterval) {
+      clearInterval(this.updateInterval);
+    }
+  }
+
+  private updateWaterLevels() {
+    this.damLevels.forEach(dam => {
+      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
+        next: (response) => {
+          if (response.content && response.content.length > 0) {
+            const latestData = response.content[0];
+            let wl = "0"
+            debugger;
+            if (latestData.wl !== ' ') {
+              wl = latestData.wl;
+            } else {
+              wl = "0";
+            }
+            const waterLevel = parseFloat(wl);
+            dam.currentLevel = waterLevel;
+            dam.status = this.getWaterLevelStatus(waterLevel);
+            this.updateDamLabel(dam);
+          }
+        },
+        error: (error) => {
+          console.error('Error fetching water level:', error);
+        }
+      });
+    });
+  }
+
+  private getWaterLevelStatus(level: number): string {
+    // 수위에 따른 상태 결정 (임계값은 실제 상황에 맞게 조정 필요)
+    if (level > 8) return '위험';
+    if (level > 6) return '주의';
+    if (level > 4) return '관심';
+    return '정상';
+  }
+
+  private updateDamLabel(dam: DamLevel) {
+    const entity = this.damEntities[dam.facilityName];
+    if (entity && entity.label) {
+      entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
+    }
+  }
 
   locations: Location[] = [
     { name: '내덕', value: 'naeduck', type: 'geojson' },
@@ -9739,4 +10339,5 @@ export class MapStyleComponent {
       this.isModalVisible = false;
     }
   }
+
 }
