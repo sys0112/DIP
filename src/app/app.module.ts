@@ -23,6 +23,9 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { environment } from '../environments/environment';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { LoginComponent } from './components/login/login.component';
+import { CallbackComponent } from './components/callback/callback.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -43,6 +46,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MapStyleComponent,
     UserInformationComponent,
     EnvironmentComponent,
+    LoginComponent,
+    CallbackComponent,
   ],
   imports: [
     BrowserModule,
@@ -57,7 +62,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     HttpClientModule,
     ChattingModule,
     FormsModule,
-    DatePickerModule
+    DatePickerModule,
+    AppRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]
