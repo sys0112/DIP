@@ -15,7 +15,8 @@ export class CesiumCameraService {
   }
 
   setDefaultFlyTo(viewer: any) {
-    const defaultDestination:any = Cesium.Cartesian3.fromDegrees(127.101, 37.511, 170000);
+    // ,36.63493,127.75666
+    const defaultDestination:any = Cesium.Cartesian3.fromDegrees(127.75666, 36.67742, 170000);
     this.flyTo(viewer, defaultDestination);
   }
 
