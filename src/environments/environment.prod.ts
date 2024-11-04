@@ -5,10 +5,10 @@ export const environment = {
   apiserver : 'http://203.245.2.252/api',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',
-  securityServer: 'http://43.203.197.16:30000',
-  clientId: '발급받은_클라이언트_ID',
-  clientSecret: '발급받은_클라이언트_시크릿',
-  redirectUri: 'http://localhost:4200/callback'
+  SECURITY_MODULE_URL: 'http://${DHUB_SECURITY_MODULE_IP}:30000',
+  CLIENT_ID: '${YOUR_CLIENT_ID}',
+  CLIENT_SECRET: '${YOUR_CLIENT_SECRET}',
+  REDIRECT_URI: 'http://${YOUR_APP_URL}/auth-callback'
   //server : 'http://localhost:4200',
   // : 'http://localhost:8080/geoserver'
 };

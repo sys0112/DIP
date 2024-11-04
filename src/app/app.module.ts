@@ -26,6 +26,7 @@ import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { LoginComponent } from './components/login/login.component';
 import { CallbackComponent } from './components/callback/callback.component';
+import { AuthCallbackComponent } from './auth-callback/auth-callback.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -48,6 +49,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     EnvironmentComponent,
     LoginComponent,
     CallbackComponent,
+    AuthCallbackComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,66 +1,103 @@
 // src/app/services/auth.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private SECURITY_SERVER = 'http://43.203.197.16:30000';
-  private CLIENT_ID = '발급받은_클라이언트_ID';
-  private CLIENT_SECRET = '발급받은_클라이언트_시크릿';
-  private REDIRECT_URI = 'http://localhost:4200/callback'; // Angular 앱의 콜백 URI
+  private loggedIn = new BehaviorSubject<boolean>(false);
+  private accessToken: string | null = null;
 
-  constructor(private http: HttpClient) {}
-
-  // 시큐리티 모듈 로그인 페이지로 리다이렉트
-  loginWithSecurityModule(): void {
-    const authUrl = `${this.SECURITY_SERVER}/oauth2.0/authorize?` +
-      `response_type=code&` +
-      `redirect_uri=${encodeURIComponent(this.REDIRECT_URI)}&` +
-      `client_id=${this.CLIENT_ID}`;
-
-    window.location.href = authUrl;
+  constructor(private http: HttpClient) {
+    // 저장된 토큰이 있다면 복원
+    const token = localStorage.getItem('access_token');
+    if (token) {
+      this.accessToken = token;
+      this.loggedIn.next(true);
+    }
   }
 
-  // 인증 코드로 액세스 토큰 요청
-  getAccessToken(code: string): Observable<any> {
-    const body = {
-      grant_type: 'authorization_code',
-      code: code,
-      redirect_uri: this.REDIRECT_URI,
-      client_id: this.CLIENT_ID,
-      client_secret: this.CLIENT_SECRET
-    };
+  loginWithSecurityModule() {
+    // OAuth 2.0 인증 페이지로 리다이렉트
+    const params = new URLSearchParams({
+      response_type: 'code',
+      client_id: environment.CLIENT_ID,
+      redirect_uri: environment.REDIRECT_URI,
+      state: this.generateState()
+    });
 
-    return this.http.post(`${this.SECURITY_SERVER}/oauth2.0/token`, body)
-      .pipe(
-        tap(response => {
-          if (response['access_token']) {
-            localStorage.setItem('access_token', response['access_token']);
-          }
-        })
-      );
+    window.location.href = `${environment.SECURITY_MODULE_URL}/oauth2.0/authorize?${params.toString()}`;
+  }
+
+  // Authorization Code를 Access Token으로 교환
+  async handleAuthCallback(code: string): Promise<boolean> {
+    try {
+      const response: any = await this.http.post(`${environment.SECURITY_MODULE_URL}/oauth2.0/token`, {
+        grant_type: 'authorization_code',
+        code: code,
+        redirect_uri: environment.REDIRECT_URI,
+        client_id: environment.CLIENT_ID,
+        client_secret: environment.CLIENT_SECRET
+      }).toPromise();
+
+      if (response && response.access_token) {
+        this.setSession(response.access_token);
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Token exchange failed:', error);
+      return false;
+    }
   }
 
   // 사용자 정보 가져오기
   getUserInfo(): Observable<any> {
-    const token = localStorage.getItem('access_token');
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-
-    return this.http.get(`${this.SECURITY_SERVER}/security/user`, { headers });
+    return this.http.get(`${environment.SECURITY_MODULE_URL}/security/user`, {
+      headers: new HttpHeaders({
+        'Authorization': `Bearer ${this.accessToken}`
+      })
+    });
   }
 
-  // 로그아웃
-  logout(): void {
-    localStorage.removeItem('access_token');
-    // 필요한 경우 추가적인 로그아웃 로직
+  async logout() {
+    try {
+      // 서버 측 로그아웃
+      await this.http.get(`${environment.SECURITY_MODULE_URL}/security/logout`, {
+        headers: new HttpHeaders({
+          'Authorization': `Bearer ${this.accessToken}`
+        })
+      }).toPromise();
+    } catch (error) {
+      console.error('Logout failed:', error);
+    } finally {
+      // 클라이언트 측 로그아웃
+      this.accessToken = null;
+      localStorage.removeItem('access_token');
+      this.loggedIn.next(false);
+    }
   }
 
-  // 로그인 상태 확인
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('access_token');
+    return this.loggedIn.getValue();
+  }
+
+  getLoggedIn(): Observable<boolean> {
+    return this.loggedIn.asObservable();
+  }
+
+  private setSession(accessToken: string) {
+    this.accessToken = accessToken;
+    localStorage.setItem('access_token', accessToken);
+    this.loggedIn.next(true);
+  }
+
+  private generateState(): string {
+    // CSRF 방지를 위한 랜덤 문자열 생성
+    return Math.random().toString(36).substring(2, 15);
   }
 }
