@@ -29,3 +29,5 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 ## 라이선스
 - https://turfjs.org
 - OpenStreetMap
+
+
