@@ -6,6 +6,7 @@ import {DataShareService} from "./main/common-service/data-share.service";
 import {CctvComponentData} from "./interface/cctv.interface";
 import {AreaViewerLevel, CesiumBackgroundService} from "./cesium/service/cesium-background.service";
 import {CesiumTileService} from "./cesium/service/cesium-tile.service";
+import { AuthService } from './services/auth.service';
 
 declare const $:any;
 
@@ -21,7 +22,8 @@ export class AppComponent implements OnInit{
   constructor(private cesiumService: CesiumService,
               private dataShareService: DataShareService,
               private cesiumBackgroundService: CesiumBackgroundService,
-              private cesiumTileService: CesiumTileService) { }
+              private cesiumTileService: CesiumTileService,
+              public authService: AuthService) { }
 
   title = 'Urban and City Flood AI Simulation Anti Disaster System';
 

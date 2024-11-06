@@ -64,6 +64,50 @@
     <div class="active-layer-info" *ngIf="activeLayer">
       <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
     </div>
+
+    <!-- 댐 수위 정보 사이드패널 -->
+    <div class="dam-control-panel" [class.collapsed]="isPanelCollapsed">
+      <div class="panel-header">
+        <h3>충북댐수위정보</h3>
+        <div class="panel-controls">
+          <label class="toggle">
+            <input type="checkbox"
+                   [(ngModel)]="showDamLevels"
+                   (change)="toggleDamLevels()"
+                   [checked]="showDamLevels">
+            <span class="slider"></span>
+          </label>
+          <button class="collapse-button" (click)="togglePanel()">
+            {{ isPanelCollapsed ? '펼치기' : '접기' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-content" *ngIf="!isPanelCollapsed">
+        <div class="dam-list">
+          <div class="dam-item"
+               *ngFor="let dam of damLevels"
+               (click)="flyToDam(dam)"
+               [class.selected]="selectedDam?.facilityName === dam.facilityName">
+            <div class="dam-item-header">
+              <h4>{{ dam.facilityName }}</h4>
+              <span class="dam-code">{{ dam.observationCode }}</span>
+            </div>
+            <div class="dam-item-content">
+              <div class="water-level">
+                현재수위: {{ dam.currentLevel }}m
+                <span class="status" [ngClass]="dam.status?.toLowerCase()">
+              {{ dam.status }}
+            </span>
+              </div>
+              <div class="warning-level" *ngIf="dam.warningLevel">
+                관심/주의: {{ dam.warningLevel }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
