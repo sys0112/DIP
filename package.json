@@ -5,10 +5,10 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:stage": "ng build --configuration stage",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "docker:build": "docker build -t my-angular-app .",
-    "docker:run": "docker run -d -p 80:80 my-angular-app"
+    "docker:build": "ng build --configuration stage && docker stop floods-city || true && docker rm floods-city || true && docker rmi floods-city || true && docker build --no-cache -t floods-city . && docker run -d -p 9000:80 --name floods-city floods-city"
   },
   "private": true,
   "dependencies": {

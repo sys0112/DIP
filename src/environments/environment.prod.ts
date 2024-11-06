@@ -1,8 +1,7 @@
 export const environment = {
-  production: true,
-  server :  'http://203.245.2.252',
-  geoserver : 'http://203.245.2.252/geoserver',
-  apiserver : 'http://203.245.2.252/api',
+  server :  'http://192.168.10.55:8082',
+  geoserver : 'http://192.168.10.55:8082/geoserver',
+  apiserver : 'http://192.168.10.55:8082/geoserver',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',
   SECURITY_MODULE_URL: 'http://${DHUB_SECURITY_MODULE_IP}:30000',

@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import {CesiumService} from "./cesium/service/cesium.service";
 import {CesiumComponent} from "./cesium/cesium.component";
 declare const Cesium: any;
@@ -15,7 +15,7 @@ declare const $:any;
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit{
+export class AppComponent implements OnInit, AfterViewInit{
 
   @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
 
@@ -25,27 +25,7 @@ export class AppComponent implements OnInit{
               private cesiumTileService: CesiumTileService,
               public authService: AuthService) { }
 
-  title = 'Urban and City Flood AI Simulation Anti Disaster System';
-
-  /** viewer 객체 **/
-  viewer: any = undefined;
-  subViewer: any = undefined;
-
-  /** 빌딩 타일 객체 **/
-  buildingTile: any = undefined;
-
-  chartActive:boolean = true;
-  chartDetailActive:boolean = true;
-
-  /** 하단 높이, 각도 정보 **/
-  cameraHeight: any = '';
-  cameraAngle = '';
-
-  /** cctv 컴포넌트 활성화 유무 **/
-  cctvComponentActive: boolean | undefined = false;
-  cctvComponentData: CctvComponentData | undefined;
-
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.viewer = this.cesiumService.initViewer();
     this.viewer.scene.screenSpaceCameraController.minimumZoomDistance = 500;
     this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
@@ -68,6 +48,29 @@ export class AppComponent implements OnInit{
 
 
     $('.cesium-viewer-bottom').hide();
+    }
+
+  title = 'Urban and City Flood AI Simulation Anti Disaster System';
+
+  /** viewer 객체 **/
+  viewer: any = undefined;
+  subViewer: any = undefined;
+
+  /** 빌딩 타일 객체 **/
+  buildingTile: any = undefined;
+
+  chartActive:boolean = true;
+  chartDetailActive:boolean = true;
+
+  /** 하단 높이, 각도 정보 **/
+  cameraHeight: any = '';
+  cameraAngle = '';
+
+  /** cctv 컴포넌트 활성화 유무 **/
+  cctvComponentActive: boolean | undefined = false;
+  cctvComponentData: CctvComponentData | undefined;
+
+  ngOnInit() {
   }
 
   onClickChartDetail($event: { chartType: string, chartData: any, chartDataType: string }) {}

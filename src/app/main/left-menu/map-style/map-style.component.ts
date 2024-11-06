@@ -3,6 +3,7 @@ import {AreaViewerLevel, CesiumBackgroundService} from "../../../cesium/service/
 import {CesiumTileService} from "../../../cesium/service/cesium-tile.service";
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 
 declare const $:any;
 declare const Cesium: any;
@@ -25,7 +26,6 @@ export class WaterLevelService {
     const now = new Date();
     const end = this.formatDate(now);
     const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
-    debugger;
     const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
     return this.http.get<WaterLevelResponse>(url);
   }
@@ -204,6 +204,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
   ngOnInit() {
     if (this.showDamLevels) {
+      debugger;
       this.showDams();
       this.startWaterLevelUpdates();
     }
@@ -222,7 +223,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
   // 새로운 속성들
 
-  showDamLevels: boolean = true;
+  showDamLevels: boolean = false;
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -625,6 +626,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     this.hideDams();
     if (this.showDamLevels) {
       this.showDams();
+      this.updateWaterLevels();
     }
   }
 
@@ -649,13 +651,14 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
         label: {
           text: dam.facilityName,
-          font: '12px sans-serif',
+          font: "15px Pretendard Bold",
           fillColor: Cesium.Color.WHITE,
           style: Cesium.LabelStyle.FILL_AND_OUTLINE,
           outlineWidth: 2,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.7)
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)  // 0.5로 더 투명하게 조정
+
         }
       });
 
@@ -698,6 +701,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
   private startWaterLevelUpdates() {
     // 즉시 첫 업데이트 실행
+    debugger;
     this.updateWaterLevels();
 
     // 10분마다 업데이트
@@ -713,13 +717,14 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   }
 
   private updateWaterLevels() {
+    debugger;
     this.damLevels.forEach(dam => {
       this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
         next: (response) => {
+          debugger;
           if (response.content && response.content.length > 0) {
             const latestData = response.content[0];
             let wl = "0"
-            debugger;
             if (latestData.wl !== ' ') {
               wl = latestData.wl;
             } else {
@@ -749,6 +754,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   private updateDamLabel(dam: DamLevel) {
     const entity = this.damEntities[dam.facilityName];
     if (entity && entity.label) {
+      debugger;
       entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
     }
   }
@@ -10181,7 +10187,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     const layerName = `floorcity:flood_sim_${selectedLoc.value}_${this.selectedDuration}_${this.selectedRainfall}_max`;
 
     // WMS 레이어 추가
-    const wmsUrl = 'http://182.213.27.103:50011/geoserver/floorcity/wms';
+    const wmsUrl = environment.geoserver+'/floorcity/wms';
 
     const bounds = REGION_BOUNDS[selectedLoc.value];
     if (!bounds) return;
