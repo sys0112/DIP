@@ -3,15 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
- // production: false,
- // vworldAPIKey: 'D1F1A2F2-F5B4-37FE-9E9E-61AD63511717',
-  //http://www.utic.go.kr/guide/utisRefCctv.do
-  //policeAPIKey: 'vz77VQkmBqPEzvdCpgeZafTWPdZHd6kMB3mlhrzbBVLgdyGh6ApQHuhIu5S31ds'
   production: false,
   server :  'http://203.245.2.252',
-  geoserver : 'http://182.213.27.103:50005/geoserver',
-  // server : 'http://localhost:4200',
-  // geoserver : 'http://localhost:4200/geoserver',
+  vworldAPIKey: 'B02C4260-6747-3DFF-BC31-39F203092038',
+  geoserver : 'http://182.213.27.103:50011/geoserver',
   apiserver : 'http://203.245.2.252/api',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',

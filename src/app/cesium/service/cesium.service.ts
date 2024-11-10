@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
 import {CesiumCameraService} from "./cesium-camera.service";
 import {CesiumCameraTestService} from "./cesium-camera-test.service";
+import { environment } from '../../../environments/environment';
 declare const Cesium: any;
 
 @Injectable({
@@ -20,10 +21,28 @@ export class CesiumService {
 
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NjgxYmRmZi03NDAyLTRmODctYTNmNy1jYTdkYjA3Y2EzYjkiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4NzV9.BFP3I0LaY_plMhIMisnmNtNo3QNc5XRTJnyFYHPB33c';
     // Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwODQyYTcyMS1kMThjLTQ2NjctYjU4My1mYjAxNzUyMmY5NWIiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4Mjh9.D4A_98tWKFLDfcGB0TMCL5m8yrohjamGkDFgsHvmcfg';
+    const vworld_key = environment.vworldAPIKey;
+
+
+    var layers = [{layer : 'Base', tileType : 'png'},
+      {layer : 'gray', tileType : 'png'},
+      {layer : 'midnight', tileType : 'png'},
+      {layer : 'Hybrid', tileType : 'png'},
+      {layer : 'Satellite', tileType : 'jpeg'} ]
+
+    var selLayer = layers[4];
+    var wms = new Cesium.WebMapTileServiceImageryProvider({
+      url : `http://api.vworld.kr/req/wmts/1.0.0/${vworld_key}/${selLayer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${selLayer.tileType}`,
+      layer : 'Base',
+      style : 'default',
+      maximumLevel: 19,
+      credit : new Cesium.Credit('VWorld Korea')
+    });
 
     let options = {
       // use Sentinel-2 instead of the default Bing Maps because Bing Maps sessions is limited
-      imageryProvider: new Cesium.IonImageryProvider({ assetId: 2 }),
+      // imageryProvider: new Cesium.IonImageryProvider({ assetId: 2 }),
+      imageryProvider: wms,
       terrainProvider: Cesium.createWorldTerrain(), //기본 지형정보
       baseLayerPicker: false,
       geocoder: false,
