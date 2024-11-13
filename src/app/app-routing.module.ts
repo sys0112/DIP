@@ -5,7 +5,6 @@ import { CallbackComponent } from './components/callback/callback.component';
 import { GisComponent } from './gis/gis.component';
 import { SewerpipeComponent } from './sewerpipe/sewerpipe.component';
 import { FloorComponent } from './floor/floor.component';
-import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 
 const routes: Routes = [

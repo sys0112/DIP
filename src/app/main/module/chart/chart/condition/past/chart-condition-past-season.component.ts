@@ -7,7 +7,7 @@ import {ChartDayConditionData} from "../../../../../../interface/chart.interface
   selector: 'app-chart-condition-past-season',
   templateUrl: './chart-condition-past-season.component.html',
 })
-export class ChartConditionPastSeasonComponent implements OnInit  {
+export class ChartConditionPastSeasonComponent {
 
   @Output() requestChartData = new EventEmitter<any>();
 
@@ -21,20 +21,14 @@ export class ChartConditionPastSeasonComponent implements OnInit  {
     this.chartConditionData = chartConditionService.getPastSeasonCondition(this.season, this.year);
   }
 
-  ngOnInit(): void { }
-
   async selectYear(year: string) {
     this.year = year;
     this.chartConditionData = this.chartConditionService.getPastSeasonCondition(this.season, this.year);
-    await this.requestChartDataAndEmit();
   }
 
   async selectSeason(season: string) {
     this.season = season;
     this.chartConditionData = await this.chartConditionService.getPastSeasonCondition(this.season, this.year);
-    await this.requestChartDataAndEmit();
   }
 
-  async requestChartDataAndEmit() {
-  }
 }

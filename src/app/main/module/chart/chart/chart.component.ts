@@ -1,8 +1,4 @@
-import {Component, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
-import { ChartPastComponent} from './type/past/chart-past.component'
-import { ChartNowComponent} from './type/now/chart-now.component';
-import { ChartFutureComponent} from './type/future/chart-future.component';
-import {ChartDayConditionData, ChartDayData, ChartHourConditionData, ChartHourData} from "../../../../interface/chart.interface";
+import {Component, OnInit} from '@angular/core';
 import {ChartService} from "../chart.service";
 
 @Component({

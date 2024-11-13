@@ -75,7 +75,6 @@ export class CesiumCameraService {
     });
   }
 
-  // TODO: 리팩토링 필요
   lookAtViewer(viewer: any, subViewer: any) {
     let ray = viewer.camera.getPickRay(new Cesium.Cartesian2(
       Math.round(viewer.scene.canvas.clientWidth / 2),

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component} from '@angular/core';
 import {CesiumUtilService} from "../../../cesium/service/cesium-util.service";
 import {CesiumLayerService} from "../../../cesium/service/cesium-layer.service";
 import {CesiumMeasurementService} from "../../../cesium/service/cesium-measurement.service";

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {ChartService} from "../chart.service";
 
 @Component({
@@ -6,12 +6,7 @@ import {ChartService} from "../chart.service";
   templateUrl: './chart-detail.component.html',
   styleUrls: ['./chart-detail.component.css']
 })
-export class ChartDetailComponent implements OnInit {
+export class ChartDetailComponent {
 
   constructor(public chartService: ChartService) { }
-
-  ngOnInit(): void { }
-
-  drawChart(chartData:any, chartDataType: string) {
-  }
 }

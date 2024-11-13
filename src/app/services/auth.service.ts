@@ -1,8 +1,6 @@
-// src/app/services/auth.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -75,23 +73,15 @@ export class AuthService {
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      // 클라이언트 측 로그아웃
       this.accessToken = null;
       localStorage.removeItem('access_token');
       this.loggedIn.next(false);
     }
   }
 
-  // isLoggedIn(): boolean {
-  //   return this.loggedIn.getValue();
-  // }
 
   isLoggedIn(): boolean {
     return true;
-  }
-
-  getLoggedIn(): Observable<boolean> {
-    return this.loggedIn.asObservable();
   }
 
   private setSession(accessToken: string) {

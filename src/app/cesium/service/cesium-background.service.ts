@@ -238,21 +238,6 @@ export class CesiumBackgroundService {
     return geoData;
   }
 
-  cameraEventHandler(viewer: any) {
-    const backgroundCameraEventHandler = viewer.camera.moveEnd.addEventListener(() => {
-    // @ts-ignore
-    let cctvComponentData = this.dataShareService.currentMessage.source._value;
-    let cctvBillboardEntity = cctvComponentData.entity;
-
-    let position2D = Cesium.SceneTransforms.wgs84ToWindowCoordinates(viewer.scene, cctvBillboardEntity.primitive.position);
-    let x = (position2D.x - 90).toString();
-    let y = (position2D.y - 370).toString();
-    let newCctvComponentData = CctvComponentData.cctvComponentData(true, x, y, cctvBillboardEntity.id.cctvName, cctvBillboardEntity.id.cctvUrl);
-    newCctvComponentData.entity = cctvBillboardEntity;
-    // this.dataShareService.changeCctvComponentData(newCctvComponentData);
-    });
-  }
-
 }
 
 export enum AreaViewerLevel {

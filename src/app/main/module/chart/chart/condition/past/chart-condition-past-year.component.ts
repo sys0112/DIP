@@ -7,7 +7,7 @@ import {ChartService} from "../../../chart.service";
   selector: 'app-chart-condition-past-year',
   templateUrl: './chart-condition-past-year.component.html',
 })
-export class ChartConditionPastYearComponent implements OnInit {
+export class ChartConditionPastYearComponent {
 
   @Output() requestChartData = new EventEmitter<any>();
 
@@ -21,20 +21,14 @@ export class ChartConditionPastYearComponent implements OnInit {
     this.chartConditionData = chartConditionService.getPastYearCondition(this.startYear, this.endYear);
   }
 
-  ngOnInit(): void { }
-
   async selectStartYear(startYear:string) {
     this.startYear = startYear;
     this.chartConditionData = this.chartConditionService.getPastYearCondition(this.startYear, this.endYear);
-    await this.requestChartDataAndEmit();
   }
 
   async selectEndYear(endYear:string) {
     this.endYear = endYear;
     this.chartConditionData = this.chartConditionService.getPastYearCondition(this.startYear, this.endYear);
-    await this.requestChartDataAndEmit();
   }
 
-  async requestChartDataAndEmit() {
-  }
 }

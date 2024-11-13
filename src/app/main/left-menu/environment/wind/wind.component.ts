@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {WindService} from "./wind.service";
 import {LayoutCommonService} from "../../../common-service/layout-common.service";
 
@@ -7,12 +7,10 @@ import {LayoutCommonService} from "../../../common-service/layout-common.service
   templateUrl: './wind.component.html',
   styleUrls: ['./wind.component.css']
 })
-export class WindComponent implements OnInit {
+export class WindComponent {
 
   constructor(private windService: WindService,
               private layoutCommonService: LayoutCommonService) { }
-
-  ngOnInit() { }
 
   closeWindComponent(){
     this.layoutCommonService.initMain();

@@ -1,5 +1,4 @@
 import {Component, Input} from '@angular/core';
-import {CesiumService} from "./service/cesium.service";
 
 @Component({
   selector: 'app-cesium',

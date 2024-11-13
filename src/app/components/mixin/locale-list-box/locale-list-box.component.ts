@@ -2,14 +2,13 @@ import { AfterViewInit, Component, ElementRef, HostListener, OnInit } from '@ang
 import { ChevronType } from '../../vector/chevron-icon/chevron-icon.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LocaleService } from 'src/app/locale.service';
 
 @Component({
   selector: 'app-locale-list-box',
   templateUrl: './locale-list-box.component.html',
   styleUrls: ['./locale-list-box.component.css']
 })
-export class LocaleListBoxComponent implements OnInit, AfterViewInit{
+export class LocaleListBoxComponent implements OnInit{
 
   type = ChevronType.DOWN;
   isActive: boolean = false;
@@ -18,12 +17,8 @@ export class LocaleListBoxComponent implements OnInit, AfterViewInit{
 
   constructor (private translateService: TranslateService,
                private elementRef: ElementRef,
-               private activatedRoute: ActivatedRoute, private route: Router,
-               private localeService: LocaleService) {
+               private activatedRoute: ActivatedRoute, private route: Router) {
 
-  }
-
-  ngAfterViewInit(): void {
   }
 
   toggleType () {
@@ -39,14 +34,7 @@ export class LocaleListBoxComponent implements OnInit, AfterViewInit{
     this.isActive = false;
   }
 
-  setLanguage () {
-    // borwser url에 lang이 있는지 체크
-    const language = this.localeService.initLocale()
-    // const lang = localStorage.getItem('lang');
-    this.localeStr = localeDisplayMap[language];
-  }
   ngOnInit (): void {
-    this.setLanguage();
     // map to list
     this.localeDisplayMap =
       Object.entries(localeDisplayMap)

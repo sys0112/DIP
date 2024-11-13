@@ -10011,7 +10011,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
   ngOnInit() {
     if (this.showDamLevels) {
-      debugger;
       this.showDams();
       this.startWaterLevelUpdates();
     }
@@ -10106,8 +10105,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
 
   private startWaterLevelUpdates() {
-    // 즉시 첫 업데이트 실행
-    debugger;
     this.updateWaterLevels();
 
     // 10분마다 업데이트
@@ -10126,7 +10123,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     this.damLevels.forEach(dam => {
       this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
         next: (response) => {
-          debugger;
           if (response.content && response.content.length > 0) {
             const latestData = response.content[0];
             let wl = "0"
@@ -10159,7 +10155,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   private updateDamLabel(dam: DamLevel) {
     const entity = this.damEntities[dam.facilityName];
     if (entity && entity.label) {
-      debugger;
       entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
     }
   }

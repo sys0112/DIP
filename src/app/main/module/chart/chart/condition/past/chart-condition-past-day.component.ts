@@ -1,4 +1,4 @@
-import {AfterViewChecked, Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {AfterViewChecked, Component, EventEmitter, Output} from '@angular/core';
 import {ChartDayConditionData} from "../../../../../../interface/chart.interface";
 import {ChartConditionService} from "../chart-condition.service";
 import {ChartService} from "../../../chart.service";
@@ -10,7 +10,7 @@ declare const $:any;
   templateUrl: './chart-condition-past-day.component.html',
   styleUrls: ['./chart-condition-past-day.component.css']
 })
-export class ChartConditionPastDayComponent implements OnInit, AfterViewChecked  {
+export class ChartConditionPastDayComponent implements AfterViewChecked  {
 
   @Output() requestChartData = new EventEmitter<any>();
 
@@ -21,8 +21,6 @@ export class ChartConditionPastDayComponent implements OnInit, AfterViewChecked 
               private chartConditionService: ChartConditionService) {
     this.chartConditionData = chartConditionService.getPastDayCondition('2022', '2022', '08','08','21','21');
   }
-
-  ngOnInit(): void { }
 
   ngAfterViewChecked(): void {
     // 결빙범례 날짜선택
@@ -59,7 +57,6 @@ export class ChartConditionPastDayComponent implements OnInit, AfterViewChecked 
     this.chartConditionData.startYear = year;
     this.chartConditionData.startMonth = month;
     this.chartConditionData.startDay = day;
-    await this.requestChartDataAndEmit();
   }
 
   async selectEndDay(date: string){
@@ -67,10 +64,7 @@ export class ChartConditionPastDayComponent implements OnInit, AfterViewChecked 
     this.chartConditionData.endYear = year;
     this.chartConditionData.endMonth = month;
     this.chartConditionData.endDay = day;
-    await this.requestChartDataAndEmit();
   }
 
-  async requestChartDataAndEmit() {
-  }
 
 }

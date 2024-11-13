@@ -2,13 +2,9 @@ import { Component, ViewChild } from '@angular/core';
 import { CesiumComponent } from '../cesium/cesium.component';
 import { CesiumService } from '../cesium/service/cesium.service';
 import { DataShareService } from '../main/common-service/data-share.service';
-import { AreaViewerLevel, CesiumBackgroundService } from '../cesium/service/cesium-background.service';
+import { CesiumBackgroundService } from '../cesium/service/cesium-background.service';
 import { CesiumTileService } from '../cesium/service/cesium-tile.service';
 import { AuthService } from '../services/auth.service';
-import { CctvComponentData } from '../interface/cctv.interface';
-
-declare const Cesium: any;
-declare const $:any;
 
 @Component({
   selector: 'app-floor',
@@ -24,30 +20,6 @@ export class FloorComponent {
               private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService,
               public authService: AuthService) { }
-
-  ngAfterViewInit(): void {
-    this.viewer = this.cesiumService.initViewer();
-    this.viewer.scene.screenSpaceCameraController.minimumZoomDistance = 500;
-    this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
-    this.cesiumBackgroundService.loadArea2(this.viewer);
-    this.viewer.camera.moveEnd.addEventListener(() => {
-      this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
-      this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
-      if (this.cameraHeight  > 50000) {
-        this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);
-      } else {
-        this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.MIDDLE);
-      }
-    });
-
-    // this.cesiumBackgroundService.loadRiver(this.viewer);
-    // this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.LOW);
-
-    this.buildingTile = this.cesiumTileService.load3DBuildingTile(this.viewer);
-
-
-    $('.cesium-viewer-bottom').hide();
-  }
 
   title = 'Urban and City Flood AI Simulation Anti Disaster System';
 
@@ -65,24 +37,4 @@ export class FloorComponent {
   cameraHeight: any = '';
   cameraAngle = '';
 
-  /** cctv 컴포넌트 활성화 유무 **/
-  cctvComponentActive: boolean | undefined = false;
-  cctvComponentData: CctvComponentData | undefined;
-
-  ngOnInit() {
-  }
-
-  onClickChartDetail($event: { chartType: string, chartData: any, chartDataType: string }) {}
-
-  onSubViewer($event: {subViewerState: any}) {
-    if($event.subViewerState == 'open') {
-      this.cesiumComponent?.openSubViewer();
-      this.subViewer = this.cesiumService.initSubViewer();
-    }
-    else {
-      this.subViewer = null;
-      this.cesiumService.destroySubViewer();
-      this.cesiumComponent?.closeSubViewer();
-    }
-  }
 }

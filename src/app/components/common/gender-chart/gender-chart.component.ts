@@ -5,14 +5,12 @@ import { AfterViewInit, Component, EventEmitter, Input, Output } from '@angular/
   templateUrl: './gender-chart.component.html',
   styleUrls: ['./gender-chart.component.css']
 })
-export class GenderChartComponent implements AfterViewInit{
+export class GenderChartComponent {
   selectedAge: number = 0;
   selectedMonth: number = 0;
   @Output()
   outputResult = new EventEmitter<any>();
   constructor () {
-  }
-  ngAfterViewInit(): void {
   }
   genderChart =
     [[1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],

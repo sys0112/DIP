@@ -23,9 +23,6 @@ export class UserInformationComponent {
   customLayerCheckBoxArray = [true, true, false];
   customLayerOpenStatus = false;
 
-  tileBuildingStatus: boolean = true;
-  tileTerrainStatus: boolean = false;
-
   constructor(private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService) {
   }
@@ -109,15 +106,5 @@ export class UserInformationComponent {
       this.customLayerOpenStatus = false;
     else
       this.customLayerOpenStatus = true;
-  }
-
-  load3DBuilding(tilesetBuildingStatus: boolean) {
-    this.viewer.scene.primitives._primitives[0].show = tilesetBuildingStatus;
-    this.tileBuildingStatus = tilesetBuildingStatus;
-  }
-
-  loadTerrain(tileTerrainStatus: boolean) {
-    this.cesiumTileService.loadTerrain(this.viewer, tileTerrainStatus);
-    this.tileTerrainStatus = tileTerrainStatus;
   }
 }

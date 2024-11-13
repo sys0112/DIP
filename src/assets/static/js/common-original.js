@@ -213,7 +213,7 @@ $(function() {
       $('.quick-menu').animate({left: $(this).offset().left - $('.quick-menu').width() - 16}, 100)
       $('.zoom-wrap').animate({left: $(this).offset().left - $('.zoom-wrap').width() - 16}, 100)
       $('.altitude-angle').animate({left: $(this).offset().left - $('.altitude-angle').width() - 16}, 100)
-    });                                    // "통계보기(original)" 펼치기                                                        // "통계자세히 보기(wide)" 펼치기
+    });
     $('.insight-box').hide();
     $('.floating-box.freezing').show();
     $('.floating-box.location').hide();
