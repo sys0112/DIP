@@ -6,8 +6,4 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./chart-future.component.css']
 })
 export class ChartFutureComponent{
-
-  constructor() { }
-
-
 }

@@ -10125,15 +10125,12 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         next: (response) => {
           if (response.content && response.content.length > 0) {
             const latestData = response.content[0];
-            let wl = "0"
+            dam.currentLevel = 0;
+            dam.status = this.getWaterLevelStatus(0);
             if (latestData.wl !== ' ') {
-              wl = latestData.wl;
-            } else {
-              wl = "0";
+              dam.currentLevel = parseFloat(latestData.wl);
+              dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
             }
-            const waterLevel = parseFloat(wl);
-            dam.currentLevel = waterLevel;
-            dam.status = this.getWaterLevelStatus(waterLevel);
             this.updateDamLabel(dam);
           }
         },

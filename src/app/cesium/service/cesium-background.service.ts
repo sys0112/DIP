@@ -4,7 +4,6 @@ declare const Cesium: any;
 import {CesiumColor} from "../../common/cesium-color";
 import {CesiumNaming} from "../../common/cesium-naming";
 import {CesiumEntityService} from "./cesium-entity.service";
-import {CctvComponentData} from "../../interface/cctv.interface";
 
 @Injectable({
   providedIn: 'root'

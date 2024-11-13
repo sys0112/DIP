@@ -6,10 +6,7 @@ import {ChartService} from "../chart.service";
   templateUrl: './chart.component.html',
   styleUrls: ['./chart.component.css']
 })
-export class ChartComponent implements OnInit {
+export class ChartComponent {
 
   constructor(private chartService: ChartService) { }
-
-  async ngOnInit(): Promise<void> {
-  }
 }

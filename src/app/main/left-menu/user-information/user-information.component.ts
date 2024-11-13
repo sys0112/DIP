@@ -78,25 +78,29 @@ export class UserInformationComponent {
       this.loadCheckboxLayer(type, event.target.lastChild.checked);
     }
   }
-
-  loadCheckboxLayer(type:number, isShow: boolean) {
-    if(type == 0 && isShow == true) {
-      this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
-    }
-    if(type == 0 && isShow == false) {
-      this.cesiumBackgroundService.clearArea(this.viewer);
-    }
-    if(type == 1 && isShow == true) {
-      this.cesiumBackgroundService.loadRiver(this.viewer);
-    }
-    if(type == 1 && isShow == false) {
-      this.cesiumBackgroundService.clearRiver(this.viewer);
-    }
-    if(type == 2 && isShow == true) {
-      this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.HIGH);
-    }
-    if(type == 2 && isShow == false) {
-      this.cesiumBackgroundService.clearRoad(this.viewer);
+  loadCheckboxLayer(type: number, isShow: boolean) {
+    switch(type) {
+      case 0:
+        if(isShow) {
+          this.cesiumBackgroundService.loadArea(this.viewer, AreaViewerLevel.HIGH);
+        } else {
+          this.cesiumBackgroundService.clearArea(this.viewer);
+        }
+        break;
+      case 1:
+        if(isShow) {
+          this.cesiumBackgroundService.loadRiver(this.viewer);
+        } else {
+          this.cesiumBackgroundService.clearRiver(this.viewer);
+        }
+        break;
+      case 2:
+        if(isShow) {
+          this.cesiumBackgroundService.loadRoad(this.viewer, AreaViewerLevel.HIGH);
+        } else {
+          this.cesiumBackgroundService.clearRoad(this.viewer);
+        }
+        break;
     }
   }
 

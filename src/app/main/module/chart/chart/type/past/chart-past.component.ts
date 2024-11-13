@@ -15,7 +15,4 @@ export class ChartPastComponent implements OnInit {
     //this.chartService.chartCreate4(this.chartDivName, '2022', '2022', '06', '07', '01', '31');
   }
 
-  drawChart(chartType: string, chartData: any) {
-  }
-
 }
