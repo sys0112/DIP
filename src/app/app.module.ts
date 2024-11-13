@@ -27,6 +27,12 @@ import { AppRoutingModule } from './app-routing.module';
 import { LoginComponent } from './components/login/login.component';
 import { CallbackComponent } from './components/callback/callback.component';
 import { AuthCallbackComponent } from './auth-callback/auth-callback.component';
+import { FloorComponent } from './floor/floor.component';
+import { SewerpipeComponent } from './sewerpipe/sewerpipe.component';
+import { GisComponent } from './gis/gis.component';
+import { HomeComponent } from './home/home.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -50,6 +56,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoginComponent,
     CallbackComponent,
     AuthCallbackComponent,
+    FloorComponent,
+    SewerpipeComponent,
+    GisComponent,
+    HomeComponent,
   ],
   imports: [
     BrowserModule,
@@ -65,7 +75,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ChattingModule,
     FormsModule,
     DatePickerModule,
-    AppRoutingModule
+    AppRoutingModule,
+    NgxChartsModule,
+    BrowserAnimationsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,7 +1,4 @@
 docker build -t floods-city .
-docker load -i flodding-clinet.tar
-
-docker run -d -p 8081:80 floods-city
 
 # 2. 이미지를 파일로 저장
 docker save floods-city > floods-city.tar
@@ -11,9 +8,9 @@ docker stop floods-city || true && docker rm floods-city || true && docker rmi f
 
 # 3. 이미지 불러오기
 docker load -i ./floods-city.tar
-
+docker stop $(docker ps | grep ':9000' | awk '{print $1}')
 # 4. 실행
-docker run -d -p 9000:80 floods-city
+docker run -d -p 9000:80 --name floods-city floods-city
 
 
 docker run -d \

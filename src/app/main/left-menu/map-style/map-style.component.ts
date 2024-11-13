@@ -1,9 +1,10 @@
-import { Component, ElementRef, Injectable, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Injectable, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {AreaViewerLevel, CesiumBackgroundService} from "../../../cesium/service/cesium-background.service";
 import {CesiumTileService} from "../../../cesium/service/cesium-tile.service";
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { Color, ScaleType } from '@swimlane/ngx-charts';
 
 declare const $:any;
 declare const Cesium: any;
@@ -11,6 +12,17 @@ declare const Cesium: any;
 export interface WaterLevelResponse {
   content: WaterLevelData[];
   links: any[];
+}
+
+interface RegionStats {
+  region: string;
+  drainage: number;
+  pump: number;
+  inlet: number;
+}
+
+interface YearlyData {
+  [key: string]: RegionStats[];
 }
 
 @Injectable({
@@ -179,51 +191,8 @@ const REGION_BOUNDS: RegionBounds = {
   styleUrls: ['./map-style.component.css']
 })
 export class MapStyleComponent implements OnInit, OnDestroy{
-
-  @Input() viewer: any;
-  @Input() buildingTile: any;
-
-  @ViewChild('areaCheckbox') areaCheckbox!: ElementRef;
-
-  layerType: string = 'part';
-
-  customLayerCheckBoxArray = [true, true, false];
-  customLayerOpenStatus = false;
-
-  tileBuildingStatus: boolean = true;
-  tileTerrainStatus: boolean = false;
-  activeWmsLayer: number | null = null;
-  wmsLayers: any = [];
-  constructor(private cesiumBackgroundService: CesiumBackgroundService,
-              private cesiumTileService: CesiumTileService,
-              private waterLevelService: WaterLevelService) {
-  }
-
-  private updateInterval: any;
-
-
-  ngOnInit() {
-    if (this.showDamLevels) {
-      debugger;
-      this.showDams();
-      this.startWaterLevelUpdates();
-    }
-  }
-
-  ngOnDestroy() {
-    this.hideDams();
-    this.stopWaterLevelUpdates();
-  }
   durations = [30, 60, 90, 120];
   rainfalls = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
-
-  selectedDuration: number = 30;
-  selectedRainfall: number = 10;
-  activeLayer: string | null = null;
-
-  // 새로운 속성들
-
-  showDamLevels: boolean = false;
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -611,157 +580,33 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.8433
     }
   ];
-
-// Keep this declaration:
+  selectedDuration: number = 30;
+  selectedRainfall: number = 10;
+  activeLayer: string | null = null;
+  showDamLevels: boolean = false;
   private damEntities: { [key: string]: { point: any; label: any } } = {};
   isPanelCollapsed: boolean = false;
   selectedDam: DamLevel | null = null;
+  layerType: string = 'part';
+  customLayerCheckBoxArray = [true, true, false];
+  customLayerOpenStatus = false;
+  tileBuildingStatus: boolean = true;
+  tileTerrainStatus: boolean = false;
+  activeWmsLayer: number | null = null;
+  wmsLayers: any = [];
 
-  togglePanel() {
-    this.isPanelCollapsed = !this.isPanelCollapsed;
+  @Input() viewer: any;
+  @Input() buildingTile: any;
+  @ViewChild('areaCheckbox') areaCheckbox!: ElementRef;
+  constructor(private cesiumBackgroundService: CesiumBackgroundService,
+              private cesiumTileService: CesiumTileService,
+              private cdr: ChangeDetectorRef,
+              private waterLevelService: WaterLevelService) {
   }
 
-  toggleDamLevels() {
-    // 체크박스 상태가 변경될 때마다 전체 제거 후 필요시 다시 생성
-    this.hideDams();
-    if (this.showDamLevels) {
-      this.showDams();
-      this.updateWaterLevels();
-    }
-  }
-
-  private showDams() {
-    if (!this.viewer) return;
-
-    this.damLevels.forEach(dam => {
-      // 이미 존재하는 엔티티는 생성하지 않음
-      if (this.damEntities[dam.facilityName]) return;
-
-      const pointEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        point: {
-          pixelSize: 10,
-          color: Cesium.Color.BLUE,
-          outlineColor: Cesium.Color.WHITE,
-          outlineWidth: 2
-        }
-      });
-
-      const labelEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        label: {
-          text: dam.facilityName,
-          font: "15px Pretendard Bold",
-          fillColor: Cesium.Color.WHITE,
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          outlineWidth: 2,
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)  // 0.5로 더 투명하게 조정
-
-        }
-      });
-
-      this.damEntities[dam.facilityName] = {
-        point: pointEntity,
-        label: labelEntity
-      };
-    });
-  }
-
-  private hideDams() {
-    if (!this.viewer) return;
-
-    // 모든 엔티티 제거
-    Object.values(this.damEntities).forEach(entities => {
-      if (entities.point && this.viewer.entities.contains(entities.point)) {
-        this.viewer.entities.remove(entities.point);
-      }
-      if (entities.label && this.viewer.entities.contains(entities.label)) {
-        this.viewer.entities.remove(entities.label);
-      }
-    });
-    this.damEntities = {}; // 객체 초기화
-  }
-
-  flyToDam(dam: DamLevel) {
-    this.selectedDam = dam;
-    if (!this.viewer) return;
-
-    this.viewer.camera.flyTo({
-      destination: Cesium.Cartesian3.fromDegrees(
-        dam.longitude,
-        dam.latitude,
-        10000
-      ),
-      duration: 2
-    });
-  }
-
-
-  private startWaterLevelUpdates() {
-    // 즉시 첫 업데이트 실행
-    debugger;
-    this.updateWaterLevels();
-
-    // 10분마다 업데이트
-    this.updateInterval = setInterval(() => {
-      this.updateWaterLevels();
-    }, 10 * 60 * 1000);
-  }
-
-  private stopWaterLevelUpdates() {
-    if (this.updateInterval) {
-      clearInterval(this.updateInterval);
-    }
-  }
-
-  private updateWaterLevels() {
-    debugger;
-    this.damLevels.forEach(dam => {
-      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
-        next: (response) => {
-          debugger;
-          if (response.content && response.content.length > 0) {
-            const latestData = response.content[0];
-            let wl = "0"
-            if (latestData.wl !== ' ') {
-              wl = latestData.wl;
-            } else {
-              wl = "0";
-            }
-            const waterLevel = parseFloat(wl);
-            dam.currentLevel = waterLevel;
-            dam.status = this.getWaterLevelStatus(waterLevel);
-            this.updateDamLabel(dam);
-          }
-        },
-        error: (error) => {
-          console.error('Error fetching water level:', error);
-        }
-      });
-    });
-  }
-
-  private getWaterLevelStatus(level: number): string {
-    // 수위에 따른 상태 결정 (임계값은 실제 상황에 맞게 조정 필요)
-    if (level > 8) return '위험';
-    if (level > 6) return '주의';
-    if (level > 4) return '관심';
-    return '정상';
-  }
-
-  private updateDamLabel(dam: DamLevel) {
-    const entity = this.damEntities[dam.facilityName];
-    if (entity && entity.label) {
-      debugger;
-      entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
-    }
-  }
+  private updateInterval: any;
 
   locations: Location[] = [
-    { name: '내덕', value: 'naeduck', type: 'geojson' },
-    { name: '석남천', value: 'seoknam', type: 'geojson' },
     { name: '옥천군', value: 'okcheon', type: 'wms' },
     { name: '청주시 서원구', value: 'cheongju_seowon', type: 'wms' },
     { name: '괴산군', value: 'goesan', type: 'wms' },
@@ -775,6 +620,10 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     { name: '청주시 청원구', value: 'cheongju_cheongwon', type: 'wms' },
     { name: '청주시 흥덕구', value: 'cheongju_heungdeok', type: 'wms' },
     { name: '충주시', value: 'chungju', type: 'wms' }
+  ];
+  locations2: Location[] = [
+    { name: '내덕', value: 'naeduck', type: 'geojson' },
+    { name: '석남천', value: 'seoknam', type: 'geojson' }
   ];
 
   // 레이어 정보 저장
@@ -10123,7 +9972,197 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     }
   ];
   selectedLocation: string = '';
+  selectedLocation2: string = '';
   currentDataSource: any = null;
+
+
+  isModalVisible = false;
+  selectedYear = '2024';
+  ScaleType = ScaleType;
+  chartData: any;
+
+  colorScheme: Color = {
+    name: 'custom',
+    selectable: true,
+    group: ScaleType.Ordinal,
+    domain: ['#8884d8', '#82ca9d', '#ffc658']
+  };
+
+  yearlyData: YearlyData = {
+    '2023': [
+      { region: '청주시', drainage: 8, pump: 5, inlet: 120 },
+      { region: '증평시', drainage: 2, pump: 1, inlet: 45 },
+      { region: '제천시, 장락동', drainage: 1, pump: 1, inlet: 85 },
+      { region: '보은2, 삼산, 이평', drainage: 1, pump: 0, inlet: 30 },
+      { region: '진천1, 백곡', drainage: 1, pump: 0, inlet: 25 },
+      { region: '음성1, 신양', drainage: 0, pump: 2, inlet: 40 },
+      { region: '음성1, 학장', drainage: 0, pump: 1, inlet: 35 }
+    ],
+    '2024': [
+      { region: '청주시', drainage: 9, pump: 6, inlet: 150 },
+      { region: '증평시', drainage: 3, pump: 2, inlet: 55 },
+      { region: '제천시, 장락동', drainage: 1, pump: 1, inlet: 93 },
+      { region: '보은2, 삼산, 이평', drainage: 1, pump: 0, inlet: 35 },
+      { region: '진천1, 백곡', drainage: 1, pump: 0, inlet: 30 },
+      { region: '음성1, 신양', drainage: 0, pump: 2, inlet: 45 },
+      { region: '음성1, 학장', drainage: 0, pump: 2, inlet: 40 }
+    ]
+  };
+
+  ngOnInit() {
+    if (this.showDamLevels) {
+      debugger;
+      this.showDams();
+      this.startWaterLevelUpdates();
+    }
+    this.updateChartData();
+  }
+
+  ngOnDestroy() {
+    this.hideDams();
+    this.stopWaterLevelUpdates();
+  }
+
+  togglePanel() {
+    this.isPanelCollapsed = !this.isPanelCollapsed;
+  }
+
+  toggleDamLevels() {
+    // 체크박스 상태가 변경될 때마다 전체 제거 후 필요시 다시 생성
+    this.hideDams();
+    if (this.showDamLevels) {
+      this.showDams();
+      this.updateWaterLevels();
+    }
+  }
+
+  private showDams() {
+    if (!this.viewer) return;
+
+    this.damLevels.forEach(dam => {
+      // 이미 존재하는 엔티티는 생성하지 않음
+      if (this.damEntities[dam.facilityName]) return;
+
+      const pointEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        point: {
+          pixelSize: 10,
+          color: Cesium.Color.BLUE,
+          outlineColor: Cesium.Color.WHITE,
+          outlineWidth: 2
+        }
+      });
+
+      const labelEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        label: {
+          text: dam.facilityName,
+          font: "15px Pretendard Bold",
+          fillColor: Cesium.Color.WHITE,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          outlineWidth: 2,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -10),
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)  // 0.5로 더 투명하게 조정
+
+        }
+      });
+
+      this.damEntities[dam.facilityName] = {
+        point: pointEntity,
+        label: labelEntity
+      };
+    });
+  }
+
+  private hideDams() {
+    if (!this.viewer) return;
+
+    // 모든 엔티티 제거
+    Object.values(this.damEntities).forEach(entities => {
+      if (entities.point && this.viewer.entities.contains(entities.point)) {
+        this.viewer.entities.remove(entities.point);
+      }
+      if (entities.label && this.viewer.entities.contains(entities.label)) {
+        this.viewer.entities.remove(entities.label);
+      }
+    });
+    this.damEntities = {}; // 객체 초기화
+  }
+
+  flyToDam(dam: DamLevel) {
+    this.selectedDam = dam;
+    if (!this.viewer) return;
+
+    this.viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(
+        dam.longitude,
+        dam.latitude,
+        10000
+      ),
+      duration: 2
+    });
+  }
+
+
+  private startWaterLevelUpdates() {
+    // 즉시 첫 업데이트 실행
+    debugger;
+    this.updateWaterLevels();
+
+    // 10분마다 업데이트
+    this.updateInterval = setInterval(() => {
+      this.updateWaterLevels();
+    }, 10 * 60 * 1000);
+  }
+
+  private stopWaterLevelUpdates() {
+    if (this.updateInterval) {
+      clearInterval(this.updateInterval);
+    }
+  }
+
+  private updateWaterLevels() {
+    this.damLevels.forEach(dam => {
+      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
+        next: (response) => {
+          debugger;
+          if (response.content && response.content.length > 0) {
+            const latestData = response.content[0];
+            let wl = "0"
+            if (latestData.wl !== ' ') {
+              wl = latestData.wl;
+            } else {
+              wl = "0";
+            }
+            const waterLevel = parseFloat(wl);
+            dam.currentLevel = waterLevel;
+            dam.status = this.getWaterLevelStatus(waterLevel);
+            this.updateDamLabel(dam);
+          }
+        },
+        error: (error) => {
+          console.error('Error fetching water level:', error);
+        }
+      });
+    });
+  }
+
+  private getWaterLevelStatus(level: number): string {
+    // 수위에 따른 상태 결정 (임계값은 실제 상황에 맞게 조정 필요)
+    if (level > 8) return '위험';
+    if (level > 6) return '주의';
+    if (level > 4) return '관심';
+    return '정상';
+  }
+
+  private updateDamLabel(dam: DamLevel) {
+    const entity = this.damEntities[dam.facilityName];
+    if (entity && entity.label) {
+      debugger;
+      entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
+    }
+  }
 
   changeLayer(layerType: string) {
     this.layerType = layerType;
@@ -10272,7 +10311,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     else if (selectedLoc.type === 'wms') {
       const bounds = REGION_BOUNDS[selectedLoc.value];
       if (bounds) {
-        // 선택된 지역의 기본 max 레이어 찾기
+        // WMS 경계에 바운딩 박스 추가
+        this.addBoundingBox(bounds);
+
         const defaultLayer = this.availableLayers.find(layer =>
           layer.admin_area_eng_name === selectedLoc.value &&
           layer.time_step === 'max'
@@ -10281,11 +10322,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         if (defaultLayer) {
           this.selectedDuration = defaultLayer.duration;
           this.selectedRainfall = defaultLayer.rainfall;
-          // 자동으로 레이어 표시
           this.analyzeFlood();
         }
 
-        // 해당 지역으로 카메라 이동
         this.viewer.camera.flyTo({
           destination: Cesium.Rectangle.fromDegrees(
             bounds.west,
@@ -10296,6 +10335,112 @@ export class MapStyleComponent implements OnInit, OnDestroy{
           duration: 1
         });
       }
+    }
+  }
+  onLocationChange2() {
+    // 기존 레이어들 제거
+    this.removeWmsLayer();
+    this.activeLayer = null;
+
+    if (this.currentDataSource) {
+      this.viewer.dataSources.remove(this.currentDataSource);
+    }
+
+    if (!this.selectedLocation2) return;
+
+    // 선택된 위치 정보 찾기
+    const selectedLoc = this.locations2.find(loc => loc.value === this.selectedLocation2);
+    if (!selectedLoc) return;
+
+    if (selectedLoc.type === 'geojson') {
+      // 기존 GeoJSON 처리 로직 유지
+      const geojsonData = {
+        "type": "FeatureCollection",
+        "features": this.getFeaturesByLocation(this.selectedLocation2)
+      };
+
+      const dataSourcePromise = Cesium.GeoJsonDataSource.load(geojsonData, {
+        strokeWidth: 3,
+        stroke: Cesium.Color.BLUE,
+      });
+
+      dataSourcePromise.then((dataSource: any) => {
+        this.currentDataSource = dataSource;
+        this.viewer.dataSources.add(dataSource);
+
+        const feature = geojsonData.features[0];
+        const coordinates = feature.geometry.coordinates;
+        const bounds = this.calculateBounds(coordinates);
+
+        this.viewer.camera.flyTo({
+          destination: Cesium.Rectangle.fromDegrees(
+            bounds.west - 0.01,
+            bounds.south - 0.01,
+            bounds.east + 0.01,
+            bounds.north + 0.01
+          ),
+          duration: 1
+        });
+      });
+    }
+    // WMS 타입인 경우
+    else if (selectedLoc.type === 'wms') {
+      const bounds = REGION_BOUNDS[selectedLoc.value];
+      if (bounds) {
+        // WMS 경계에 바운딩 박스 추가
+        this.addBoundingBox(bounds);
+
+        const defaultLayer = this.availableLayers.find(layer =>
+          layer.admin_area_eng_name === selectedLoc.value &&
+          layer.time_step === 'max'
+        );
+
+        if (defaultLayer) {
+          this.selectedDuration = defaultLayer.duration;
+          this.selectedRainfall = defaultLayer.rainfall;
+          this.analyzeFlood();
+        }
+
+        this.viewer.camera.flyTo({
+          destination: Cesium.Rectangle.fromDegrees(
+            bounds.west,
+            bounds.south,
+            bounds.east,
+            bounds.north
+          ),
+          duration: 1
+        });
+      }
+    }
+  }
+
+// 바운딩 박스 엔티티를 저장할 변수
+  private boundingBoxEntity: any = null;
+
+// 바운딩 박스 추가 메서드
+  private addBoundingBox(bounds: { west: number; south: number; east: number; north: number }) {
+    // 기존 바운딩 박스 제거
+    this.removeBoundingBox();
+
+    // 새로운 바운딩 박스 생성
+    // this.boundingBoxEntity = this.viewer.entities.add({
+    //   rectangle: {
+    //     coordinates: Cesium.Rectangle.fromDegrees(bounds.west, bounds.south, bounds.east, bounds.north),
+    //     material: Cesium.Color.BLUE.withAlpha(0.2),  // 박스 내부 색상
+    //     outline: true,
+    //     outlineColor: Cesium.Color.BLUE,  // 테두리 색상
+    //     outlineWidth: 2,
+    //     height: 0,  // 지표면에 붙이기
+    //     classificationType: Cesium.ClassificationType.TERRAIN
+    //   }
+    // });
+  }
+
+// 바운딩 박스 제거 메서드
+  private removeBoundingBox() {
+    if (this.boundingBoxEntity) {
+      this.viewer.entities.remove(this.boundingBoxEntity);
+      this.boundingBoxEntity = null;
     }
   }
 
@@ -10330,14 +10475,16 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
       return { west, south, east, north };
     }
-  isModalVisible: boolean = false;
 
   showStatsModal() {
     this.isModalVisible = true;
+    setTimeout(() => {
+      this.updateChartData();
+      this.cdr.detectChanges();
+    });
   }
 
   closeModal(event: MouseEvent) {
-    // 모달 배경이나 닫기 버튼 클릭 시에만 닫기
     if (
       (event.target as HTMLElement).classList.contains('modal') ||
       (event.target as HTMLElement).classList.contains('close-button')
@@ -10345,5 +10492,42 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       this.isModalVisible = false;
     }
   }
+  getDamCountByStatus(status: string): number {
+    return this.damLevels.filter(dam => dam.status === status).length;
+  }
 
+  onYearChange() {
+    this.updateChartData();
+  }
+
+  getCurrentYearData(): RegionStats[] {
+    return this.yearlyData[this.selectedYear];
+  }
+
+  updateChartData() {
+    const data = this.getCurrentYearData();
+    this.chartData = [
+      {
+        name: '배수분구',
+        series: data.map(item => ({
+          name: item.region.split(',')[0],
+          value: item.drainage
+        }))
+      },
+      {
+        name: '배수펌프',
+        series: data.map(item => ({
+          name: item.region.split(',')[0],
+          value: item.pump
+        }))
+      },
+      {
+        name: '우수받이',
+        series: data.map(item => ({
+          name: item.region.split(',')[0],
+          value: item.inlet
+        }))
+      }
+    ];
+  }
 }

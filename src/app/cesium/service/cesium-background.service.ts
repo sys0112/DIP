@@ -168,7 +168,6 @@ export class CesiumBackgroundService {
       return;
     }
     if(!labelEnum) {
-      debugger;
       labelEnum = CesiumNaming.STYLE_ENTITY_AREA;
     }
     geoData.load(fileName, {

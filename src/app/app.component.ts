@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import {CesiumService} from "./cesium/service/cesium.service";
 import {CesiumComponent} from "./cesium/cesium.component";
-declare const Cesium: any;
 import {DataShareService} from "./main/common-service/data-share.service";
 import {CctvComponentData} from "./interface/cctv.interface";
 import {AreaViewerLevel, CesiumBackgroundService} from "./cesium/service/cesium-background.service";
 import {CesiumTileService} from "./cesium/service/cesium-tile.service";
 import { AuthService } from './services/auth.service';
 
+declare const Cesium: any;
 declare const $:any;
 
 @Component({
@@ -32,7 +32,6 @@ export class AppComponent implements OnInit, AfterViewInit{
     this.cesiumBackgroundService.loadArea2(this.viewer);
     this.viewer.camera.moveEnd.addEventListener(() => {
       this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
-      // debugger;
       this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
       if (this.cameraHeight  > 50000) {
         this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);

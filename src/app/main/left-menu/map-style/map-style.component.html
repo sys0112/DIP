@@ -18,6 +18,19 @@
         </option>
       </select>
     </div>
+    <div class="dropdown-container">
+      <label for="location">하수 관로 선택:</label>
+      <select
+        id="under-location"
+        [(ngModel)]="selectedLocation2"
+        (change)="onLocationChange2()"
+        class="form-select">
+        <option value="">위치를 선택하세요</option>
+        <option *ngFor="let loc of locations2" [value]="loc.value">
+          {{loc.name}}
+        </option>
+      </select>
+    </div>
 
     <div class="dropdown-container">
       <label for="duration">지속시간 선택:</label>
@@ -83,6 +96,39 @@
         </div>
       </div>
 
+      <!-- 수위 상태 통계 섹션 추가 -->
+      <div class="status-statistics" *ngIf="!isPanelCollapsed && showDamLevels">
+        <div class="status-grid">
+          <div class="status-item danger">
+            <span class="status-label">위험</span>
+            <span class="status-count">{{ getDamCountByStatus('위험') }}</span>
+            <span class="status-percent">
+<!--          {{ (getDamCountByStatus('위험') / damLevels.length * 100).toFixed(1) }}%-->
+        </span>
+          </div>
+          <div class="status-item warning">
+            <span class="status-label">주의</span>
+            <span class="status-count">{{ getDamCountByStatus('주의') }}</span>
+            <span class="status-percent">
+<!--          {{ (getDamCountByStatus('주의') / damLevels.length * 100).toFixed(1) }}%-->
+        </span>
+          </div>
+          <div class="status-item attention">
+            <span class="status-label">관심</span>
+            <span class="status-count">{{ getDamCountByStatus('관심') }}</span>
+            <span class="status-percent">
+<!--          {{ (getDamCountByStatus('관심') / damLevels.length * 100).toFixed(1) }}%-->
+        </span>
+          </div>
+          <div class="status-item normal">
+            <span class="status-label">정상</span>
+            <span class="status-count">{{ getDamCountByStatus('정상') }}</span>
+            <span class="status-percent">
+<!--          {{ (getDamCountByStatus('정상') / damLevels.length * 100).toFixed(1) }}%-->
+        </span>
+          </div>
+        </div>
+      </div>
       <div class="panel-content" *ngIf="!isPanelCollapsed">
         <div class="dam-list">
           <div class="dam-item"
@@ -111,12 +157,19 @@
   </div>
 </div>
 
-<!-- 모달 -->
+
+
 <div class="modal" [class.show]="isModalVisible" (click)="closeModal($event)">
-  <div class="modal-content">
+  <div class="modal-content" *ngIf="isModalVisible">
     <div class="modal-header">
       <h3>지역별 침수 통계</h3>
-      <span class="close-button" (click)="closeModal($event)">&times;</span>
+      <div class="header-controls">
+        <select [(ngModel)]="selectedYear" (ngModelChange)="onYearChange()" class="year-select">
+          <option value="2024">2024년</option>
+          <option value="2023">2023년</option>
+        </select>
+        <span class="close-button" (click)="closeModal($event)">&times;</span>
+      </div>
     </div>
     <div class="modal-body">
       <table class="stats-table">
@@ -129,50 +182,32 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-          <td>청주시</td>
-          <td>9</td>
-          <td>6</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>증평시</td>
-          <td>3</td>
-          <td>2</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>제천시, 장락동</td>
-          <td></td>
-          <td></td>
-          <td>93</td>
-        </tr>
-        <tr>
-          <td>보은2, 삼산, 이평</td>
-          <td>1</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>진천1, 백곡</td>
-          <td>1</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>음성1, 신양</td>
-          <td></td>
-          <td>2</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>음성1, 학장</td>
-          <td></td>
-          <td>2</td>
-          <td></td>
+        <tr *ngFor="let stat of getCurrentYearData()">
+          <td>{{stat.region}}</td>
+          <td>{{stat.drainage}}</td>
+          <td>{{stat.pump}}</td>
+          <td>{{stat.inlet}}</td>
         </tr>
         </tbody>
       </table>
+
+      <div class="chart-container">
+        <ngx-charts-bar-vertical-2d
+          *ngIf="chartData"
+          [view]="[800, 400]"
+          [scheme]="colorScheme"
+          [results]="chartData"
+          [gradient]="false"
+          [xAxis]="true"
+          [yAxis]="true"
+          [legend]="true"
+          [showXAxisLabel]="true"
+          [showYAxisLabel]="true"
+          xAxisLabel="지역"
+          yAxisLabel="수량"
+          [schemeType]="ScaleType.Ordinal">
+        </ngx-charts-bar-vertical-2d>
+      </div>
     </div>
   </div>
 </div>
