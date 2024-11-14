@@ -1,4 +1,9 @@
-docker build -t floods-city .
+docker build --platform linux/amd64 -t floods-city .
+
+# x86 build
+docker build --platform linux/amd64 -t floods-city .
+
+
 
 # 2. 이미지를 파일로 저장
 docker save floods-city > floods-city.tar
@@ -29,6 +34,8 @@ docker stop geoserver || true && docker rm geoserver || true && docker rmi docke
 # 3. GeoServer 이미지 불러오기
 docker load -i ./geoserver.tar
 
+docker load -i ./floods-city-20241114-x86.tar
+
 # 4. GeoServer 실행 - arm64
 docker run -d \
   --name geoserver \
@@ -51,7 +58,10 @@ docker run -d \
 
 docker logs geoserver
 
-scp -P 50001 ./flodding-clinet.tar dosiwa@182.213.27.103:/home/dosiwa/data
+scp -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
 scp -P 50001 ./dist/dosiwa-client-cesium/* dosiwa@182.213.27.103:/home/dosiwa/nginx/html
 
 docker run -d -p 50012:80 -v /home/dosiwa/nginx/html:/usr/share/nginx/html nginx
+
+
+docker run -d -p 50015:80 floods-city

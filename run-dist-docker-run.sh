@@ -41,3 +41,5 @@ docker run -d \
   -v /home/dosiwa/nginx/html:/usr/share/nginx/html:ro \
   -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro \
   nginx
+
+
