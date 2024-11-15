@@ -35,20 +35,25 @@ export class WaterLevelService {
   constructor(private http: HttpClient) {}
 
   getWaterLevel(observationCode: string): Observable<WaterLevelResponse> {
+    debugger;
     const now = new Date();
     const end = this.formatDate(now);
     const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
     const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
     return this.http.get<WaterLevelResponse>(url);
   }
-
   private formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `${year}${month}${day}${hours}${minutes}`;
+    // 10분 빼기
+    const adjustedDate = new Date(date.getTime() - 10 * 60 * 1000);
+
+    const year = adjustedDate.getFullYear();
+    const month = String(adjustedDate.getMonth() + 1).padStart(2, '0');
+    const day = String(adjustedDate.getDate()).padStart(2, '0');
+    const hours = String(adjustedDate.getHours()).padStart(2, '0');
+    // 10분 단위로 내림
+    const minutes = Math.floor(adjustedDate.getMinutes() / 10) * 10;
+    const formattedMinutes = String(minutes).padStart(2, '0');
+    return `${year}${month}${day}${hours}${formattedMinutes}`;
   }
 }
 
@@ -192,7 +197,7 @@ const REGION_BOUNDS: RegionBounds = {
 })
 export class MapStyleComponent implements OnInit, OnDestroy{
   durations = [30, 60, 90, 120];
-  rainfalls = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+  rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -585,7 +590,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   activeLayer: string | null = null;
   showDamLevels: boolean = false;
   private damEntities: { [key: string]: { point: any; label: any } } = {};
-  isPanelCollapsed: boolean = false;
+  isPanelCollapsed: boolean = true;
   selectedDam: DamLevel | null = null;
   layerType: string = 'part';
   customLayerCheckBoxArray = [true, true, false];

@@ -70,9 +70,29 @@
       <button
         (click)="showStatsModal()"
         class="stats-button">
-        통계 보기
+        침수 통계 보기
       </button>
     </div>
+    <div class="stats-button-container">
+      <button (click)="buildingStats.showStatsModal()" class="stats-button">
+        충청북도 노후건축물 통계 보기
+      </button>
+    </div>
+    <div class="stats-button-container">
+      <button (click)="floodStats.showStatsModal()" class="stats-button">
+        충청북도 피해 통계 보기
+      </button>
+    </div>
+    <div class="stats-button-container">
+      <button (click)="emergencyContacts.showStatsModal()" class="stats-button">
+        비상연락망 확인
+      </button>
+    </div>
+
+    <app-emergency-contacts #emergencyContacts></app-emergency-contacts>
+
+    <app-flood-stats #floodStats></app-flood-stats>
+    <app-building-stats #buildingStats></app-building-stats>
 
     <div class="active-layer-info" *ngIf="activeLayer">
       <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
@@ -81,7 +101,7 @@
     <!-- 댐 수위 정보 사이드패널 -->
     <div class="dam-control-panel" [class.collapsed]="isPanelCollapsed">
       <div class="panel-header">
-        <h3>하천홍수예측</h3>
+        <h3>댐 정보</h3>
         <div class="panel-controls">
           <label class="toggle">
             <input type="checkbox"
@@ -137,7 +157,7 @@
                [class.selected]="selectedDam?.facilityName === dam.facilityName">
             <div class="dam-item-header">
               <h4>{{ dam.facilityName }}</h4>
-              <span class="dam-code">{{ dam.observationCode }}</span>
+              <span class="dam-code">{{ dam.longitude }}, {{ dam.latitude }}</span>
             </div>
             <div class="dam-item-content">
               <div class="water-level">

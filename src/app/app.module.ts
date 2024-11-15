@@ -33,6 +33,10 @@ import { GisComponent } from './gis/gis.component';
 import { HomeComponent } from './home/home.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { ChungbukBuildingStatsComponent } from './chungbukbuildingstats/chungbukbuildingstats.component';
+import { FloodStats2Component } from './flood-stats2/flood-stats2.component';
+import { EmergencyContactsComponent } from './emergency-contacts/emergency-contacts.component';
+import { CctvPageComponent } from './cctv-page/cctv-page.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -60,6 +64,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     SewerpipeComponent,
     GisComponent,
     HomeComponent,
+    ChungbukBuildingStatsComponent,
+    FloodStats2Component,
+    EmergencyContactsComponent,
+    CctvPageComponent,
   ],
   imports: [
     BrowserModule,
