@@ -9,13 +9,16 @@ import { HomeComponent } from './home/home.component';
 import { CctvPageComponent } from './cctv-page/cctv-page.component';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent, pathMatch: 'full' },  // 기본 경로를 GIS로 설정
+  { path: '', component: HomeComponent, pathMatch: 'full' },
   { path: 'callback', component: CallbackComponent },
-  { path: 'gis', component: GisComponent },            // '/' 제거
-  { path: 'sewerpipe', component: SewerpipeComponent }, // '/' 제거
-  { path: 'floor', component: FloorComponent },         // '/' 제거
-  { path: 'cctv', component: CctvPageComponent },         // '/' 제거
-  { path: '**', redirectTo: 'gis' }                    // 잘못된 경로는 GIS로 리다이렉트
+  { path: 'gis', component: GisComponent },
+  { path: 'sewerpipe', component: SewerpipeComponent },
+  { path: 'floor', component: FloorComponent },
+  { path: 'cctv', component: CctvPageComponent },
+  // assets 경로는 라우팅에서 제외
+  { path: 'assets', children: [] },  // assets 경로를 위한 빈 라우트
+  // 그 외 모든 경로는 gis로 리다이렉트
+  { path: '**', redirectTo: 'gis' }
 ];
 
 @NgModule({

@@ -1,12 +1,12 @@
 # 1. 기존 Nginx 컨테이너 중지
-docker stop 646027d2ef44
+docker stop dosiwa-nginx
 
 # 2. 컨테이너 삭제
-docker rm 646027d2ef44
+docker rm dosiwa-nginx
 
 # 3. (선택적) Nginx 이미지 삭제
 docker rmi nginx
-
+rm nginx.conf
 # 4. Nginx 설정 파일 생성
 cat > nginx.conf << 'EOF'
 server {
@@ -20,6 +20,20 @@ server {
         try_files $uri $uri/ /index.html;
         expires -1;
     }
+
+  location /assets/ {
+      alias /usr/share/nginx/html/assets/;
+      try_files $uri $uri/ =404;
+
+      # MP4 파일 처리를 위한 설정
+      location ~* \.mp4$ {
+          mp4;
+          mp4_buffer_size     1m;
+          mp4_max_buffer_size 5m;
+          add_header Accept-Ranges bytes;
+      }
+  }
+
 
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
         expires 1y;

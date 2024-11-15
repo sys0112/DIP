@@ -87,6 +87,7 @@ export class HomeComponent implements AfterViewInit {
 
   openPopup() {
     // http://localhost:4200/cctv
-    window.open('http://localhost:4200/cctv', 'cctv', 'width=800, height=600, left=100, top=100');
+    const domain = window.location.origin;
+    window.open(domain+'/cctv', 'cctv', 'width=800, height=600, left=100, top=100');
   }
 }

@@ -99,81 +99,12 @@
     </div>
 
     <!-- 댐 수위 정보 사이드패널 -->
-    <div class="dam-control-panel" [class.collapsed]="isPanelCollapsed">
-      <div class="panel-header">
-        <h3>댐 정보</h3>
-        <div class="panel-controls">
-          <label class="toggle">
-            <input type="checkbox"
-                   [(ngModel)]="showDamLevels"
-                   (change)="toggleDamLevels()"
-                   [checked]="showDamLevels">
-            <span class="slider"></span>
-          </label>
-          <button class="collapse-button" (click)="togglePanel()">
-            {{ isPanelCollapsed ? '펼치기' : '접기' }}
-          </button>
-        </div>
-      </div>
-
-      <!-- 수위 상태 통계 섹션 추가 -->
-      <div class="status-statistics" *ngIf="!isPanelCollapsed && showDamLevels">
-        <div class="status-grid">
-          <div class="status-item danger">
-            <span class="status-label">위험</span>
-            <span class="status-count">{{ getDamCountByStatus('위험') }}</span>
-            <span class="status-percent">
-<!--          {{ (getDamCountByStatus('위험') / damLevels.length * 100).toFixed(1) }}%-->
-        </span>
-          </div>
-          <div class="status-item warning">
-            <span class="status-label">주의</span>
-            <span class="status-count">{{ getDamCountByStatus('주의') }}</span>
-            <span class="status-percent">
-<!--          {{ (getDamCountByStatus('주의') / damLevels.length * 100).toFixed(1) }}%-->
-        </span>
-          </div>
-          <div class="status-item attention">
-            <span class="status-label">관심</span>
-            <span class="status-count">{{ getDamCountByStatus('관심') }}</span>
-            <span class="status-percent">
-<!--          {{ (getDamCountByStatus('관심') / damLevels.length * 100).toFixed(1) }}%-->
-        </span>
-          </div>
-          <div class="status-item normal">
-            <span class="status-label">정상</span>
-            <span class="status-count">{{ getDamCountByStatus('정상') }}</span>
-            <span class="status-percent">
-<!--          {{ (getDamCountByStatus('정상') / damLevels.length * 100).toFixed(1) }}%-->
-        </span>
-          </div>
-        </div>
-      </div>
-      <div class="panel-content" *ngIf="!isPanelCollapsed">
-        <div class="dam-list">
-          <div class="dam-item"
-               *ngFor="let dam of damLevels"
-               (click)="flyToDam(dam)"
-               [class.selected]="selectedDam?.facilityName === dam.facilityName">
-            <div class="dam-item-header">
-              <h4>{{ dam.facilityName }}</h4>
-              <span class="dam-code">{{ dam.longitude }}, {{ dam.latitude }}</span>
-            </div>
-            <div class="dam-item-content">
-              <div class="water-level">
-                현재수위: {{ dam.currentLevel }}m
-                <span class="status" [ngClass]="dam.status?.toLowerCase()">
-              {{ dam.status }}
-            </span>
-              </div>
-              <div class="warning-level" *ngIf="dam.warningLevel">
-                관심/주의: {{ dam.warningLevel }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <app-dam-info
+      [damLevels]="damLevels"
+      [viewer]="viewer"
+      [showDamLevels]="showDamLevels"
+      (showDamLevelsChange)="onShowDamLevelsChange($event)">
+    </app-dam-info>
   </div>
 </div>
 

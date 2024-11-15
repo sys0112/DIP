@@ -1,0 +1,72 @@
+
+<div class="dam-control-panel" [class.collapsed]="isPanelCollapsed">
+  <div class="panel-header">
+    <h3>댐 정보</h3>
+    <div class="panel-controls">
+      <label class="toggle">
+        <input type="checkbox"
+               [(ngModel)]="showDamLevels"
+               (change)="onDamLevelsChange()"
+               [checked]="showDamLevels">
+        <span class="slider"></span>
+      </label>
+      <button class="collapse-button" (click)="togglePanel()">
+        {{ isPanelCollapsed ? '펼치기' : '접기' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="status-statistics" *ngIf="!isPanelCollapsed && showDamLevels">
+    <div class="status-grid">
+      <div class="status-item danger">
+        <span class="status-label">위험</span>
+        <span class="status-count white">{{ getDamCountByStatus('위험') }}</span>
+      </div>
+      <div class="status-item warning">
+        <span class="status-label">주의</span>
+        <span class="status-count white">{{ getDamCountByStatus('주의') }}</span>
+      </div>
+      <div class="status-item attention">
+        <span class="status-label">관심</span>
+        <span class="status-count white">{{ getDamCountByStatus('관심') }}</span>
+      </div>
+      <div class="status-item normal">
+        <span class="status-label">정상</span>
+        <span class="status-count white">{{ getDamCountByStatus('정상') }}</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="panel-content" *ngIf="!isPanelCollapsed">
+    <table class="dam-table">
+      <thead>
+      <tr>
+        <th>관측소명</th>
+        <th>단계</th>
+        <th>수위</th>
+        <th>관심</th>
+        <th>주의</th>
+        <th>심각</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let dam of damLevels"
+          (click)="onDamClick(dam)"
+          [class.selected]="selectedDam?.facilityName === dam.facilityName">
+        <td>{{ dam.facilityName }}</td>
+        <td [ngClass]="{
+        'normal': dam.status === '정상',
+        'attention': dam.status === '관심',
+        'warning': dam.status === '주의',
+        'danger': dam.status === '위험'
+      }">{{ dam.stage }}</td>
+        <td>{{ dam.currentLevel?.toFixed(2) || '0.00' }}</td>
+        <td style="color: #33cc33">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>
+        <td style="color: #ffc107">{{ dam.warningLevels?.caution?.toFixed(2) || '0.00' }}</td>
+        <td style="color: #dc3545">{{ dam.warningLevels?.serious?.toFixed(2) || '0.00' }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

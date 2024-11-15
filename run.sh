@@ -58,8 +58,8 @@ docker run -d \
 
 docker logs geoserver
 
-scp -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
-scp -P 50001 ./dist/dosiwa-client-cesium/* dosiwa@182.213.27.103:/home/dosiwa/nginx/html
+scp -r -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
+scp -r -P 50001 ./dist/dosiwa-client-cesium/* dosiwa@182.213.27.103:/home/dosiwa/nginx/html
 
 docker run -d -p 50012:80 -v /home/dosiwa/nginx/html:/usr/share/nginx/html nginx
 
