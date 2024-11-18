@@ -17,19 +17,9 @@
         </option>
       </select>
     </div>
-    <div class="dropdown-container">
-      <label for="location">하수 관로 선택:</label>
-      <select
-        id="under-location"
-        [(ngModel)]="selectedLocation2"
-        (change)="onLocationChange2()"
-        class="form-select">
-        <option value="">위치를 선택하세요</option>
-        <option *ngFor="let loc of locations2" [value]="loc.value">
-          {{loc.name}}
-        </option>
-      </select>
-    </div>
+    <app-underground-location-selector
+      [viewer]="viewer">
+    ></app-underground-location-selector>
 
     <div class="dropdown-container">
       <label for="duration">지속시간 선택:</label>

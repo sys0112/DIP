@@ -41,7 +41,7 @@ export class CesiumCameraTestService {
       label: {
         show: false,
         showBackground: true,
-        font: "14px monospace bold",
+        font: "14px Pretendard Bold",
         horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
         verticalOrigin: Cesium.VerticalOrigin.TOP,
         pixelOffset: new Cesium.Cartesian2(15, 0),

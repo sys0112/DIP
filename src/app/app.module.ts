@@ -38,6 +38,7 @@ import { FloodStats2Component } from './flood-stats2/flood-stats2.component';
 import { EmergencyContactsComponent } from './emergency-contacts/emergency-contacts.component';
 import { CctvPageComponent } from './cctv-page/cctv-page.component';
 import { DamInfoComponent } from './dem-info/dem-info.component';
+import { UndergroundLocationSelectorComponent } from './underground-location-selector/underground-location-selector.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -69,7 +70,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     FloodStats2Component,
     EmergencyContactsComponent,
     CctvPageComponent,
-    DamInfoComponent
+    DamInfoComponent,
+    UndergroundLocationSelectorComponent
   ],
   imports: [
     BrowserModule,
