@@ -10305,7 +10305,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   ];
   // 레이어 정보 저장
   selectedLocation: string = '';
-  selectedLocation2: string = '';
   currentDataSource: any = null;
 
 

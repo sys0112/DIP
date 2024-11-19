@@ -65,3 +65,10 @@ docker run -d -p 50012:80 -v /home/dosiwa/nginx/html:/usr/share/nginx/html nginx
 
 
 docker run -d -p 50015:80 floods-city
+
+
+# shp to geojson
+for file in *.shp
+do
+    ogr2ogr -f "GeoJSON" "${file%.*}.geojson" "$file"
+done
