@@ -25,7 +25,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.3706,
       "min_lon": 38.22093,
       "min_lat": 128.3648,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.36479&maxX=128.370601&minY=38.220932&maxY=38.225009&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71609/2akF8I/LgNrb1H95Gr1gLy96d7prAjc535GFb2KEUuHCiMfP8pSqgghJU/WYJiE8w+nQkjrjJoDa4ccTWDOiEQ=="
     },
     {
       "location": "인제 한계교차로",
@@ -33,7 +33,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.255752,
       "min_lon": 38.13808,
       "min_lat": 128.2528,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.252791&maxX=128.255752&minY=38.138076&maxY=38.140379&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/9051/Uvqj3auMbEmfUH7jIsyoUtpWnKgVmQS7T9eh/85KaSihasQ0C0LTygxINb8y2yX0fBxeLCJPMrwR34XsSPqC0Q=="
     },
     {
       "location": "덕산작업대기소",
@@ -41,7 +41,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.19267,
       "min_lon": 38.09459,
       "min_lat": 128.1775,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.177483&maxX=128.192666&minY=38.094590&maxY=38.103064&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71556/55hwd25/NcvALX1mh2xK/5Sn4XypBJPHl/hyG6UQZa8kDqO+bHtjWoLYjTerZYBc7b+Tg0ECx6z7ZiUW52wD1w=="
     },
     {
       "location": "인제내린교",
@@ -49,7 +49,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.32294,
       "min_lon": 37.96153,
       "min_lat": 128.2911,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=128.291087&maxX=128.322935&minY=37.961528&maxY=37.974552&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/9053/3Nw3qCaVty5P8gMJct+adjtZrGcEiNJtA8Swi2gUIxfTkKw1eKMHmJY781VlWPFTz4VgDQ2HHY4OXaEAjd3abXVHY9tPPjD4dKIfyxI7kZE="
     },
     {
       "location": "인제IC교차로",
@@ -57,7 +57,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.29215,
       "min_lon": 37.92242,
       "min_lat": 128.2899,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.289855&maxX=128.292151&minY=37.922423&maxY=37.92503&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/73185/qSMM6lS00Qw0GkpEv+GcP4NBFxht+ey+r7Zq1wjtoQmhGQ/EH9/8qfHEMT9tryLmRzRBrxWqmRXdUCSi/ryN1Q=="
     },
     {
       "location": "인제한계리",
@@ -65,7 +65,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 128.33181,
       "min_lon": 38.11698,
       "min_lat": 128.3239,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=128.323919&maxX=128.331809&minY=38.116982&maxY=38.122616&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71721/inor+zBel9QnhSL3NfkgACogjkYON8dE4R3fnbzWHktwSYuYY3bE2qvOZbwg/E/ZrXcZ16bpeGnwRvdYtMkWMaoDcVviJIsvTT8wJQ8+DNw="
     },
     {
       "location": "청주 서촌교",
@@ -73,7 +73,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 127.4,
       "min_lon": 36.654,
       "min_lat": 127.392,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=127.392&maxX=127.4&minY=36.654&maxY=36.66&getType=json"
+      "url": "hhttp://cctvsec.ktict.co.kr/73498/nmw7dMTFuNKVsYnX6xs3YvlDH3yu7MAiKvx+T8S+/5DLW/Qn/sdwTgkyA8Ku+8Ty5FrwPP6MUFr7BcpdpclKpKWxfpaD1MPzJZDCx+/+qbU="
     },
     {
       "location": "청주 금의육교",
@@ -81,7 +81,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 127.394,
       "min_lon": 36.63,
       "min_lat": 127.386,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=127.386&maxX=127.394&minY=36.63&maxY=36.638&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71833/lHLm/1lLimEK3/M2RG0eBP16MuKUkvbvbshIqRcHHGBt+NIiWydOYhF+9qibOpPGmfixZDFSEwDzY+22txcso6DllfWiceyo5/XnyPCX0K0="
     },
     {
       "location": "청주 강상촌분기점",
@@ -89,7 +89,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 127.402,
       "min_lon": 36.616,
       "min_lat": 127.393,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=127.3930&maxX=127.402&minY=36.616&maxY=36.623&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71953/xINlgRLZxl2OvvrfLUPtH5RQEt4zNYyoqoNIE2IjF6Rf9p0QSsKHBRy36jT9y+q6++SCp9C8tC9Fvxtxx5JeaPOg94WUmAV1f1JNiN3YpUc="
     },
     {
       "location": "청주 석곡분기점",
@@ -97,7 +97,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 127.418,
       "min_lon": 36.605,
       "min_lat": 127.409,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=127.4090&maxX=127.418&minY=36.605&maxY=36.613&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/71954/V+yj+D1hQR/jvXa1kXTD79gg3jeGozJIpGweP7lG4voiUQ6DynHKYiH2Tdf2BtrJsGxYEFCduHD1kuW44muLo4ZwcswfJOInjNEwnIhRtfI="
     },
     {
       "location": "청주 석곡동",
@@ -105,7 +105,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       "max_lat": 127.432,
       "min_lon": 36.6,
       "min_lat": 127.424,
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=1&minX=127.4240&maxX=127.4320&minY=36.6000&maxY=36.6100&getType=json"
+      "url": "http://cctvsec.ktict.co.kr/72266/F5t1lF3cNcIS+VTDSqrDZNGURE5CAT+5AsENZCrPiUT0kyJupDYjmlO0rKxhmMQ9kS908tkyBq5q06VxjQNjsqqAJaSKg6Ues+n6D/X0ofM="
     }
   ];
 
@@ -140,7 +140,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
     //   duration: 1
     // });
     // window.popup
-    window.open(cctv.url, '_blank');
+    // window.open(cctv.url, '_blank');
   }
 
   toggleCctvPoints() {
