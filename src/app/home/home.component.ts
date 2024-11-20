@@ -6,6 +6,7 @@ import { AreaViewerLevel, CesiumBackgroundService } from '../cesium/service/cesi
 import { CesiumTileService } from '../cesium/service/cesium-tile.service';
 import { AuthService } from '../services/auth.service';
 import { CctvComponentData } from '../interface/cctv.interface';
+import { GlobalEvtService } from '../global-evt.service';
 
 declare const Cesium: any;
 declare const $:any;
@@ -24,6 +25,7 @@ export class HomeComponent implements AfterViewInit {
               private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService,
               public authService: AuthService,
+              public globalEvtSvc: GlobalEvtService,
               private cdr: ChangeDetectorRef  // ChangeDetectorRef 추가
               ) { }
 

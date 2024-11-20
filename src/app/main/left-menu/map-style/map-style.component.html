@@ -95,19 +95,9 @@
       (showDamLevelsChange)="onShowDamLevelsChange($event)">
     </app-dam-info>
 
-    <div class="stats-button-container">
-      <button (click)="cctvPoi.showStatsModal()" class="stats-button">
-        CCTV 모니터링
-      </button>
-    </div>
-
-    <app-cctv-poi
-      #cctvPoi
-      [viewer]="viewer">
-    </app-cctv-poi>
-
 
     <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
+
   </div>
 </div>
 

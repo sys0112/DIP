@@ -121,10 +121,10 @@ export class PumpStationSelectorComponent implements OnDestroy {
 
       this.viewer.camera.flyTo({
         destination: Cesium.Rectangle.fromDegrees(
-          bounds.west - 0.001,
-          bounds.south - 0.001,
-          bounds.east + 0.001,
-          bounds.north + 0.001
+          bounds.west - 0.1,
+          bounds.south - 0.1,
+          bounds.east + 0.1,
+          bounds.north + 0.1
         ),
         duration: 1
       });

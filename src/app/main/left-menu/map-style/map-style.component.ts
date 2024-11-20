@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
+import { GlobalEvtService } from '../../../global-evt.service';
 
 declare const $:any;
 declare const Cesium: any;
@@ -10283,6 +10284,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   constructor(private cesiumBackgroundService: CesiumBackgroundService,
               private cesiumTileService: CesiumTileService,
               private cdr: ChangeDetectorRef,
+              public globalEvtSvc: GlobalEvtService,
               private waterLevelService: WaterLevelService) {
   }
 

@@ -30,7 +30,7 @@
           [buildingTile]="buildingTile">
         </app-map-style>
       </li>
-      <li class="cctv" style="height: 60px"><a href="#" (click)="openPopup()"><span class="tooltip">CCTV</span></a>
+      <li class="cctv" style="height: 60px"><a href="#" (click)="globalEvtSvc.cctvEvt.emit()"><span class="tooltip">CCTV</span></a>
         <app-map-style
           [viewer]="viewer"
           [buildingTile]="buildingTile">
@@ -38,6 +38,11 @@
       </li>
     </ul>
   </div>
+
+  <app-cctv-poi
+    #cctvPoi
+    [viewer]="viewer">
+  </app-cctv-poi>
 
   <app-map-information></app-map-information>
   <app-bottom

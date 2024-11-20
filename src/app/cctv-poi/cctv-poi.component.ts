@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { GlobalEvtService } from '../global-evt.service';
 
 interface CctvPoint {
   location: string;
@@ -113,6 +114,12 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
   showCctvPoints: boolean = false;
   isModalVisible: boolean = false;
   selectedCctv: CctvPoint | null = null;
+
+  constructor(public globalEvtSvc: GlobalEvtService) {
+    globalEvtSvc.cctvEvt.subscribe(p => {
+      this.showStatsModal();
+    })
+  }
 
   ngOnInit() {
     if (this.showCctvPoints) {
