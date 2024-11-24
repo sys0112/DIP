@@ -117,7 +117,11 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
 
   constructor(public globalEvtSvc: GlobalEvtService) {
     globalEvtSvc.cctvEvt.subscribe(p => {
-      this.showStatsModal();
+      if (p === 'cctvOpen') {
+        // this.showCctvPoints = !this.showCctvPoints;
+        // this.toggleCctvPoints();
+        this.showStatsModal();
+      }
     })
   }
 

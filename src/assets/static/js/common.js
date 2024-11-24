@@ -19,7 +19,6 @@ window.addEventListener('resize', function () {
 });
 
 $(function () {
-  // $('.floating-box.freezing').hide(); // 김선우 추가
   $('a').click(function (e) {
     let stringVal = $(this).attr('href')
     if (stringVal.indexOf('#') !== -1) {
@@ -109,13 +108,12 @@ $(function () {
 
   // menu
   $('.menu').children('li').children('a').on('click', function (innerEvent) {
-    innerEvent.stopPropagation();
     $('.menu').children('li').removeClass('on')
     $(this).parent('li').addClass('on')
 
-    $('.depth-second-wrap').each(function () {
-      $(this).hide("slide", {direction: "left"}, 300);
-    });
+    // $('.depth-second-wrap').each(function () {
+    //   $(this).hide("slide", {direction: "left"}, 300);
+    // });
     let menuID = $(this).attr('href');
     $(menuID).stop().show("slide", {direction: "left"}, 300)
 
@@ -285,17 +283,8 @@ $(function () {
   // "통계자세히 보기(wide)" 패널 닫기
   $('.close.panel').on('click', function () {
     $(this).parents('.side-wrap.wide').animate({'right': ($(this).parents('.side-wrap').width() + 30) * -1}, 300); //"통계자세히 보기(wide)" 접기
-    // 김선우 수정
-    //   $('.quick-menu').animate({left : $(this).offset().left - $('.quick-menu').width() - 16}, 100)
-    //   $('.zoom-wrap').animate({left : $(this).offset().left - $('.zoom-wrap').width() - 16}, 100)
-    //   $('.altitude-angle').animate({left : $(this).offset().left - $('.altitude-angle').width() - 16}, 100)
     $('.original').css({'z-index': 5}); // 김선우 추가
     $('#chart-side-btn').click();
-    // $('.side-wrap.original').animate({'right': ''}, 200, function() {
-    //   $('.quick-menu').animate({left : $(this).offset().left - $('.quick-menu').width() - 16}, 100)
-    //   $('.zoom-wrap').animate({left : $(this).offset().left - $('.zoom-wrap').width() - 16}, 100)
-    //   $('.altitude-angle').animate({left : $(this).offset().left - $('.altitude-angle').width() - 16}, 100)
-    // });                                    // "통계보기(original)" 펼치기                                                        // "통계자세히 보기(wide)" 펼치기
     $('.insight-box').hide();
 
     $('.floating-box.road-freezing').show();
@@ -313,7 +302,6 @@ $(function () {
   });
 
 
-  // 2022.10.02 한미화 추가
   // 맵 스타일
   $('.list-layer').find('.switch').on('click', function () {
     $(this).toggleClass('on off')

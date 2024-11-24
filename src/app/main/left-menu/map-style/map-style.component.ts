@@ -36,7 +36,6 @@ export class WaterLevelService {
   constructor(private http: HttpClient) {}
 
   getWaterLevel(observationCode: string): Observable<WaterLevelResponse> {
-    debugger;
     const now = new Date();
     const end = this.formatDate(now);
     const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
@@ -107,13 +106,11 @@ interface FloodLayer {
   admin_area_name: string;
   admin_area_eng_name: string;
 }
-
 interface Location {
   name: string;
   value: string;
   type: 'geojson' | 'wms';  // 위치 타입 구분
 }
-
 const REGION_BOUNDS: RegionBounds = {
   'cheongju_seowon': {
     west: 127.2852,
@@ -202,6 +199,16 @@ const REGION_BOUNDS: RegionBounds = {
 export class MapStyleComponent implements OnInit, OnDestroy{
   durations = [30, 60, 90, 120];
   rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+  /**
+   * ALL
+   * Rainfall Analysis - RA
+   * Pump Information - PI
+   * Sewer Pipeline - SP
+   * Statistics - ST
+   * Emergency Contacts - EC
+   * CCTV
+   */
+  @Input() menu: string = 'flood';
   availableLayers: FloodLayer[] = [
     {
       "layer_name": "flood_sim_okcheon_60_120_max",
@@ -10277,6 +10284,8 @@ export class MapStyleComponent implements OnInit, OnDestroy{
   tileTerrainStatus: boolean = false;
   activeWmsLayer: number | null = null;
   wmsLayers: any = [];
+  @Input()
+  isHidden: string;
 
   @Input() viewer: any;
   @Input() buildingTile: any;
@@ -10349,6 +10358,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       this.startWaterLevelUpdates();
     }
     this.updateChartData();
+    this.globalEvtSvc.menuEvt.subscribe((evt) => {
+      this.menu = evt;
+    })
   }
 
   ngOnDestroy() {
@@ -10783,5 +10795,14 @@ export class MapStyleComponent implements OnInit, OnDestroy{
 
   onShowDamLevelsChange($event: boolean) {
 
+  }
+
+  showCCTV() {
+    this.globalEvtSvc.cctvEvt.emit('cctvOpen');
+  }
+
+  onClose() {
+    const element = document.getElementById('map');
+    element.style.display = 'none';
   }
 }

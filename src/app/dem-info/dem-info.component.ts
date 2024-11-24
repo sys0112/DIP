@@ -34,6 +34,8 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   selectedDam: DamLevel | null = null;
   private updateInterval: any;
   private damEntities: { [key: string]: { point: any; label: any } } = {};
+  @Input()
+  hidden: any = true;
 
   constructor(private waterLevelService: WaterLevelService) {}
 

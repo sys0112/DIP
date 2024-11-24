@@ -1,104 +1,281 @@
 
 <div class="depth-second-wrap map-style" id="map">
-  <h2>도시침수 AI 시뮬레이션 <span class="close white"></span></h2>
+<!--  전체-->
+  <ng-container *ngIf="menu === 'ALL'">
+    <h2>도시침수 AI 시뮬레이션 <span class="close white" (click)="onClose()"></span></h2>
 
-  <div class="layer-controls">
-    <!-- 위치 선택 드롭다운 추가 -->
-    <div class="dropdown-container">
-      <label for="location">위치 선택:</label>
-      <select
-        id="location"
-        [(ngModel)]="selectedLocation"
-        (change)="onLocationChange()"
-        class="form-select">
-        <option value="">위치를 선택하세요</option>
-        <option *ngFor="let loc of locations" [value]="loc.value">
-          {{loc.name}}
-        </option>
-      </select>
-    </div>
-    <app-underground-location-selector
-      [viewer]="viewer">
-    ></app-underground-location-selector>
+    <div class="layer-controls">
+      <!-- 위치 선택 드롭다운 추가 -->
+      <div class="dropdown-container">
+        <label for="location">위치 선택:</label>
+        <select
+          id="location"
+          [(ngModel)]="selectedLocation"
+          (change)="onLocationChange()"
+          class="form-select">
+          <option value="">위치를 선택하세요</option>
+          <option *ngFor="let loc of locations" [value]="loc.value">
+            {{loc.name}}
+          </option>
+        </select>
+      </div>
+      <app-underground-location-selector
+        [viewer]="viewer">
+        ></app-underground-location-selector>
 
-    <div class="dropdown-container">
-      <label for="duration">지속시간 선택:</label>
-      <select
-        id="duration"
-        [(ngModel)]="selectedDuration"
-        (change)="onLayerChange()"
-        class="form-select">
-        <option *ngFor="let duration of durations" [value]="duration">
-          {{duration}}분 지속
-        </option>
-      </select>
-    </div>
+      <div class="dropdown-container">
+        <label for="duration">지속시간 선택:</label>
+        <select
+          id="duration"
+          [(ngModel)]="selectedDuration"
+          (change)="onLayerChange()"
+          class="form-select">
+          <option *ngFor="let duration of durations" [value]="duration">
+            {{duration}}분 지속
+          </option>
+        </select>
+      </div>
 
-    <div class="dropdown-container">
-      <label for="rainfall">강우량 선택:</label>
-      <select
-        id="rainfall"
-        [(ngModel)]="selectedRainfall"
-        (change)="onLayerChange()"
-        class="form-select">
-        <option *ngFor="let rainfall of rainfalls" [value]="rainfall">
-          {{rainfall}}mm
-        </option>
-      </select>
-    </div>
+      <div class="dropdown-container">
+        <label for="rainfall">강우량 선택:</label>
+        <select
+          id="rainfall"
+          [(ngModel)]="selectedRainfall"
+          (change)="onLayerChange()"
+          class="form-select">
+          <option *ngFor="let rainfall of rainfalls" [value]="rainfall">
+            {{rainfall}}mm
+          </option>
+        </select>
+      </div>
 
-    <div class="analysis-button-container">
-      <button
-        (click)="analyzeFlood()"
-        class="analysis-button"
-        [ngClass]="{'active': activeLayer}">
-        홍수 분석 시작
-      </button>
-    </div>
-    <div class="stats-button-container">
-      <button
-        (click)="showStatsModal()"
-        class="stats-button">
-        침수 통계 보기
-      </button>
-    </div>
-    <div class="stats-button-container">
-      <button (click)="buildingStats.showStatsModal()" class="stats-button">
-        충청북도 노후건축물 통계 보기
-      </button>
-    </div>
-    <div class="stats-button-container">
-      <button (click)="floodStats.showStatsModal()" class="stats-button">
-        충청북도 피해 통계 보기
-      </button>
-    </div>
-    <div class="stats-button-container">
-      <button (click)="emergencyContacts.showStatsModal()" class="stats-button">
-        비상연락망 확인
-      </button>
-    </div>
+      <div class="analysis-button-container">
+        <button
+          (click)="analyzeFlood()"
+          class="analysis-button"
+          [ngClass]="{'active': activeLayer}">
+          홍수 분석 시작
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button
+          (click)="showStatsModal()"
+          class="stats-button">
+          침수 통계 보기
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button (click)="buildingStats.showStatsModal()" class="stats-button">
+          충청북도 노후건축물 통계 보기
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button (click)="floodStats.showStatsModal()" class="stats-button">
+          충청북도 피해 통계 보기
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button (click)="emergencyContacts.showStatsModal()" class="stats-button">
+          비상연락망 확인
+        </button>
+      </div>
 
-    <app-emergency-contacts #emergencyContacts></app-emergency-contacts>
+      <div class="stats-button-container">
+        <button
+          (click)="info.hidden = false"
+          class="stats-button">
+          댐정보 보기
+        </button>
+      </div>
 
-    <app-flood-stats #floodStats></app-flood-stats>
-    <app-building-stats #buildingStats></app-building-stats>
+      <app-emergency-contacts #emergencyContacts></app-emergency-contacts>
 
-    <div class="active-layer-info" *ngIf="activeLayer">
-      <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
+      <app-flood-stats #floodStats></app-flood-stats>
+      <app-building-stats #buildingStats></app-building-stats>
+
+      <div class="active-layer-info" *ngIf="activeLayer">
+        <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
+      </div>
+
+      <!-- 댐 수위 정보 사이드패널 -->
+      <app-dam-info
+        #info
+        [damLevels]="damLevels"
+        [viewer]="viewer"
+        [showDamLevels]="showDamLevels"
+        (showDamLevelsChange)="onShowDamLevelsChange($event)">
+      </app-dam-info>
+
+      <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
+
+    </div>
+  </ng-container>
+<!--  강우 분석-->
+  <ng-container *ngIf="menu === 'Rainfall'">
+    <h2>강우 시뮬레이션 <span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <!-- 위치 선택 드롭다운 추가 -->
+      <div class="dropdown-container">
+        <label for="location">위치 선택:</label>
+        <select
+          id="location"
+          [(ngModel)]="selectedLocation"
+          (change)="onLocationChange()"
+          class="form-select">
+          <option value="">위치를 선택하세요</option>
+          <option *ngFor="let loc of locations" [value]="loc.value">
+            {{loc.name}}
+          </option>
+        </select>
+      </div>
+
+      <div class="dropdown-container">
+        <label for="duration">지속시간 선택:</label>
+        <select
+          id="duration"
+          [(ngModel)]="selectedDuration"
+          (change)="onLayerChange()"
+          class="form-select">
+          <option *ngFor="let duration of durations" [value]="duration">
+            {{duration}}분 지속
+          </option>
+        </select>
+      </div>
+
+      <div class="dropdown-container">
+        <label for="rainfall">강우량 선택:</label>
+        <select
+          id="rainfall"
+          [(ngModel)]="selectedRainfall"
+          (change)="onLayerChange()"
+          class="form-select">
+          <option *ngFor="let rainfall of rainfalls" [value]="rainfall">
+            {{rainfall}}mm
+          </option>
+        </select>
+      </div>
+
+      <div class="analysis-button-container">
+        <button
+          (click)="analyzeFlood()"
+          class="analysis-button"
+          [ngClass]="{'active': activeLayer}">
+          홍수 분석 시작
+        </button>
+      </div>
+      <div class="active-layer-info" *ngIf="activeLayer">
+        <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
+      </div>
+    </div>
+  </ng-container>
+  <!--  댐-->
+  <ng-container *ngIf="menu === 'Dam'">
+    <h2>댐 정보 <span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <div class="stats-button-container">
+        <button
+          (click)="info.hidden = false"
+          class="stats-button">
+          댐정보 보기
+        </button>
+      </div>
     </div>
 
     <!-- 댐 수위 정보 사이드패널 -->
     <app-dam-info
+      #info
       [damLevels]="damLevels"
       [viewer]="viewer"
       [showDamLevels]="showDamLevels"
       (showDamLevelsChange)="onShowDamLevelsChange($event)">
     </app-dam-info>
 
+  </ng-container>
+  <!--  펌프-->
+  <ng-container *ngIf="menu === 'Pump'">
+    <h2>펌프 정보 확인 <span class="close white" (click)="onClose()"></span></h2>
 
-    <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
+    <div class="layer-controls">
+      <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
+    </div>
 
-  </div>
+  </ng-container>
+<!--  하수관로-->
+  <ng-container *ngIf="menu === 'Sewer'">
+    <h2>하수관로 정보 확인 <span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <!-- 위치 선택 드롭다운 추가 -->
+      <app-underground-location-selector
+        [viewer]="viewer">
+        ></app-underground-location-selector>
+
+    </div>
+  </ng-container>
+<!--분석-->
+  <ng-container *ngIf="menu === 'Statistics'">
+    <h2>통계 분석 정보 <span class="close white" (click)="onClose()"></span></h2>
+    <div class="layer-controls">
+      <div class="analysis-button-container">
+        <button
+          (click)="analyzeFlood()"
+          class="analysis-button"
+          [ngClass]="{'active': activeLayer}">
+          홍수 분석 시작
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button
+          (click)="showStatsModal()"
+          class="stats-button">
+          침수 통계 보기
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button (click)="buildingStats.showStatsModal()" class="stats-button">
+          충청북도 노후건축물 통계 보기
+        </button>
+      </div>
+      <div class="stats-button-container">
+        <button (click)="floodStats.showStatsModal()" class="stats-button">
+          충청북도 피해 통계 보기
+        </button>
+      </div>
+
+    </div>
+      <app-flood-stats #floodStats></app-flood-stats>
+      <app-building-stats #buildingStats></app-building-stats>
+  </ng-container>
+  <!--비상연락망-->
+  <ng-container *ngIf="menu === 'Emergency'">
+    <h2>비상 연락망 정보 <span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <div class="stats-button-container">
+        <button (click)="emergencyContacts.showStatsModal()" class="stats-button">
+          비상연락망 확인
+        </button>
+      </div>
+
+      <app-emergency-contacts #emergencyContacts></app-emergency-contacts>
+    </div>
+  </ng-container>
+  <!--CCTV-->
+  <ng-container *ngIf="menu === 'CCTV'">
+    <h2>CCTV 정보<span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <div class="stats-button-container">
+        <button
+          (click)="showCCTV()"
+          class="stats-button">
+          CCTV 보기
+        </button>
+      </div>
+    </div>
+  </ng-container>
 </div>
 
 

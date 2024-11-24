@@ -17,6 +17,7 @@ declare const $:any;
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements AfterViewInit {
+  menu: string = 'ALL'; // 기본값 설정
 
   @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
 
@@ -46,6 +47,9 @@ export class HomeComponent implements AfterViewInit {
   cameraHeight: any = '';
   cameraAngle = '';
 
+  setMenu(menuType: string) {
+    this.globalEvtSvc.menuEvt.emit(menuType);
+  }
   ngAfterViewInit(): void {
     // viewer 초기화를 setTimeout으로 감싸기
     setTimeout(() => {

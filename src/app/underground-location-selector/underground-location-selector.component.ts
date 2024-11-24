@@ -74,8 +74,6 @@ export class UndergroundLocationSelectorComponent implements OnDestroy {
   private loadGeoJSON(selectedLoc: Location) {
     const geoData = this.getFeaturesByLocation(this.selectedLocation);
     let geojsonData = geoData;
-    // # geojsonData is Array check
-    debugger;
     if (geoData[0].type !== 'FeatureCollection') {
       geojsonData = {
         "type": "FeatureCollection",

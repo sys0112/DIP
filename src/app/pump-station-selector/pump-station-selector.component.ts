@@ -76,7 +76,6 @@ export class PumpStationSelectorComponent implements OnDestroy {
 
   private loadGeoJSON(selectedLoc: Location) {
     const geoData = this.getFeaturesByLocation(this.selectedLocation);
-    debugger;
     const geojsonData = Array.isArray(geoData) && geoData[0].type !== 'FeatureCollection'
       ? { "type": "FeatureCollection", "features": geoData }
       : geoData[0];

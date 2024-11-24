@@ -24,18 +24,27 @@
   <!-- 메뉴 -->
   <div class="menu-wrap">
     <ul class="menu">
-      <li class="anals" style="height: 60px"><a href="#map"><span class="tooltip">시뮬레이션</span></a>
-        <app-map-style
-          [viewer]="viewer"
-          [buildingTile]="buildingTile">
-        </app-map-style>
+      <li class="anals" (click)="setMenu('ALL');" style="height: 60px"><a href="#map"><span class="tooltip">전체</span></a>
       </li>
-      <li class="cctv" style="height: 60px"><a href="#" (click)="globalEvtSvc.cctvEvt.emit()"><span class="tooltip">CCTV</span></a>
-        <app-map-style
-          [viewer]="viewer"
-          [buildingTile]="buildingTile">
-        </app-map-style>
+      <li class="rain" (click)="setMenu('Rainfall')" style="height: 60px"><a href="#map"><span class="tooltip">강우정보</span></a>
       </li>
+      <li class="dam" (click)="setMenu('Dam')" style="height: 60px"><a href="#map"><span class="tooltip">댐정보</span></a>
+      </li>
+      <li class="pump" (click)="setMenu('Pump')" style="height: 60px"><a href="#map"><span class="tooltip">펌프정보</span></a>
+      </li>
+      <li class="sewer" (click)="setMenu('Sewer')" style="height: 60px"><a href="#map"><span class="tooltip">하수관로</span></a>
+      </li>
+      <li class="statistics" (click)="setMenu('Statistics')" style="height: 60px"><a href="#map"><span class="tooltip">통계</span></a>
+      </li>
+      <li class="emergency" (click)="setMenu('Emergency')" style="height: 60px"><a href="#map"><span class="tooltip">비상연락망</span></a>
+      </li>
+      <li class="cctv" (click)="setMenu('CCTV')" style="height: 60px"><a href="#map" (click)="globalEvtSvc.menuEvt.emit()"><span class="tooltip">CCTV</span></a>
+      </li>
+      <app-map-style
+        #mapStyle
+        [viewer]="viewer"
+        [buildingTile]="buildingTile">
+      </app-map-style>
     </ul>
   </div>
 

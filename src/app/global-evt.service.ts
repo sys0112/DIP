@@ -7,5 +7,7 @@ export class GlobalEvtService {
 
   constructor() { }
   @Output()
-  cctvEvt = new EventEmitter<void>();
+  menuEvt = new EventEmitter<string>();
+  @Output()
+  cctvEvt = new EventEmitter<string>();
 }
