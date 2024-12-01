@@ -37,9 +37,14 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   @Input()
   hidden: any = true;
 
+  // Add new property for auto-refresh control
+  autoRefreshEnabled = true;
+
   constructor(private waterLevelService: WaterLevelService) {}
 
   ngOnInit() {
+    this.showDamLevels = true;
+    this.autoRefreshEnabled = true;
     if (this.showDamLevels) {
       this.showDams();
       this.startWaterLevelUpdates();
@@ -133,13 +138,6 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     this.damEntities = {};
   }
 
-  private startWaterLevelUpdates() {
-    this.updateWaterLevels();
-    this.updateInterval = setInterval(() => {
-      this.updateWaterLevels();
-    }, 10 * 60 * 1000); // 10분마다 업데이트
-  }
-
   private stopWaterLevelUpdates() {
     if (this.updateInterval) {
       clearInterval(this.updateInterval);
@@ -215,4 +213,26 @@ export class DamInfoComponent implements OnInit, OnDestroy {
       entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
     }
   }
+
+  // Add new method to handle auto-refresh toggle
+  onAutoRefreshChange() {
+    if (this.autoRefreshEnabled) {
+      this.startWaterLevelUpdates();
+    } else {
+      this.stopWaterLevelUpdates();
+    }
+  }
+
+  // Update startWaterLevelUpdates to check auto-refresh status
+  private startWaterLevelUpdates() {
+    this.updateWaterLevels();
+    if (this.updateInterval) {
+      clearInterval(this.updateInterval);
+    }
+    this.updateInterval = setInterval(() => {
+      alert(1);
+      this.updateWaterLevels();
+    }, 60 * 1000); // 10분마다 업데이트
+  }
+
 }

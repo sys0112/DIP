@@ -39,6 +39,8 @@ export class WaterLevelService {
     const now = new Date();
     const end = this.formatDate(now);
     const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
+    console.log('start', start);
+    console.log('end', end);
     const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
     return this.http.get<WaterLevelResponse>(url);
   }

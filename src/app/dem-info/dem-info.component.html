@@ -3,19 +3,35 @@
   <div class="panel-header">
     <h3>댐 정보</h3>
     <div class="panel-controls">
-      <label class="toggle">
-        <input type="checkbox"
-               [(ngModel)]="showDamLevels"
-               (change)="onDamLevelsChange()"
-               [checked]="showDamLevels">
-        <span class="slider"></span>
-      </label>
+      <div class="control-group">
+        <label class="toggle-label">
+          <span>표시</span>
+          <label class="toggle">
+            <input type="checkbox"
+                   [(ngModel)]="showDamLevels"
+                   (change)="onDamLevelsChange()"
+                   [checked]="showDamLevels">
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <label class="toggle-label">
+          <span>자동 갱신</span>
+          <label class="toggle">
+            <input type="checkbox"
+                   [(ngModel)]="autoRefreshEnabled"
+                   (change)="onAutoRefreshChange()"
+                   [checked]="autoRefreshEnabled">
+            <span class="slider"></span>
+          </label>
+        </label>
+      </div>
+
       <button class="collapse-button" (click)="togglePanel()">
         {{ isPanelCollapsed ? '펼치기' : '접기' }}
       </button>
     </div>
   </div>
-
   <div class="status-statistics" *ngIf="!isPanelCollapsed && showDamLevels">
     <div class="status-grid">
       <div class="status-item danger">
