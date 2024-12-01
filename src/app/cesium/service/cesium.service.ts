@@ -30,10 +30,9 @@ export class CesiumService {
       {layer : 'Hybrid', tileType : 'png'},
       {layer : 'Satellite', tileType : 'jpeg'} ]
 
-    var selLayer = layers[4];
+    var selLayer = layers[0];
     var wms = new Cesium.WebMapTileServiceImageryProvider({
       url : `http://api.vworld.kr/req/wmts/1.0.0/${vworld_key}/${selLayer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${selLayer.tileType}`,
-      layer : 'Base',
       style : 'default',
       maximumLevel: 19,
       credit : new Cesium.Credit('VWorld Korea')
