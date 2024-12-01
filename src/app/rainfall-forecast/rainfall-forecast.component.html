@@ -1,0 +1,14 @@
+<div class="fixed top-6 right-6 bg-[#1C1D1F] rounded text-white shadow-lg z-[70]">
+  <div class="px-6 py-4 border-b border-[#0f0f11]">
+    <h3 class="text-base font-bold">강우량 예보</h3>
+  </div>
+  <div class="p-4 space-y-3">
+    <div *ngFor="let data of rainfallData"
+         class="flex justify-between items-center px-4 py-2 rounded bg-[#202229] hover:bg-[#30333e] transition-colors">
+      <span class="text-sm text-gray-300">{{data.displayTime}}</span>
+      <div class="flex items-center">
+        <span class="text-[#4390ef] font-semibold">{{data.amount}}mm</span>
+      </div>
+    </div>
+  </div>
+</div>

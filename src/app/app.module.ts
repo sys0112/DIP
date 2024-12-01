@@ -41,6 +41,7 @@ import { DamInfoComponent } from './dem-info/dem-info.component';
 import { UndergroundLocationSelectorComponent } from './underground-location-selector/underground-location-selector.component';
 import { CctvPoiComponent } from './cctv-poi/cctv-poi.component';
 import { PumpStationSelectorComponent } from './pump-station-selector/pump-station-selector.component';
+import { RainfallForecastComponent } from './rainfall-forecast/rainfall-forecast.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -75,7 +76,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     DamInfoComponent,
     UndergroundLocationSelectorComponent,
     CctvPoiComponent,
-    PumpStationSelectorComponent
+    PumpStationSelectorComponent,
+    RainfallForecastComponent
   ],
   imports: [
     BrowserModule,
