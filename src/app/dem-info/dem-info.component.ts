@@ -230,7 +230,6 @@ export class DamInfoComponent implements OnInit, OnDestroy {
       clearInterval(this.updateInterval);
     }
     this.updateInterval = setInterval(() => {
-      alert(1);
       this.updateWaterLevels();
     }, 60 * 1000); // 10분마다 업데이트
   }
