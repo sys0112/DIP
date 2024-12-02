@@ -114,6 +114,22 @@ interface Location {
   value: string;
   type: 'geojson' | 'wms';  // 위치 타입 구분
 }
+
+const damGroups = [
+  { groupName: "괴산군" },
+  { groupName: "단양군" },
+  { groupName: "보은군" },
+  { groupName: "영동군" },
+  { groupName: "옥천군" },
+  { groupName: "음성군" },
+  { groupName: "제천시" },
+  { groupName: "증평군" },
+  { groupName: "진안군" },
+  { groupName: "진천군" },
+  { groupName: "청주시" },
+  { groupName: "충주시" }
+];
+
 const REGION_BOUNDS: RegionBounds = {
   'cheongju_seowon': {
     west: 127.2852,

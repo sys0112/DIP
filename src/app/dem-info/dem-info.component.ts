@@ -14,8 +14,8 @@ interface DamLevel {
   latitude: number;
   longitude: number;
   status?: string;
-  orderCode?: number;
-  groupName?: string;
+  orderCode?: number; // 상태 순서
+  groupName?: string; // 지역 이름
 }
 declare var Cesium: any;
 
