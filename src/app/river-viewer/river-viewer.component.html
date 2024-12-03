@@ -1,14 +1,12 @@
 <div class="layer-controls mt-5">
-  <div class="dropdown-container">
-    <label>하천 선택:</label>
-    <select
-      id="river-select"
-      [(ngModel)]="selectedRiver"
-      (change)="onRiverChange()"
-      class="form-select">
-      <option *ngFor="let river of riverTypes" [value]="river.value">
-        {{ river.name }}
-      </option>
-    </select>
+  <div class="button-container d-flex gap-2">
+    <button
+      *ngFor="let river of riverTypes"
+      [class.active]="selectedRivers[river.value]"
+      (click)="toggleRiver(river.value)"
+      class="btn btn-outline-primary"
+      [disabled]="!river.value">
+      {{ river.name }}
+    </button>
   </div>
 </div>

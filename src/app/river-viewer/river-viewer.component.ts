@@ -31,52 +31,60 @@ export class RiverViewerComponent implements OnDestroy {
   @Input() viewer: any;
 
   riverTypes = [
-    { name: '하천 선택', value: '' },
+    // { name: '하천 선택', value: '' },
     { name: '국가하천', value: 'national', url: '/assets/data/river/national_river.geojson', color: Cesium.Color.BLUE },
-    { name: '지방1급하천', value: 'regional1', url: '/assets/data/river/national_river_class1.geojson', color: Cesium.Color.LIGHTSKYBLUE },
-    { name: '지방2급하천', value: 'regional2', url: '/assets/data/river/national_river_class2.geojson', color: Cesium.Color.LIGHTSTEELBLUE }
+    { name: '지방1급하천', value: 'regional1', url: '/assets/data/river/national_river_class1.geojson', color: Cesium.Color.GREEN },
+    { name: '지방2급하천', value: 'regional2', url: '/assets/data/river/national_river_class2.geojson', color: Cesium.Color.RED }
   ];
 
-  private currentDataSource: any = null;
-  selectedRiver: string = '';
+  selectedRivers: { [key: string]: boolean } = {
+    national: false,
+    regional1: false,
+    regional2: false
+  };
+
+  private dataSources: { [key: string]: any } = {};
 
   constructor(private http: HttpClient) {}
 
-  async onRiverChange() {
-    // 이전 데이터 제거
-    this.clearCurrentData();
+  async toggleRiver(riverValue: string) {
+    this.selectedRivers[riverValue] = !this.selectedRivers[riverValue];
 
-    if (!this.selectedRiver) return;
-
-    // 선택된 하천 정보 가져오기
-    const selectedRiverType = this.riverTypes.find(r => r.value === this.selectedRiver);
-    if (!selectedRiverType) return;
-
-    try {
-      const data = await this.http.get(selectedRiverType.url).toPromise();
-      const dataSource = await Cesium.GeoJsonDataSource.load(data, {
-        stroke: selectedRiverType.color,
-        strokeWidth: 2,
-        fill: selectedRiverType.color.withAlpha(0.3)
-      });
-
-      this.currentDataSource = dataSource;
-      this.viewer.dataSources.add(dataSource);
-      this.viewer.flyTo(dataSource);
-
-    } catch (error) {
-      console.error(`Error loading ${selectedRiverType.name}:`, error);
+    if (this.selectedRivers[riverValue]) {
+      const river = this.riverTypes.find(r => r.value === riverValue);
+      await this.loadRiver(river);
+    } else {
+      this.removeRiver(riverValue);
     }
   }
 
-  private clearCurrentData() {
-    if (this.currentDataSource) {
-      this.viewer.dataSources.remove(this.currentDataSource);
-      this.currentDataSource = null;
+  private async loadRiver(river: any) {
+    try {
+      const data = await this.http.get(river.url).toPromise();
+      const dataSource = await Cesium.GeoJsonDataSource.load(data, {
+        stroke: river.color,
+        strokeWidth: 2,
+        fill: river.color.withAlpha(0.3)
+      });
+      this.dataSources[river.value] = dataSource;
+      this.viewer.dataSources.add(dataSource);
+      this.viewer.flyTo(dataSource);
+    } catch (error) {
+      console.error(`Error loading ${river.name}:`, error);
+    }
+  }
+
+  private removeRiver(riverValue: string) {
+    if (this.dataSources[riverValue]) {
+      this.viewer.dataSources.remove(this.dataSources[riverValue]);
+      delete this.dataSources[riverValue];
     }
   }
 
   ngOnDestroy() {
-    this.clearCurrentData();
+    Object.values(this.dataSources).forEach(dataSource => {
+      this.viewer.dataSources.remove(dataSource);
+    });
+    this.dataSources = {};
   }
 }
