@@ -26,6 +26,7 @@
 .menu > li.anals > a          {background-image:url('../images/anls.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu > li.rain > a          {background-image:url('../images/rain.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu > li.dam > a          {background-image:url('../images/dam.svg');background-repeat: no-repeat;background-position:center; width: 60px}
+.menu > li.river > a          {background-image:url('../images/river.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu > li.pump > a          {background-image:url('../images/pump.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu > li.sewer > a          {background-image:url('../images/sewer.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu > li.statistics > a          {background-image:url('../images/statistic.svg');background-repeat: no-repeat;background-position:center; width: 60px}

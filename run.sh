@@ -72,3 +72,25 @@ for file in *.shp
 do
     ogr2ogr -f "GeoJSON" "${file%.*}.geojson" "$file"
 done
+
+
+# dev -> 스크립트 자동화 ver.
+
+# 1. 로컬에서 도커 이미지 빌드
+docker build --platform linux/amd64 -t floods-city .
+
+# 2. 도커 이미지를 tar 파일로 저장
+docker save -o floods-city.tar floods-city
+
+# 3. 서버로 tar 파일 전송
+scp -r -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
+
+# 4. SSH로 서버 접속 후 명령어 실행
+ssh -p 50001 dosiwa@182.213.27.103 '
+# 기존 컨테이너/이미지 정리
+docker stop floods-city || true && docker rm floods-city || true && docker rmi floods-city || true &&
+# 이미지 로드
+docker load -i ./floods-city.tar &&
+# 컨테이너 실행
+docker run -d -p 50014:80 --name floods-city floods-city
+'
