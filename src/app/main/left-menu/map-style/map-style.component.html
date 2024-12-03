@@ -215,6 +215,18 @@
 
     </div>
   </ng-container>
+<!--  하천-->
+  <ng-container *ngIf="menu === 'River'">
+    <h2>하천 정보 확인 <span class="close white" (click)="onClose()"></span></h2>
+
+    <div class="layer-controls">
+      <!-- 위치 선택 드롭다운 추가 -->
+      <app-river-viewer
+        [viewer]="viewer"
+      ></app-river-viewer>
+
+    </div>
+  </ng-container>
 <!--분석-->
   <ng-container *ngIf="menu === 'Statistics'">
     <h2>통계 분석 정보 <span class="close white" (click)="onClose()"></span></h2>
