@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
 import { GlobalEvtService } from '../../../global-evt.service';
+import { domainToASCII } from 'url';
 
 declare const $:any;
 declare const Cesium: any;
@@ -79,6 +80,8 @@ interface DamLevel {
   latitude: number;
   longitude: number;
   status?: string;
+  orderCode?: number;  // 순서
+  groupName?: string;     // 지역, 그룹
 }
 interface RegionBounds {
   [key: string]: {
@@ -113,6 +116,22 @@ interface Location {
   value: string;
   type: 'geojson' | 'wms';  // 위치 타입 구분
 }
+
+const damGroups = [
+  { groupName: "괴산군" },
+  { groupName: "단양군" },
+  { groupName: "보은군" },
+  { groupName: "영동군" },
+  { groupName: "옥천군" },
+  { groupName: "음성군" },
+  { groupName: "제천시" },
+  { groupName: "증평군" },
+  { groupName: "진안군" },
+  { groupName: "진천군" },
+  { groupName: "청주시" },
+  { groupName: "충주시" }
+];
+
 const REGION_BOUNDS: RegionBounds = {
   'cheongju_seowon': {
     west: 127.2852,
@@ -9555,6 +9574,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       "admin_area_eng_name": "boeun"
     }
   ];
+  
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -9567,7 +9587,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.931304,
-      longitude: 128.33573
+      longitude: 128.33573,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "충주시(탄금교)",
@@ -9580,7 +9602,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 36.988623,
-      longitude: 127.88904
+      longitude: 127.88904,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "단양군(상진대교)",
@@ -9593,7 +9617,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.980458,
-      longitude: 128.34527
+      longitude: 128.34527,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "충주시(명서교)",
@@ -9606,7 +9632,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 37.070587,
-      longitude: 128.02991
+      longitude: 128.02991,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "괴산군(수전교)",
@@ -9619,7 +9647,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.76768,
-      longitude: 127.84327
+      longitude: 127.84327,
+      orderCode: 0,
+      groupName: "괴산군"
     },
     {
       facilityName: "제천시(청풍교)",
@@ -9632,7 +9662,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 37.002769,
-      longitude: 128.18007
+      longitude: 128.18007,
+      orderCode: 0,
+      groupName: "제천시"
     },
     {
       facilityName: "충주시(목계교)",
@@ -9645,7 +9677,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 37.076049,
-      longitude: 127.88098
+      longitude: 127.88098,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "충주시(팔봉교)",
@@ -9658,7 +9692,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.89966,
-      longitude: 127.92112
+      longitude: 127.92112,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "충주시(향산리)",
@@ -9671,7 +9707,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.925463,
-      longitude: 127.92491
+      longitude: 127.92491,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "영동군(초강교)",
@@ -9684,7 +9722,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.21118,
-      longitude: 127.71592
+      longitude: 127.71592,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "청주시(여암교)",
@@ -9697,7 +9737,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.00
       },
       latitude: 36.772289,
-      longitude: 127.5095
+      longitude: 127.5095,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "증평군(반탄교)",
@@ -9710,7 +9752,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.784395,
-      longitude: 127.57248
+      longitude: 127.57248,
+      orderCode: 0,
+      groupName: "증평군"
     },
     {
       facilityName: "영동군(호탄리)",
@@ -9723,7 +9767,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.131792,
-      longitude: 127.65016
+      longitude: 127.65016,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "영동군(심천교)",
@@ -9736,7 +9782,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.230963,
-      longitude: 127.72173
+      longitude: 127.72173,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "옥천군(이원대교)",
@@ -9749,7 +9797,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.240399,
-      longitude: 127.66971
+      longitude: 127.66971,
+      orderCode: 0,
+      groupName: "옥천군"
     },
     {
       facilityName: "보은군(산성교)",
@@ -9762,7 +9812,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.00
       },
       latitude: 36.52024,
-      longitude: 127.71834
+      longitude: 127.71834,
+      orderCode: 0,
+      groupName: "보은군"
     },
     {
       facilityName: "보은군(이평교)",
@@ -9775,7 +9827,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.48963,
-      longitude: 127.72273
+      longitude: 127.72273,
+      orderCode: 0,
+      groupName: "보은군"
     },
     {
       facilityName: "보은군(탄부교)",
@@ -9788,7 +9842,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.00
       },
       latitude: 36.437284,
-      longitude: 127.8115
+      longitude: 127.8115,
+      orderCode: 0,
+      groupName: "보은군"
     },
     {
       facilityName: "옥천군(산계교)",
@@ -9801,7 +9857,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.318124,
-      longitude: 127.75832
+      longitude: 127.75832,
+      orderCode: 0,
+      groupName: "옥천군"
     },
     {
       facilityName: "청주시(흥덕교)",
@@ -9814,7 +9872,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.646577,
-      longitude: 127.48137
+      longitude: 127.48137,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "청주시(팔결교)",
@@ -9827,7 +9887,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.714655,
-      longitude: 127.47539
+      longitude: 127.47539,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "청주시(환희교)",
@@ -9840,7 +9902,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.90
       },
       latitude: 36.673825,
-      longitude: 127.36267
+      longitude: 127.36267,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "청주시(미호천교)",
@@ -9853,7 +9917,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 8.50
       },
       latitude: 36.623383,
-      longitude: 127.35081
+      longitude: 127.35081,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "진천군(신정교)",
@@ -9866,7 +9932,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 2.50
       },
       latitude: 36.855179,
-      longitude: 127.46228
+      longitude: 127.46228,
+      orderCode: 0,
+      groupName: "진천군"
     },
     {
       facilityName: "괴산군(목도교)",
@@ -9879,7 +9947,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 36.86985,
-      longitude: 127.85591
+      longitude: 127.85591,
+      orderCode: 0,
+      groupName: "괴산군"
     },
     {
       facilityName: "단양군(오사리)",
@@ -9892,7 +9962,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 37.102716,
-      longitude: 128.51368
+      longitude: 128.51368,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "단양군(북벽교)",
@@ -9905,7 +9977,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 37.085226,
-      longitude: 128.48541
+      longitude: 128.48541,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "옥천군(산계리)",
@@ -9918,7 +9992,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.314501,
-      longitude: 127.73559
+      longitude: 127.73559,
+      orderCode: 0,
+      groupName: "옥천군"
     },
     {
       facilityName: "영동군(금상교)",
@@ -9931,7 +10007,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.225915,
-      longitude: 127.91264
+      longitude: 127.91264,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "영동군(율리)",
@@ -9944,7 +10022,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.230747,
-      longitude: 127.80578
+      longitude: 127.80578,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "영동군(양강교)",
@@ -9957,7 +10037,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 36.212087,
-      longitude: 127.70758
+      longitude: 127.70758,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "영동군(영동제2교)",
@@ -9970,7 +10052,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.177863,
-      longitude: 127.77321
+      longitude: 127.77321,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "영동군(백화교)",
@@ -9983,7 +10067,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.259947,
-      longitude: 127.89682
+      longitude: 127.89682,
+      orderCode: 0,
+      groupName: "영동군"
     },
     {
       facilityName: "제천시(부수동교)",
@@ -9996,7 +10082,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.00
       },
       latitude: 37.14885,
-      longitude: 128.00902
+      longitude: 128.00902,
+      orderCode: 0,
+      groupName: "제천시"
     },
     {
       facilityName: "제천시(팔송교)",
@@ -10009,7 +10097,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 37.147196,
-      longitude: 128.11969
+      longitude: 128.11969,
+      orderCode: 0,
+      groupName: "제천시"
     },
     {
       facilityName: "제천시(구곡교)",
@@ -10022,7 +10112,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 37.112044,
-      longitude: 128.10618
+      longitude: 128.10618,
+      orderCode: 0,
+      groupName: "제천시"
     },
     {
       facilityName: "괴산군(비도교)",
@@ -10035,7 +10127,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.789956,
-      longitude: 127.87813
+      longitude: 127.87813,
+      orderCode: 0,
+      groupName: "괴산군"
     },
     {
       facilityName: "충주시(국원대교)",
@@ -10048,7 +10142,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.50
       },
       latitude: 36.966086,
-      longitude: 127.87151
+      longitude: 127.87151,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "괴산군(추산교)",
@@ -10061,7 +10157,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.893749,
-      longitude: 127.81423
+      longitude: 127.81423,
+      orderCode: 0,
+      groupName: "괴산군"
     },
     {
       facilityName: "단양군(우화교)",
@@ -10074,7 +10172,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.933645,
-      longitude: 128.31903
+      longitude: 128.31903,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "청주시(옥화1교)",
@@ -10087,7 +10187,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 36.615333,
-      longitude: 127.70154
+      longitude: 127.70154,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "보은군(대양교)",
@@ -10100,7 +10202,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.00
       },
       latitude: 36.421737,
-      longitude: 127.79834
+      longitude: 127.79834,
+      orderCode: 0,
+      groupName: "보은군"
     },
     {
       facilityName: "단양군(덕천교)",
@@ -10113,7 +10217,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 6.00
       },
       latitude: 37.005528,
-      longitude: 128.38917
+      longitude: 128.38917,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "단양군(가대교)",
@@ -10126,7 +10232,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 37.040042,
-      longitude: 128.40511
+      longitude: 128.40511,
+      orderCode: 0,
+      groupName: "단양군"
     },
     {
       facilityName: "진천군(금곡교)",
@@ -10139,7 +10247,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.846933,
-      longitude: 127.53187
+      longitude: 127.53187,
+      orderCode: 0,
+      groupName: "진천군"
     },
     {
       facilityName: "청주시(용평교)",
@@ -10152,7 +10262,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 5.50
       },
       latitude: 36.611903,
-      longitude: 127.49781
+      longitude: 127.49781,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "진천군(가산교)",
@@ -10165,7 +10277,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.876413,
-      longitude: 127.47716
+      longitude: 127.47716,
+      orderCode: 0,
+      groupName: "진천군"
     },
     {
       facilityName: "진천군(인산리)",
@@ -10178,7 +10292,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.865932,
-      longitude: 127.50603
+      longitude: 127.50603,
+      orderCode: 0,
+      groupName: "진천군"
     },
     {
       facilityName: "진천군(오갑교)",
@@ -10191,7 +10307,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.00
       },
       latitude: 36.845812,
-      longitude: 127.50487
+      longitude: 127.50487,
+      orderCode: 0,
+      groupName: "진천군"
     },
     {
       facilityName: "옥천군(옥각교)",
@@ -10204,7 +10322,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.90
       },
       latitude: 36.318337,
-      longitude: 127.55569
+      longitude: 127.55569,
+      orderCode: 0,
+      groupName: "옥천군"
     },
     {
       facilityName: "음성군(총천교)",
@@ -10217,7 +10337,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 4.30
       },
       latitude: 37.070646,
-      longitude: 127.60457
+      longitude: 127.60457,
+      orderCode: 0,
+      groupName: "음성군"
     },
     {
       facilityName: "청주시(대청댐)",
@@ -10230,7 +10352,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 70.00
       },
       latitude: 36.47787,
-      longitude: 127.4807
+      longitude: 127.4807,
+      orderCode: 0,
+      groupName: "청주시"
     },
     {
       facilityName: "진안군(용담댐)",
@@ -10243,7 +10367,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 68.00
       },
       latitude: 35.945174,
-      longitude: 127.52459
+      longitude: 127.52459,
+      orderCode: 0,
+      groupName: "진안군"
     },
     {
       facilityName: "충주시(충주댐)",
@@ -10256,7 +10382,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 144.00
       },
       latitude: 37.00655,
-      longitude: 127.9929
+      longitude: 127.9929,
+      orderCode: 0,
+      groupName: "충주시"
     },
     {
       facilityName: "괴산댐(괴산군)",
@@ -10269,7 +10397,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
         serious: 136.00
       },
       latitude: 36.75938,
-      longitude: 127.8433
+      longitude: 127.8433,
+      orderCode: 0,
+      groupName: "괴산군"
     }
   ];
   selectedDuration: number = 30;
@@ -10478,6 +10608,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
             if (latestData.wl !== ' ') {
               dam.currentLevel = parseFloat(latestData.wl);
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
+              
+              dam.orderCode = dam.currentLevel;
+              
             }
             this.updateDamLabel(dam);
           }
@@ -10486,7 +10619,15 @@ export class MapStyleComponent implements OnInit, OnDestroy{
           console.error('Error fetching water level:', error);
         }
       });
+    this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
+    console.log(this.damLevels);
+      
     });
+    
+  }
+  // 새로운 메서드 추가
+  private sortDamLevelsByCurrentLevel() {
+    this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
   }
 
   private getWaterLevelStatus(level: number): string {

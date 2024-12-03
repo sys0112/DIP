@@ -14,6 +14,8 @@ interface DamLevel {
   latitude: number;
   longitude: number;
   status?: string;
+  orderCode?: number; // 상태 순서
+  groupName?: string; // 지역 이름
 }
 declare var Cesium: any;
 
@@ -162,19 +164,25 @@ export class DamInfoComponent implements OnInit, OnDestroy {
               if (dam.currentLevel >= dam.warningLevels.serious) {
                 dam.status = '위험';
                 dam.stage = '위험';
+                dam.orderCode = 8;
               } else if (dam.currentLevel >= dam.warningLevels.caution) {
                 dam.status = '주의';
                 dam.stage = '주의';
+                dam.orderCode = 6;
               } else if (dam.currentLevel >= dam.warningLevels.attention) {
                 dam.status = '관심';
                 dam.stage = '관심';
+                dam.orderCode = 4;
               } else {
                 dam.status = '정상';
                 dam.stage = '정상';
+                dam.orderCode = 0;
               }
             }
             this.updateDamLabel(dam);
             this.updateDamPointColor(dam); // 지도상의 포인트 색상도 업데이트
+            this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
+            this.damLevels.sort((a, b) => b.currentLevel - a.currentLevel); // 수위 순서대로 정렬
           }
         },
         error: (error) => {
@@ -182,6 +190,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
         }
       });
     });
+    this.damLevels.sort((a, b) => b.orderCode - a.orderCode);
   }
 
 // 지도상의 포인트 색상 업데이트 함수 추가
