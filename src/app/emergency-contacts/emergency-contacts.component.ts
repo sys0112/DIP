@@ -219,92 +219,92 @@ export class EmergencyContactsComponent {
 
   emergencyContacts: EmergencyContact[] = [
     {
-      region: '청주시',
+      region: '충청북도 수자원 관리과',
       mainContact: {
-        role: '재난안전대책본부장',
-        name: '홍길동',
-        department: '재난안전관리과',
-        phone: '043-123-4567'
+        role: '주무관',
+        name: '윤종진',
+        department: '하수도팀',
+        phone: '043-220-4095'
       },
       subContacts: [
         {
-          role: '방재팀장',
-          name: '김방재',
-          department: '재난대응팀',
-          phone: '043-123-4568'
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
         },
         {
-          role: '구조팀장',
-          name: '이구조',
-          department: '긴급구조팀',
-          phone: '043-123-4569'
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
         },
         {
-          role: '통제팀장',
-          name: '박통제',
-          department: '현장통제팀',
-          phone: '043-123-4570'
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
         }
       ]
     },
-    {
-      region: '충주시',
-      mainContact: {
-        role: '재난안전대책본부장',
-        name: '장길산',
-        department: '재난안전관리과',
-        phone: '043-234-5678'
-      },
-      subContacts: [
-        {
-          role: '방재팀장',
-          name: '최방재',
-          department: '재난대응팀',
-          phone: '043-234-5679'
-        },
-        {
-          role: '구조팀장',
-          name: '정구조',
-          department: '긴급구조팀',
-          phone: '043-234-5680'
-        },
-        {
-          role: '통제팀장',
-          name: '강통제',
-          department: '현장통제팀',
-          phone: '043-234-5681'
-        }
-      ]
-    },
-    {
-      region: '제천시',
-      mainContact: {
-        role: '재난안전대책본부장',
-        name: '임꺽정',
-        department: '재난안전관리과',
-        phone: '043-345-6789'
-      },
-      subContacts: [
-        {
-          role: '방재팀장',
-          name: '윤방재',
-          department: '재난대응팀',
-          phone: '043-345-6790'
-        },
-        {
-          role: '구조팀장',
-          name: '조구조',
-          department: '긴급구조팀',
-          phone: '043-345-6791'
-        },
-        {
-          role: '통제팀장',
-          name: '한통제',
-          department: '현장통제팀',
-          phone: '043-345-6792'
-        }
-      ]
-    }
+    // {
+    //   region: '충주시',
+    //   mainContact: {
+    //     role: '재난안전대책본부장',
+    //     name: '장길산',
+    //     department: '재난안전관리과',
+    //     phone: '043-234-5678'
+    //   },
+    //   subContacts: [
+    //     {
+    //       role: '방재팀장',
+    //       name: '최방재',
+    //       department: '재난대응팀',
+    //       phone: '043-234-5679'
+    //     },
+    //     {
+    //       role: '구조팀장',
+    //       name: '정구조',
+    //       department: '긴급구조팀',
+    //       phone: '043-234-5680'
+    //     },
+    //     {
+    //       role: '통제팀장',
+    //       name: '강통제',
+    //       department: '현장통제팀',
+    //       phone: '043-234-5681'
+    //     }
+    //   ]
+    // },
+    // {
+    //   region: '제천시',
+    //   mainContact: {
+    //     role: '재난안전대책본부장',
+    //     name: '임꺽정',
+    //     department: '재난안전관리과',
+    //     phone: '043-345-6789'
+    //   },
+    //   subContacts: [
+    //     {
+    //       role: '방재팀장',
+    //       name: '윤방재',
+    //       department: '재난대응팀',
+    //       phone: '043-345-6790'
+    //     },
+    //     {
+    //       role: '구조팀장',
+    //       name: '조구조',
+    //       department: '긴급구조팀',
+    //       phone: '043-345-6791'
+    //     },
+    //     {
+    //       role: '통제팀장',
+    //       name: '한통제',
+    //       department: '현장통제팀',
+    //       phone: '043-345-6792'
+    //     }
+    //   ]
+    // }
   ];
 
   constructor(private cdr: ChangeDetectorRef) {}
