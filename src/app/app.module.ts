@@ -42,6 +42,7 @@ import { UndergroundLocationSelectorComponent } from './underground-location-sel
 import { CctvPoiComponent } from './cctv-poi/cctv-poi.component';
 import { PumpStationSelectorComponent } from './pump-station-selector/pump-station-selector.component';
 import { RainfallForecastComponent } from './rainfall-forecast/rainfall-forecast.component';
+import { RiverViewerComponent } from './river-viewer/river-viewer.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -77,7 +78,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     UndergroundLocationSelectorComponent,
     CctvPoiComponent,
     PumpStationSelectorComponent,
-    RainfallForecastComponent
+    RainfallForecastComponent,
+    RiverViewerComponent
   ],
   imports: [
     BrowserModule,

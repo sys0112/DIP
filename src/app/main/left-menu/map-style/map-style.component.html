@@ -88,6 +88,8 @@
         </button>
       </div>
 
+      <app-river-viewer [viewer]="viewer"></app-river-viewer>
+
       <app-emergency-contacts #emergencyContacts></app-emergency-contacts>
 
       <app-flood-stats #floodStats></app-flood-stats>
@@ -107,7 +109,6 @@
       </app-dam-info>
 
       <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
-
     </div>
   </ng-container>
 <!--  강우 분석-->
