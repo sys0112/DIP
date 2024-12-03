@@ -39,10 +39,26 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   private damEntities: { [key: string]: { point: any; label: any } } = {};
   @Input()
   hidden: any = true;
+  damGroups = [
+    { area: "괴산군" },
+    { area: "단양군" },
+    { area: "보은군" },
+    { area: "영동군" },
+    { area: "옥천군" },
+    { area: "음성군" },
+    { area: "제천시" },
+    { area: "증평군" },
+    { area: "진안군" },
+    { area: "진천군" },
+    { area: "청주시" },
+    { area: "충주시" }
+  ];
+
+
 
   // Add new property for auto-refresh control
   autoRefreshEnabled = true;
-
+  selectedGroup: string = '';
   constructor(private waterLevelService: WaterLevelService) {}
 
   ngOnInit() {
@@ -72,8 +88,19 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     }
   }
 
+  onGroupChange() {
+    this.damLevels.forEach(dam => {
+      if (dam.groupName === this.selectedGroup) {
+        dam.showObj = true;
+      } else {
+        dam.showObj = false;
+      }
+    });
+  }
+
+
+
   onDamGroupClick(groupStatus : number) {
-    console.log(groupStatus);
     this.damLevels.forEach(dam => {
       if (dam.orderCode !== groupStatus) {
         dam.showObj = false;
@@ -81,7 +108,6 @@ export class DamInfoComponent implements OnInit, OnDestroy {
         dam.showObj = true;
       }
     });
-    console.log(this.damLevels);
   }
 
   onDamClick(dam: DamLevel) {

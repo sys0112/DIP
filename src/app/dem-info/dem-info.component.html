@@ -51,6 +51,20 @@
         <span class="status-count white" (click)="onDamGroupClick(0)">{{ getDamCountByStatus('정상') }}</span>
       </div>
     </div>
+
+    <div class="dropdown-container">
+      <label for="groupName">지역 선택:</label>
+      <select
+        id="groupName"
+        [(ngModel)]="selectedGroup"
+        (change)="onGroupChange()"
+        class="form-select">
+        <option *ngFor="let groupName of damGroups" [value]="groupName.area">
+          {{groupName.area}}
+        </option>
+      </select>
+    </div>
+
   </div>
 
 
