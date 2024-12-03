@@ -35,20 +35,20 @@
   <div class="status-statistics" *ngIf="!isPanelCollapsed && showDamLevels">
     <div class="status-grid">
       <div class="status-item danger">
-        <span class="status-label">위험</span>
-        <span class="status-count white">{{ getDamCountByStatus('위험') }}</span>
+        <span class="status-label" >위험</span>
+        <span class="status-count white" (click)="onDamGroupClick(8)">{{ getDamCountByStatus('위험') }}</span>
       </div>
       <div class="status-item warning">
-        <span class="status-label">주의</span>
-        <span class="status-count white">{{ getDamCountByStatus('주의') }}</span>
+        <span class="status-label" >주의</span>
+        <span class="status-count white" (click)="onDamGroupClick(6)">{{ getDamCountByStatus('주의') }}</span>
       </div>
       <div class="status-item attention">
-        <span class="status-label">관심</span>
-        <span class="status-count white">{{ getDamCountByStatus('관심') }}</span>
+        <span class="status-label" >관심</span>
+        <span class="status-count white" (click)="onDamGroupClick(4)">{{ getDamCountByStatus('관심') }}</span>
       </div>
       <div class="status-item normal">
-        <span class="status-label">정상</span>
-        <span class="status-count white">{{ getDamCountByStatus('정상') }}</span>
+        <span class="status-label" >정상</span>
+        <span class="status-count white" (click)="onDamGroupClick(0)">{{ getDamCountByStatus('정상') }}</span>
       </div>
     </div>
   </div>
@@ -67,21 +67,23 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let dam of damLevels"
-          (click)="onDamClick(dam)"
-          [class.selected]="selectedDam?.facilityName === dam.facilityName">
-        <td>{{ dam.facilityName }}</td>
-        <td [ngClass]="{
-        'normal': dam.status === '정상',
-        'attention': dam.status === '관심',
-        'warning': dam.status === '주의',
-        'danger': dam.status === '위험'
-      }">{{ dam.stage }}</td>
-        <td>{{ dam.currentLevel?.toFixed(2) || '0.00' }}</td>
-        <td style="color: #17a2b8">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>
-        <td style="color: #ffc107">{{ dam.warningLevels?.caution?.toFixed(2) || '0.00' }}</td>
-        <td style="color: #dc3545">{{ dam.warningLevels?.serious?.toFixed(2) || '0.00' }}</td>
-      </tr>
+        <ng-container *ngFor="let dam of damLevels">
+          <tr *ngIf="dam.showObj" 
+              (click)="onDamClick(dam)"
+              [class.selected]="selectedDam?.facilityName === dam.facilityName">
+            <td>{{ dam.facilityName }}</td>
+            <td [ngClass]="{
+                'normal': dam.status === '정상',
+                'attention': dam.status === '관심',
+                'warning': dam.status === '주의',
+                'danger': dam.status === '위험'
+              }">{{ dam.stage }}</td>
+            <td>{{ dam.currentLevel?.toFixed(2) || '0.00' }}</td>
+            <td style="color: #17a2b8">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>
+            <td style="color: #ffc107">{{ dam.warningLevels?.caution?.toFixed(2) || '0.00' }}</td>
+            <td style="color: #dc3545">{{ dam.warningLevels?.serious?.toFixed(2) || '0.00' }}</td>
+          </tr>
+        </ng-container>
       </tbody>
     </table>
   </div>

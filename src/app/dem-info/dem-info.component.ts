@@ -16,6 +16,7 @@ interface DamLevel {
   status?: string;
   orderCode?: number; // 상태 순서
   groupName?: string; // 지역 이름
+  showObj?: boolean; // 표시 여부
 }
 declare var Cesium: any;
 
@@ -69,6 +70,18 @@ export class DamInfoComponent implements OnInit, OnDestroy {
       this.showDams();
       this.updateWaterLevels();
     }
+  }
+
+  onDamGroupClick(groupStatus : number) {
+    console.log(groupStatus);
+    this.damLevels.forEach(dam => {
+      if (dam.orderCode !== groupStatus) {
+        dam.showObj = false;
+      } else {
+        dam.showObj = true;
+      }
+    });
+    console.log(this.damLevels);
   }
 
   onDamClick(dam: DamLevel) {
