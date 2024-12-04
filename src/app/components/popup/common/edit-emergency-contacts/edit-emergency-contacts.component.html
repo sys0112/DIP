@@ -62,7 +62,7 @@
             <div class="contact-card" *ngFor="let subContact of contact.subContacts; let subIndex = index">
               <div class="contact-header">
                 <div class="contact-role">담당자</div>
-                <button *ngIf="isEditMode" class="delete-btn" (click)="deleteSubContact(regionIndex, subIndex)">
+                <button *ngIf="isEditMode" class="delete-line-btn" (click)="deleteSubContact(regionIndex, subIndex)">
                   삭제
                 </button>
               </div>

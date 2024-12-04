@@ -1,7 +1,7 @@
 .popup {
   display: none;
   position: fixed;
-  top: 35vh;
+  top: 48vh;
   right: 15px;
   width: 100%;
   max-width: 480px;
@@ -45,7 +45,7 @@
 
 .popup-body { 
   max-width: 1200px;
-  max-height: 58vh;
+  max-height: 45.5vh;
   overflow-y: auto;
   padding: 20px;
 }
@@ -64,7 +64,7 @@
 .cctv-item {
   padding: 12px;
   border-radius: 4px;
-  background-color: rgba(74, 144, 226, 0.1);
+  background: rgb(32, 34, 41, 0.7);
   margin-bottom: 8px;
   cursor: pointer;
   transition: background-color 0.2s;
