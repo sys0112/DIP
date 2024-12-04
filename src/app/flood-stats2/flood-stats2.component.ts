@@ -168,13 +168,18 @@ export class FloodStats2Component {
 
   ngOnInit(): void {
     window.addEventListener('resize', this.onResize.bind(this));
+
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isModalVisible = false;
+    });
+
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
-      if(evt == 'floodStats' && this.isModalVisible) {
-        this.isModalVisible = false;
-      }
-      else if(evt == 'floodStats') {
+      if(evt == 'floodStats') {
         this.isModalVisible = true;
         this.showStatsModal();
+      }
+      else {
+        this.isModalVisible = false;
       }
     })
   }

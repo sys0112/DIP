@@ -65,17 +65,21 @@ export class ChungbukBuildingStatsComponent  implements OnInit, OnDestroy {
     if (chartContainer) {
       this.resizeObserver.observe(chartContainer);
     }
+    
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isModalVisible = false;
+    });
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
-      if(evt == 'buildingStats' && this.isModalVisible) {
-        this.isModalVisible = false;
-      }
-      else if(evt == 'buildingStats') {
+      if(evt == 'buildingStats') {
         this.isModalVisible = true;
         this.showStatsModal();
       }
+      else {
+        this.isModalVisible = false;
+      }
     })
-    }
+  }
 
   ngOnDestroy(): void {
     this.resizeObserver.disconnect();

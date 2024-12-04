@@ -61,13 +61,17 @@ export class PopupFloodChartComponent implements OnInit {
   };
 
   ngOnInit() {
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isPopupVisible = false;
+    });
+
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
-      if(evt == 'regionalFloodChart' && this.isPopupVisible) {
-        this.isPopupVisible = false;
-      }
-      else if(evt == 'regionalFloodChart') {
+      if(evt == 'regionalFloodChart') {
         this.isPopupVisible = true;
         this.showStatsModal();
+      }
+      else {
+        this.isPopupVisible = false;
       }
     })
   }
