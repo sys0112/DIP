@@ -139,7 +139,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
     selectedLocation: string = '';
     wmsLayers: any = [];
-    
+
     activeLayer: string | null = null;
     currentDataSource: any = null;
     selectedDuration: number = 30;
@@ -9719,6 +9719,10 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     onClose() {
         const element = document.getElementById('map');
         element.style.display = 'none';
+    }
+
+    showStatsPopup() {
+        this.isPopupVisible = !this.isPopupVisible;
     }
 
     closeModal(event: MouseEvent) {

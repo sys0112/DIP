@@ -20,15 +20,10 @@ export class PopupPumpAndSewerComponent implements OnInit {
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = (evt == 'waterDept');
     })
+  }
 
-    this.globalEvtSvc.menuEvt.subscribe((evt) => {
-      if(evt == 'Pump' && this.isPopupVisible) {
-        this.isPopupVisible = false;
-      }
-      else if(evt == 'Pump') {
-        this.isPopupVisible = true;
-      }
-    })
+  showStatsPopup() {
+    this.isPopupVisible = !this.isPopupVisible;
   }
 
   closeModal(event: MouseEvent) {

@@ -1,4 +1,6 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { GlobalEvtService } from '../../../../global-evt.service';
+
 interface EmergencyContact {
   region: string;
   mainContact: {
@@ -20,7 +22,7 @@ interface EmergencyContact {
   templateUrl: './emergency-contacts.component.html',
   styleUrls: ['./emergency-contacts.component.css']
 })
-export class PopupEmergencyContactsComponent{
+export class PopupEmergencyContactsComponent implements OnInit{
   isPopupVisible: boolean = false;
 
   emergencyContacts: EmergencyContact[] = [
@@ -55,7 +57,15 @@ export class PopupEmergencyContactsComponent{
     },
   ];
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    public globalEvtSvc: GlobalEvtService) {}
+
+  ngOnInit() {
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isPopupVisible = false;
+    });
+  }
 
   showStatsPopup() {
     this.isPopupVisible = !this.isPopupVisible;

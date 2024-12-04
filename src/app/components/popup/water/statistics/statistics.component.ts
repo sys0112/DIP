@@ -55,6 +55,10 @@ export class PopupStatisticsComponent implements OnInit {
     this.globalEvtSvc.menuEvt.emit(menuType);
   }
 
+  showStatsPopup() {
+    this.isPopupVisible = !this.isPopupVisible;
+  }
+
   closeModal(event: MouseEvent) {
     if (
       (event.target as HTMLElement).classList.contains('close-button')

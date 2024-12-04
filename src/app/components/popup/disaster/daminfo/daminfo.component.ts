@@ -89,6 +89,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.stopWaterLevelUpdates();
   }
 
+  showStatsPopup() {
+    this.isPopupVisible = !this.isPopupVisible;
+  }
+
   togglePanel() {
     this.isPanelCollapsed = !this.isPanelCollapsed;
   }

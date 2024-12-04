@@ -142,6 +142,11 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     if (this.showCctvPoints) {
       this.showCctvs();
     }
+
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isPopupVisible = false;
+      this.selectedCctv = null;
+    });
   }
 
   ngOnDestroy() {
