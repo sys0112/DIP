@@ -18,7 +18,7 @@
     display: flex; 
     justify-content: space-between;
     padding: 0 15px 15px;
-    border-bottom: 1px solid #676767;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .box-body {

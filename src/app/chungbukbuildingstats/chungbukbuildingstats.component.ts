@@ -123,7 +123,7 @@ export class ChungbukBuildingStatsComponent  implements OnInit, OnDestroy {
     setTimeout(() => {
       const chartContainer = document.querySelector('.chart-container');
       if (chartContainer) {
-        this.width = chartContainer.clientWidth;
+        this.width = chartContainer.clientWidth - 40;
       }
       this.cdr.detectChanges();
     });
