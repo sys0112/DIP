@@ -96,7 +96,7 @@ export class ModalEditEmergencyContactsComponent {
   saveChanges() {
     localStorage.setItem('emergencyContacts', JSON.stringify(this.emergencyContacts));
     this.hasUnsavedChanges = false;
-    this.isEditMode = false;
+    this.isModalVisible = false;
     // 저장 성공 시 현재 데이터를 새로운 백업으로 설정
     this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
     alert('저장되었습니다.');

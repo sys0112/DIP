@@ -3,9 +3,6 @@
     <div class="modal-header">
       <h3>충청북도 상황대처 비상연락망</h3>
       <div class="header-controls">
-        <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
-          편집
-        </button>
         <ng-container *ngIf="isEditMode">
           <button class="add-region-btn" (click)="addNewRegion()">
             지역 추가
