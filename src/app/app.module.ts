@@ -54,6 +54,8 @@ import { PopupEmergencyContactsComponent } from './components/popup/common/emerg
 import { PopupCctvPoiComponent } from './components/popup/common/cctv-poi/cctv-poi.component';
 import { PopUpDamStatusComponent } from './components/popup/disaster/damstatus/damstatus.component';
 
+import { DamDataService } from './components/popup/disaster/services/dam-data.service';
+
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, environment.basePath + '/assets/i18n/', '.json');
@@ -118,7 +120,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxChartsModule,
     BrowserAnimationsModule
   ],
-  providers: [],
+  providers: [DamDataService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
