@@ -1,6 +1,7 @@
 // flood-stats.component.ts
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
+import { GlobalEvtService } from '../global-evt.service';
 
 interface FloodStats {
   region: string;
@@ -15,79 +16,107 @@ interface FloodStats {
 @Component({
   selector: 'app-flood-stats',
   template: `
-    <div class="modal" [class.show]="isModalVisible" (click)="closeModal($event)">
-      <div class="modal-content" *ngIf="isModalVisible">
-        <div class="modal-header">
-          <h3>충청북도 침수 통계</h3>
-          <div class="header-controls">
-            <span class="close-button" (click)="closeModal($event)">&times;</span>
+    <div class="box" *ngIf="isModalVisible">
+      <div class="box-header">
+        <h3>충청북도 침수 통계</h3>
+        <div class="header-controls">
+          <span class="close-button" (click)="closeModal($event)">&times;</span>
+        </div>
+      </div>
+      <div class="box-body">
+        <div class="summary-cards">
+          <div class="summary-card">
+            <h4>총 침수 피해 건수</h4>
+            <p>{{ getTotalFloodCount().toLocaleString() }}건</p>
+          </div>
+          <div class="summary-card">
+            <h4>총 침수 면적</h4>
+            <p>{{ getTotalFloodArea().toLocaleString() }}m²</p>
+          </div>
+          <div class="summary-card">
+            <h4>총 방재시설</h4>
+            <p>{{ getTotalFacilities().toLocaleString() }}개소</p>
           </div>
         </div>
-        <div class="modal-body">
-          <div class="summary-cards">
-            <div class="summary-card">
-              <h4>총 침수 피해 건수</h4>
-              <p>{{ getTotalFloodCount().toLocaleString() }}건</p>
-            </div>
-            <div class="summary-card">
-              <h4>총 침수 면적</h4>
-              <p>{{ getTotalFloodArea().toLocaleString() }}m²</p>
-            </div>
-            <div class="summary-card">
-              <h4>총 방재시설</h4>
-              <p>{{ getTotalFacilities().toLocaleString() }}개소</p>
-            </div>
-          </div>
 
-          <table class="stats-table">
-            <thead>
-              <tr>
-                <th>지역</th>
-                <th>침수 건수</th>
-                <th>침수 면적</th>
-                <th>연간 피해</th>
-                <th>빗물터널</th>
-                <th>지하방수로</th>
-                <th>맨홀</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let stat of floodStats">
-                <td>{{stat.region}}</td>
-                <td>{{stat.floodCount.toLocaleString()}}건</td>
-                <td>{{stat.floodArea.toLocaleString()}}m²</td>
-                <td>{{stat.yearlyDamage.toLocaleString()}}건</td>
-                <td>{{stat.rainwaterTunnel}}개</td>
-                <td>{{stat.undergroundWaterway}}개</td>
-                <td>{{stat.manhole.toLocaleString()}}개</td>
-              </tr>
-            </tbody>
-          </table>
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>지역</th>
+              <th>침수 건수</th>
+              <th>침수 면적</th>
+              <th>연간 피해</th>
+              <th>빗물터널</th>
+              <th>지하방수로</th>
+              <th>맨홀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let stat of floodStats">
+              <td>{{stat.region}}</td>
+              <td>{{stat.floodCount.toLocaleString()}}건</td>
+              <td>{{stat.floodArea.toLocaleString()}}m²</td>
+              <td>{{stat.yearlyDamage.toLocaleString()}}건</td>
+              <td>{{stat.rainwaterTunnel}}개</td>
+              <td>{{stat.undergroundWaterway}}개</td>
+              <td>{{stat.manhole.toLocaleString()}}개</td>
+            </tr>
+          </tbody>
+        </table>
 
-          <div class="chart-container">
-            <ngx-charts-bar-vertical-2d
-              [view]="[width, 400]"
-              [scheme]="colorScheme"
-              [results]="chartData"
-              [gradient]="false"
-              [xAxis]="true"
-              [yAxis]="true"
-              [legend]="true"
-              [showXAxisLabel]="true"
-              [showYAxisLabel]="true"
-              xAxisLabel="지역"
-              yAxisLabel="개수"
-              [schemeType]="ScaleType.Ordinal"
-              [animations]="false"
-              [trimXAxisTicks]="false"
-              [maxXAxisTickLength]="30">
-            </ngx-charts-bar-vertical-2d>
-          </div>
+        <div class="chart-container">
+          <ngx-charts-bar-vertical-2d
+            [view]="[width, 400]"
+            [scheme]="colorScheme"
+            [results]="chartData"
+            [gradient]="false"
+            [xAxis]="true"
+            [yAxis]="true"
+            [legend]="true"
+            [showXAxisLabel]="true"
+            [showYAxisLabel]="true"
+            xAxisLabel="지역"
+            yAxisLabel="개수"
+            [schemeType]="ScaleType.Ordinal"
+            [animations]="false"
+            [trimXAxisTicks]="false"
+            [maxXAxisTickLength]="30">
+          </ngx-charts-bar-vertical-2d>
         </div>
       </div>
     </div>
   `,
   styles: [`
+    .box {
+        position: absolute;
+        top: 6.5rem;
+        left: 25rem;
+        cursor: move;
+        color: #f5f5f5;
+        border-radius: 5px;
+        padding: 15px 0;
+        margin: auto;
+        -webkit-user-select: none;
+        user-select: none;
+        background: rgba(18, 24, 39, 0.9);
+        z-index: 999;
+        transform: translate(0px, 0px);
+    }
+
+    .box-header {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 15px 15px;
+        border-bottom: 1px solid #676767;
+    }
+
+    .box-header .close-button {
+        color: white;
+    }
+
+    .box-body {
+        padding: 15px 15px 0 15px;
+    }
     .modal {
       display: none;
       position: fixed;
@@ -321,10 +350,22 @@ export class FloodStats2Component {
   private resizeTimeout: any;
   private modalOpenTimeout: any;
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    public globalEvtSvc: GlobalEvtService
+  ) {}
 
   ngOnInit(): void {
     window.addEventListener('resize', this.onResize.bind(this));
+    this.globalEvtSvc.menuEvt.subscribe((evt) => {
+      if(evt == 'floodStats' && this.isModalVisible) {
+        this.isModalVisible = false;
+      }
+      else if(evt == 'floodStats') {
+        this.isModalVisible = true;
+        this.showStatsModal();
+      }
+    })
   }
 
   ngOnDestroy(): void {

@@ -29,25 +29,6 @@
     padding: 15px 15px 0 15px;
 }
 
-.box-body button {
-    background: transparent;
-    border: 1px solid #4069EA;
-    border-radius: 5px;
-    padding: 10px;
-    width: 100%;
-    margin-bottom: 15px;
-}
-
-.box-body button:hover {
-    background: #456ffc;
-    transition: all .3s;
-}
-
-
-
-
-
-
 /* 모달 스타일 */
 .modal {
     display: none;

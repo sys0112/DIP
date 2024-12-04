@@ -115,12 +115,6 @@ interface Location {
     type: 'geojson' | 'wms';  // 위치 타입 구분
 }
 
-interface UrbanfloodData {
-    location: string;
-    duration: string;
-    rainfallamount: number;
-}
-
 interface FloodLayer {
     layer_name: string;
     store_name: string;
@@ -138,21 +132,20 @@ interface FloodLayer {
 })
 
 export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
-    urbanfloodData: UrbanfloodData[] = [];
+    @Input() viewer: any;
     isPopupVisible: boolean = false;
 
     durations = [30, 60, 90, 120];
     rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
     selectedLocation: string = '';
     wmsLayers: any = [];
-    @Input() viewer: any;
+    
     activeLayer: string | null = null;
     currentDataSource: any = null;
     selectedDuration: number = 30;
     selectedRainfall: number = 10;
 
-    constructor(private cesiumBackgroundService: CesiumBackgroundService,
-        private cesiumTileService: CesiumTileService,
+    constructor(
         public globalEvtSvc: GlobalEvtService) {
     }
 
@@ -9531,7 +9524,6 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-
     }
 
     private removeWmsLayer() {
