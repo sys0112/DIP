@@ -1,20 +1,16 @@
-// emergency-contacts.component.ts
 import { Component, ChangeDetectorRef } from '@angular/core';
 
 interface EmergencyContact {
   region: string;
-  mainContact: {
-    role: string;
-    name: string;
-    department: string;
-    phone: string;
-  };
-  subContacts: {
-    role: string;
-    name: string;
-    department: string;
-    phone: string;
-  }[];
+  mainContact: Contact;
+  subContacts: Contact[];
+}
+
+interface Contact {
+  role: string;
+  name: string;
+  department: string;
+  phone: string;
 }
 
 @Component({
@@ -25,38 +21,141 @@ interface EmergencyContact {
         <div class="modal-header">
           <h3>충청북도 상황대처 비상연락망</h3>
           <div class="header-controls">
+            <button
+              class="edit-btn"
+              *ngIf="!isEditMode"
+              (click)="toggleEditMode()"
+            >
+              편집
+            </button>
+            <ng-container *ngIf="isEditMode">
+              <button class="add-region-btn" (click)="addNewRegion()">
+                지역 추가
+              </button>
+              <button class="save-btn" (click)="saveChanges()">
+                저장
+              </button>
+              <button class="cancel-btn" (click)="cancelEdit()">
+                취소
+              </button>
+            </ng-container>
             <span class="close-button" (click)="closeModal($event)">&times;</span>
           </div>
         </div>
         <div class="modal-body">
-          <div class="region-contacts" *ngFor="let contact of emergencyContacts">
+          <div class="region-contacts" *ngFor="let contact of emergencyContacts; let regionIndex = index">
             <div class="region-header">
-              <h4>{{ contact.region }}</h4>
+              <div class="region-title-edit">
+                <ng-container *ngIf="isEditMode; else regionDisplay">
+                  <input
+                    [(ngModel)]="contact.region"
+                    (change)="markAsEdited()"
+                    placeholder="지역명"
+                    class="edit-input"
+                  />
+                  <button class="delete-btn" (click)="deleteRegion(regionIndex)">삭제</button>
+                </ng-container>
+                <ng-template #regionDisplay>
+                  <h4>{{ contact.region }}</h4>
+                </ng-template>
+              </div>
             </div>
             <div class="contact-grid">
               <div class="main-contact">
                 <div class="contact-card primary">
-                  <div class="contact-role">{{ contact.mainContact.role }}</div>
+                  <div class="contact-header">
+                    <div class="contact-role">주요 담당자</div>
+                  </div>
                   <div class="contact-info">
-                    <div class="name">{{ contact.mainContact.name }}</div>
-                    <div class="department">{{ contact.mainContact.department }}</div>
-                    <div class="phone">
-                      <a [href]="'tel:' + contact.mainContact.phone">{{ contact.mainContact.phone }}</a>
-                    </div>
+                    <ng-container *ngIf="isEditMode; else mainContactDisplay">
+                      <input
+                        [(ngModel)]="contact.mainContact.role"
+                        (change)="markAsEdited()"
+                        placeholder="직책"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="contact.mainContact.name"
+                        (change)="markAsEdited()"
+                        placeholder="이름"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="contact.mainContact.department"
+                        (change)="markAsEdited()"
+                        placeholder="부서"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="contact.mainContact.phone"
+                        (change)="markAsEdited()"
+                        placeholder="전화번호"
+                        class="edit-input"
+                      />
+                    </ng-container>
+                    <ng-template #mainContactDisplay>
+                      <div class="info-row role">{{ contact.mainContact.role }}</div>
+                      <div class="info-row name">{{ contact.mainContact.name }}</div>
+                      <div class="info-row department">{{ contact.mainContact.department }}</div>
+                      <div class="info-row phone">
+                        <a [href]="'tel:' + contact.mainContact.phone">{{ contact.mainContact.phone }}</a>
+                      </div>
+                    </ng-template>
                   </div>
                 </div>
               </div>
               <div class="sub-contacts">
-                <div class="contact-card" *ngFor="let subContact of contact.subContacts">
-                  <div class="contact-role">{{ subContact.role }}</div>
+                <div class="contact-card" *ngFor="let subContact of contact.subContacts; let subIndex = index">
+                  <div class="contact-header">
+                    <div class="contact-role">담당자</div>
+                    <button *ngIf="isEditMode" class="delete-btn" (click)="deleteSubContact(regionIndex, subIndex)">
+                      삭제
+                    </button>
+                  </div>
                   <div class="contact-info">
-                    <div class="name">{{ subContact.name }}</div>
-                    <div class="department">{{ subContact.department }}</div>
-                    <div class="phone">
-                      <a [href]="'tel:' + subContact.phone">{{ subContact.phone }}</a>
-                    </div>
+                    <ng-container *ngIf="isEditMode; else subContactDisplay">
+                      <input
+                        [(ngModel)]="subContact.role"
+                        (change)="markAsEdited()"
+                        placeholder="직책"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="subContact.name"
+                        (change)="markAsEdited()"
+                        placeholder="이름"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="subContact.department"
+                        (change)="markAsEdited()"
+                        placeholder="부서"
+                        class="edit-input"
+                      />
+                      <input
+                        [(ngModel)]="subContact.phone"
+                        (change)="markAsEdited()"
+                        placeholder="전화번호"
+                        class="edit-input"
+                      />
+                    </ng-container>
+                    <ng-template #subContactDisplay>
+                      <div class="info-row role">{{ subContact.role }}</div>
+                      <div class="info-row name">{{ subContact.name }}</div>
+                      <div class="info-row department">{{ subContact.department }}</div>
+                      <div class="info-row phone">
+                        <a [href]="'tel:' + subContact.phone">{{ subContact.phone }}</a>
+                      </div>
+                    </ng-template>
                   </div>
                 </div>
+                <button
+                  *ngIf="isEditMode"
+                  class="add-contact-btn"
+                  (click)="addNewSubContact(regionIndex)"
+                >
+                  담당자 추가
+                </button>
               </div>
             </div>
           </div>
@@ -102,6 +201,12 @@ interface EmergencyContact {
       border-bottom: 2px solid #eee;
     }
 
+    .header-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     .region-contacts {
       margin-bottom: 30px;
       background-color: #f8f9fa;
@@ -119,6 +224,12 @@ interface EmergencyContact {
       margin: 0;
       color: #2b2d42;
       font-size: 1.2rem;
+    }
+
+    .region-title-edit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .contact-grid {
@@ -141,6 +252,7 @@ interface EmergencyContact {
     }
 
     .contact-card {
+      width: 362px;
       background-color: white;
       border-radius: 8px;
       padding: 15px;
@@ -153,53 +265,112 @@ interface EmergencyContact {
       border: 2px solid #4a90e2;
     }
 
-    .contact-role {
-      font-weight: bold;
-      color: #4a90e2;
+    .contact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
       padding-bottom: 5px;
       border-bottom: 1px solid #eee;
     }
 
+    .contact-role {
+      font-weight: bold;
+      color: #4a90e2;
+    }
+
     .contact-info {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 10px;
     }
 
-    .name {
+    .info-row {
+      padding: 5px 0;
+    }
+
+    .info-row.role {
+      font-weight: 500;
+      color: #4a4a4a;
+    }
+
+    .info-row.name {
       font-size: 1.1rem;
       font-weight: bold;
-      color: #2b2d42;
     }
 
-    .department {
-      color: #6c757d;
+    .info-row.department {
+      color: #666;
       font-size: 0.9rem;
     }
 
-    .phone {
-      margin-top: 5px;
-    }
-
-    .phone a {
+    .info-row.phone a {
       color: #4a90e2;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 500;
     }
 
-    .phone a:hover {
-      text-decoration: underline;
+    .edit-input {
+      padding: 8px;
+      border: 1px solid #dee2e6;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    button {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .edit-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .save-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .cancel-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .add-region-btn {
+      background-color: #4a90e2;
+      color: white;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    .add-contact-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #6c757d;
+      color: white;
+      margin-top: 10px;
     }
 
     .close-button {
       cursor: pointer;
       font-size: 24px;
       color: #6c757d;
+      margin-left: 15px;
     }
 
-    .close-button:hover {
-      color: #2b2d42;
+    button:hover {
+      opacity: 0.9;
     }
 
     @media (max-width: 768px) {
@@ -216,98 +387,60 @@ interface EmergencyContact {
 })
 export class EmergencyContactsComponent {
   isModalVisible = false;
+  isEditMode = false;
+  hasUnsavedChanges = false;
+  emergencyContacts: EmergencyContact[] = [];
+  backupContacts: EmergencyContact[] = [];
 
-  emergencyContacts: EmergencyContact[] = [
-    {
-      region: '충청북도 수자원 관리과',
-      mainContact: {
-        role: '주무관',
-        name: '윤종진',
-        department: '하수도팀',
-        phone: '043-220-4095'
-      },
-      subContacts: [
+  constructor(private cdr: ChangeDetectorRef) {
+    this.loadContacts();
+  }
+
+  loadContacts() {
+    const savedContacts = localStorage.getItem('emergencyContacts');
+    if (savedContacts) {
+      this.emergencyContacts = JSON.parse(savedContacts);
+    } else {
+      // 초기 데이터 설정
+      this.emergencyContacts = [
         {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
-        },
-        {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
-        },
-        {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
+          region: '충청북도 수자원 관리과',
+          mainContact: {
+            role: '주무관',
+            name: '윤종진',
+            department: '하수도팀',
+            phone: '043-220-4095'
+          },
+          subContacts: [
+            {
+              role: '주무관',
+              name: '윤종진',
+              department: '하수도팀',
+              phone: '043-220-4095'
+            }
+          ]
         }
-      ]
-    },
-    // {
-    //   region: '충주시',
-    //   mainContact: {
-    //     role: '재난안전대책본부장',
-    //     name: '장길산',
-    //     department: '재난안전관리과',
-    //     phone: '043-234-5678'
-    //   },
-    //   subContacts: [
-    //     {
-    //       role: '방재팀장',
-    //       name: '최방재',
-    //       department: '재난대응팀',
-    //       phone: '043-234-5679'
-    //     },
-    //     {
-    //       role: '구조팀장',
-    //       name: '정구조',
-    //       department: '긴급구조팀',
-    //       phone: '043-234-5680'
-    //     },
-    //     {
-    //       role: '통제팀장',
-    //       name: '강통제',
-    //       department: '현장통제팀',
-    //       phone: '043-234-5681'
-    //     }
-    //   ]
-    // },
-    // {
-    //   region: '제천시',
-    //   mainContact: {
-    //     role: '재난안전대책본부장',
-    //     name: '임꺽정',
-    //     department: '재난안전관리과',
-    //     phone: '043-345-6789'
-    //   },
-    //   subContacts: [
-    //     {
-    //       role: '방재팀장',
-    //       name: '윤방재',
-    //       department: '재난대응팀',
-    //       phone: '043-345-6790'
-    //     },
-    //     {
-    //       role: '구조팀장',
-    //       name: '조구조',
-    //       department: '긴급구조팀',
-    //       phone: '043-345-6791'
-    //     },
-    //     {
-    //       role: '통제팀장',
-    //       name: '한통제',
-    //       department: '현장통제팀',
-    //       phone: '043-345-6792'
-    //     }
-    //   ]
-    // }
-  ];
+      ];
+    }
+  }
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  toggleEditMode() {
+    this.isEditMode = true;
+    // 편집 시작할 때 현재 데이터 백업
+    this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
+  }
+
+  cancelEdit() {
+    if (this.hasUnsavedChanges) {
+      if (confirm('변경사항이 있습니다. 편집을 취소하시겠습니까?')) {
+        this.emergencyContacts = JSON.parse(JSON.stringify(this.backupContacts));
+        this.isEditMode = false;
+        this.hasUnsavedChanges = false;
+      }
+    } else {
+      this.isEditMode = false;
+    }
+  }
 
   showStatsModal() {
     this.isModalVisible = true;
@@ -319,7 +452,69 @@ export class EmergencyContactsComponent {
       (event.target as HTMLElement).classList.contains('modal') ||
       (event.target as HTMLElement).classList.contains('close-button')
     ) {
-      this.isModalVisible = false;
+      if (this.hasUnsavedChanges) {
+        if (confirm('저장되지 않은 변경사항이 있습니다. 정말 닫으시겠습니까?')) {
+          this.isModalVisible = false;
+          this.isEditMode = false;
+          this.hasUnsavedChanges = false;
+          // 변경사항 취소 시 백업 데이터로 복원
+          this.emergencyContacts = JSON.parse(JSON.stringify(this.backupContacts));
+        }
+      } else {
+        this.isModalVisible = false;
+        this.isEditMode = false;
+      }
+    }
+  }
+
+  markAsEdited() {
+    this.hasUnsavedChanges = true;
+  }
+
+  saveChanges() {
+    localStorage.setItem('emergencyContacts', JSON.stringify(this.emergencyContacts));
+    this.hasUnsavedChanges = false;
+    this.isEditMode = false;
+    // 저장 성공 시 현재 데이터를 새로운 백업으로 설정
+    this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
+    alert('저장되었습니다.');
+  }
+
+  addNewRegion() {
+    this.emergencyContacts.push({
+      region: '',
+      mainContact: {
+        role: '',
+        name: '',
+        department: '',
+        phone: ''
+      },
+      subContacts: []
+    });
+    this.markAsEdited();
+  }
+
+  deleteRegion(index: number) {
+    if (confirm('해당 지역의 연락처를 삭제하시겠습니까?')) {
+      this.emergencyContacts.splice(index, 1);
+      this.markAsEdited();
+    }
+  }
+
+  addNewSubContact(regionIndex: number) {
+    this.emergencyContacts[regionIndex].subContacts.push({
+      role: '',
+      name: '',
+      department: '',
+      phone: ''
+    });
+    this.markAsEdited();
+  }
+
+  deleteSubContact(regionIndex: number, subIndex: number) {
+    if (confirm('해당 담당자를 삭제하시겠습니까?')) {
+      this.emergencyContacts[regionIndex].subContacts.splice(subIndex, 1);
+      this.markAsEdited();
     }
   }
 }

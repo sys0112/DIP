@@ -9561,7 +9561,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       "admin_area_eng_name": "boeun"
     }
   ];
-  
+
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -10442,6 +10442,22 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       orderCode: 0,
       groupName: "괴산군",
       showObj: true
+    },
+    {
+      facilityName: "세종시(상조천교)",
+      observationCode: "3011675",
+      stage: "정상",
+      currentLevel: 0,
+      warningLevels: {
+        attention: 130.00,
+        caution: 132.00,
+        serious: 136.00
+      },
+      latitude: 36.636181,
+      longitude: 127.287632,
+      orderCode: 0,
+      groupName: "괴산군",
+      showObj: true
     }
   ];
   selectedDuration: number = 30;
@@ -10650,9 +10666,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
             if (latestData.wl !== ' ') {
               dam.currentLevel = parseFloat(latestData.wl);
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
-              
+
               dam.orderCode = dam.currentLevel;
-              
+
             }
             this.updateDamLabel(dam);
           }
@@ -10663,9 +10679,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       });
     this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
     console.log(this.damLevels);
-      
+
     });
-    
+
   }
   // 새로운 메서드 추가
   private sortDamLevelsByCurrentLevel() {

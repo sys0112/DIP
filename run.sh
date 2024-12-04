@@ -55,7 +55,6 @@ docker run -d \
   docker.osgeo.org/geoserver:2.24.x
 
 
-
 docker logs geoserver
 
 scp -r -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
