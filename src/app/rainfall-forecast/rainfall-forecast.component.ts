@@ -1,5 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { NotificationService } from '../notification-modal/notification.service';
+import { GlobalEvtService } from '../global-evt.service';
 
 interface RainfallData {
   time: string;
@@ -16,10 +17,11 @@ interface RainfallData {
 })
 export class RainfallForecastComponent implements OnInit {
   rainfallData: RainfallData[] = [];
+  isPopupVisible: boolean = false;
   private isKeyPressed: { [key: string]: boolean } = {};
   showAlert: boolean = false;
 
-  constructor(private notificationService: NotificationService) {
+  constructor(private notificationService: NotificationService, public globalEvtSvc: GlobalEvtService) {
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -68,6 +70,9 @@ export class RainfallForecastComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
+      this.isPopupVisible = (evt == 'waterDept');
+    })
     this.updateRainfallData();
     // 1분마다 데이터 업데이트
     // setInterval(() => this.updateRainfallData(), 60000);

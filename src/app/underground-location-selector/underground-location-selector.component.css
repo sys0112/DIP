@@ -4,6 +4,8 @@
 
 .dropdown-container {
   margin-bottom: 15px;
+  display: flex;
+  align-items: center;
 }
 
 .dropdown-container label {
@@ -11,6 +13,7 @@
   margin-bottom: 5px;
   font-weight: 500;
   color: #fff;
+  min-width: 100px;
 }
 
 .form-select {
