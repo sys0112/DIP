@@ -34,6 +34,11 @@
 .menu > li.cctv > a          {background-image:url('../images/cctv.svg');background-repeat: no-repeat;background-position:center; width: 60px}
 .menu-wrap .guide {display:block;width:24px;height:24px;background-image:url("../images/icon_book.png");background-repeat: no-repeat;background-position:center;}
 
+.menu {position:absolute;z-index:90;left:5vh;top:92vh;}
+.horizontal-list {display: flex;gap: 10px;padding: 0;margin: 0;list-style: none;}
+.common-button-menu {padding: 10px;background-color: #202229;color: #fff;border-radius: 15px;}
+.dept-button-menu {padding: 10px;background-color: #4156EB;color: #fff;border-radius: 15px;}
+
 /* 서브메뉴 */
 .depth-second-wrap {position:absolute;left:69px;top:0;bottom:0;display:none;width:304px;height:100vh;background:#323438;color:#fff;}
 .depth-second-wrap h2 {display:flex;align-items:center;justify-content:space-between;height:76px;background:#1C1D1F;font-size:20px;font-weight:700;margin-bottom:25px;padding:0 26px;}
