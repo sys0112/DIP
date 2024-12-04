@@ -57,23 +57,15 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   constructor(
     public globalEvtSvc: GlobalEvtService,
-    private damDataService:  DamDataService
-  ) {}
+    private damDataService: DamDataService
+  ) { }
 
   isPopupVisible: boolean = false;
 
   ngOnInit() {
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = (evt == 'calamityDept');
-  })
-  this.globalEvtSvc.menuEvt.subscribe((evt) => {
-      if (evt == 'Dam' && this.isPopupVisible) {
-          this.isPopupVisible = false;
-      }
-      else if (evt == 'Dam') {
-          this.isPopupVisible = true;
-      }
-  })
+    })
     this.damDataService.damLevels$.subscribe((levels) => {
       this.damLevels = levels; // 데이터 수신
     });
@@ -184,5 +176,13 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
         dam.showObj = false;
       }
     });
+  }
+
+  closeModal(event: MouseEvent) {
+    if (
+      (event.target as HTMLElement).classList.contains('close-button')
+    ) {
+      this.isPopupVisible = false;
+    }
   }
 }

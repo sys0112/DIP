@@ -45,3 +45,10 @@
     background: #456ffc;
     transition: all .3s;
 }
+
+.close-button{
+    cursor: pointer;
+    font-size: 24px;
+    color: #fff;
+    font-weight: 500;
+}
