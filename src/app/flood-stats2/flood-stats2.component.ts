@@ -117,6 +117,7 @@ interface FloodStats {
     .box-body {
         padding: 15px 15px 0 15px;
     }
+        
     .modal {
       display: none;
       position: fixed;
