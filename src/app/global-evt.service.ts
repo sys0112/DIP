@@ -10,4 +10,6 @@ export class GlobalEvtService {
   menuEvt = new EventEmitter<string>();
   @Output()
   cctvEvt = new EventEmitter<string>();
+  @Output()
+  DeptNameEvt = new EventEmitter<string>();
 }
