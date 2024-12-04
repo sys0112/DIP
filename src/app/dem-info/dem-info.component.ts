@@ -39,6 +39,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   private damEntities: { [key: string]: { point: any; label: any } } = {};
   @Input()
   hidden: any = true;
+  
   damGroups = [
     { area: "괴산군" },
     { area: "단양군" },

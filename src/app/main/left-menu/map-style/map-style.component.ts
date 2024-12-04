@@ -80,8 +80,9 @@ interface DamLevel {
   latitude: number;
   longitude: number;
   status?: string;
-  orderCode?: number;  // 순서
-  groupName?: string;     // 지역, 그룹
+  orderCode?: number;    // 순서
+  groupName?: string;    // 지역, 그룹
+  riverSystem?: string;  // 하천수계 
   showObj: boolean;
 }
 interface RegionBounds {
@@ -9577,6 +9578,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.33573,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9593,6 +9595,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.88904,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9609,6 +9612,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.34527,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9625,6 +9629,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.02991,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9641,6 +9646,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.84327,
       orderCode: 0,
       groupName: "괴산군",
+      riverSystem: "H",
       showObj:true
     },
     {
@@ -9657,6 +9663,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.18007,
       orderCode: 0,
       groupName: "제천시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9673,6 +9680,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.88098,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9689,6 +9697,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.92112,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9705,6 +9714,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.92491,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9721,6 +9731,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.71592,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9737,6 +9748,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.5095,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9753,6 +9765,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.57248,
       orderCode: 0,
       groupName: "증평군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9769,6 +9782,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.65016,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9785,6 +9799,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.72173,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9801,6 +9816,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.66971,
       orderCode: 0,
       groupName: "옥천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9817,6 +9833,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.71834,
       orderCode: 0,
       groupName: "보은군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9833,6 +9850,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.72273,
       orderCode: 0,
       groupName: "보은군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9849,6 +9867,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.8115,
       orderCode: 0,
       groupName: "보은군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9865,6 +9884,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.75832,
       orderCode: 0,
       groupName: "옥천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9881,6 +9901,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.48137,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9897,6 +9918,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.47539,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9913,6 +9935,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.36267,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9929,6 +9952,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.35081,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9945,6 +9969,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.46228,
       orderCode: 0,
       groupName: "진천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -9961,6 +9986,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.85591,
       orderCode: 0,
       groupName: "괴산군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9977,6 +10003,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.51368,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -9993,6 +10020,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.48541,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10009,6 +10037,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.73559,
       orderCode: 0,
       groupName: "옥천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10025,6 +10054,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.91264,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10041,6 +10071,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.80578,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10057,6 +10088,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.70758,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10073,6 +10105,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.77321,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10089,6 +10122,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.89682,
       orderCode: 0,
       groupName: "영동군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10105,6 +10139,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.00902,
       orderCode: 0,
       groupName: "제천시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10121,6 +10156,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.11969,
       orderCode: 0,
       groupName: "제천시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10137,6 +10173,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.10618,
       orderCode: 0,
       groupName: "제천시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10153,6 +10190,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.87813,
       orderCode: 0,
       groupName: "괴산군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10169,6 +10207,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.87151,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10184,7 +10223,8 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 36.893749,
       longitude: 127.81423,
       orderCode: 0,
-        groupName: "괴산군",
+      groupName: "괴산군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10201,6 +10241,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.31903,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10217,6 +10258,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.70154,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10233,6 +10275,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.79834,
       orderCode: 0,
       groupName: "보은군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10249,6 +10292,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.38917,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10265,6 +10309,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 128.40511,
       orderCode: 0,
       groupName: "단양군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10281,6 +10326,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.53187,
       orderCode: 0,
       groupName: "진천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10297,6 +10343,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.49781,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10313,6 +10360,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.47716,
       orderCode: 0,
       groupName: "진천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10329,6 +10377,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.50603,
       orderCode: 0,
       groupName: "진천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10345,6 +10394,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.50487,
       orderCode: 0,
       groupName: "진천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10361,6 +10411,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.55569,
       orderCode: 0,
       groupName: "옥천군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10377,6 +10428,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.60457,
       orderCode: 0,
       groupName: "음성군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10393,6 +10445,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.4807,
       orderCode: 0,
       groupName: "청주시",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10409,6 +10462,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.52459,
       orderCode: 0,
       groupName: "진안군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10425,6 +10479,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.9929,
       orderCode: 0,
       groupName: "충주시",
+      riverSystem: "H",
       showObj: true
     },
     {
@@ -10441,6 +10496,7 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       longitude: 127.8433,
       orderCode: 0,
       groupName: "괴산군",
+      riverSystem: "K",
       showObj: true
     },
     {
@@ -10456,7 +10512,8 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 36.636181,
       longitude: 127.287632,
       orderCode: 0,
-      groupName: "괴산군",
+      groupName: "세종시",
+      riverSystem: "K",
       showObj: true
     }
   ];
