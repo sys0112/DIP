@@ -49,3 +49,71 @@
 .logout-button:hover {
   background-color: #c82333;
 }
+
+
+/* 디엘 곽소영 시작*/
+/* 헤더 스타일 */
+header {
+  text-align: center;
+  position: relative;
+  z-index: 10000;
+  align-items: center;
+  background-color: white;
+}
+
+/* 상단 로고 영역 */
+.header-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.header-title img {
+  height: 30px;
+  margin-right: 10px;
+}
+
+.header-title p {
+  margin: 0;
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 디엘 정주영 수정시작 */
+/* 하단 내비게이션 영역 */
+.header-nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: #202229;
+  color: #fff;
+}
+.header-nav {
+  width: 100%;
+}
+
+.header-nav li {
+  cursor: pointer;
+  color: #fff;
+  width: 50%;
+}
+
+.header-nav li.active {
+  background: #4156EB; 
+  color: #fff; 
+}
+
+.header-nav li a {
+  margin: 0 15px;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  font-size: 17px;
+  padding: 12px 0;
+  color: #fff;
+} 
+
+/* 디엘 곽소영 끝*/
+/* 디엘 정주영 수정 끝 */
+

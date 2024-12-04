@@ -10,6 +10,27 @@
 
 <!-- 로그인한 경우 -->
 <div *ngIf="authService.isLoggedIn()" class="wrapper">
+  
+   <!-- 헤더 -->
+   <header>
+    <div class="header-title">
+      <img src="../../assets/static/images/header_logo.svg">
+      <p>홍수위험지도 정보시스템</p>
+    </div>
+    <ul class="header-nav">
+      <li 
+        [class.active]="showMenu.includes('calamityDept')" 
+        (click)="setDeptName('calamityDept')">
+        <a href="#map">홍수통제지도</a>
+      </li>
+      <li 
+        [class.active]="showMenu.includes('waterDept')" 
+        (click)="setDeptName('waterDept')">
+        <a href="#map">도시침수지도</a>
+      </li>
+    </ul>
+  </header>
+
   <div class="top-bar">
     <!-- 로그아웃 버튼 -->
     <!--    <button (click)="authService.logout()" class="logout-button">-->
@@ -21,8 +42,23 @@
     <app-cesium style="display:flex; margin-left:68px;width:100%;height: 100%" [viewer]="viewer"></app-cesium>
   </div>
 
+     <!-- 메뉴 -->
+     <div class="menu">
+      <ul class="horizontal-list">
+        <li class="common-button-menu" (click)="popupCctvPoi.showStatsModal()"><a href="#map"><span class="tooltip">CCTV</span></a></li>
+        <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsModal()"><a href="#map"><span class="tooltip">비상연락망</span></a></li>
+        <li *ngIf="showMenu==='calamityDept'" class="dept-button-menu" (click)="setMenu('Dam')"><a href="#map"><span class="tooltip">댐정보</span></a></li>
+        <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="setMenu('Rainfall')"><a href="#map"><span class="tooltip">도시침수예측</span></a></li>
+        <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="setMenu('Pump')"><a href="#map"><span class="tooltip">펌프/하수관로</span></a></li>
+        <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="setMenu('Statistics')"><a href="#map"><span class="tooltip">통계</span></a></li>
+        <app-popup-cctv-poi #popupCctvPoi></app-popup-cctv-poi>
+        <app-popup-emergency-contacts #popupEmergencyContacts></app-popup-emergency-contacts>
+      </ul>
+    </div>
+  
+
   <!-- 메뉴 -->
-  <div class="menu-wrap">
+  <!-- <div class="menu-wrap">
     <ul class="menu">
       <li class="anals" (click)="setMenu('ALL');" style="height: 60px; display: none;"><a href="#map"><span class="tooltip">전체</span></a>
       </li>
@@ -48,7 +84,7 @@
         [buildingTile]="buildingTile">
       </app-map-style>
     </ul>
-  </div>
+  </div> -->
 
   <app-cctv-poi
     #cctvPoi
@@ -56,12 +92,26 @@
   </app-cctv-poi>
 
   <app-map-information></app-map-information>
+  <app-dam-info-popup></app-dam-info-popup>
+  <app-map-information></app-map-information>
   <div class="wrapper">
     <!-- 기존 코드 -->
     <app-rainfall-forecast></app-rainfall-forecast>
     <!-- 기존 코드 -->
   </div>
   <app-notification-modal></app-notification-modal>
+
+  <div>
+    <app-popup-urbanflood [viewer]="viewer" />
+    <app-popup-pumpAndSewer [viewer]="viewer"/>
+    <app-popup-statistics />
+
+    <app-popup-floodChart />
+    <app-flood-stats />
+    <app-building-stats />
+  </div>
+
+
   <app-bottom
     [viewer]="viewer"
     [cameraHeight]="cameraHeight"

@@ -45,6 +45,15 @@ import { RainfallForecastComponent } from './rainfall-forecast/rainfall-forecast
 import { RiverViewerComponent } from './river-viewer/river-viewer.component';
 import { NotificationModalComponent } from './notification-modal/notification-modal.component';
 
+import { PopupPumpAndSewerComponent } from './components/popup/water/pump-and-sewer/pump-and-sewer.component';
+import { PopupStatisticsComponent } from './components/popup/water/statistics/statistics.component';
+import { PopupUrbanfloodComponent } from './components/popup/water/urbanflood/urbanflood.component';
+import { PopupFloodChartComponent } from './components/popup/water/regional-flood-chart/regional-flood-chart.component';
+import { PopUpDamInfoComponent } from './components/popup/disaster/daminfo/daminfo.component';
+import { PopupEmergencyContactsComponent } from './components/popup/common/emergency-contacts/emergency-contacts.component';
+import { PopupCctvPoiComponent } from './components/popup/common/cctv-poi/cctv-poi.component';
+import { PopUpDamStatusComponent } from './components/popup/disaster/damstatus/damstatus.component';
+
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, environment.basePath + '/assets/i18n/', '.json');
@@ -81,7 +90,15 @@ export function HttpLoaderFactory(http: HttpClient) {
     PumpStationSelectorComponent,
     RainfallForecastComponent,
     RiverViewerComponent,
-    NotificationModalComponent
+    NotificationModalComponent,
+    PopupPumpAndSewerComponent,
+    PopupStatisticsComponent,
+    PopupUrbanfloodComponent,
+    PopUpDamInfoComponent,
+    PopUpDamStatusComponent,
+    PopupCctvPoiComponent,
+    PopupEmergencyContactsComponent,
+    PopupFloodChartComponent,
   ],
   imports: [
     BrowserModule,
