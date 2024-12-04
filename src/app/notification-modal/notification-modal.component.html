@@ -1,0 +1,30 @@
+
+<!-- 알림 모달 -->
+<div *ngIf="isNotificationModalVisible" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[80]">
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4" (click)="$event.stopPropagation()">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h3 class="text-xl font-bold text-gray-900">침수 예상지역 관계자 알림</h3>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="flex items-center space-x-4">
+        <input type="checkbox" id="sms" [(ngModel)]="notificationTypes.sms" class="w-4 h-4 text-blue-600">
+        <label for="sms" class="text-gray-700">문자 메시지 발송</label>
+      </div>
+      <div class="flex items-center space-x-4">
+        <input type="checkbox" id="email" [(ngModel)]="notificationTypes.email" class="w-4 h-4 text-blue-600">
+        <label for="email" class="text-gray-700">이메일 발송</label>
+      </div>
+      <div class="text-sm text-gray-500">
+        * 선택된 수단으로 침수 예상지역 관계자들에게 알림이 발송됩니다.
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-3">
+      <button (click)="closeNotificationModal()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200">
+        취소
+      </button>
+      <button (click)="sendNotifications()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        발송
+      </button>
+    </div>
+  </div>
+</div>

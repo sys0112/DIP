@@ -1,9 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
+import { NotificationService } from '../notification-modal/notification.service';
 
 interface RainfallData {
   time: string;
   displayTime: string;
   amount: number;
+  status: string;
+  color: string;
 }
 
 @Component({
@@ -13,11 +16,73 @@ interface RainfallData {
 })
 export class RainfallForecastComponent implements OnInit {
   rainfallData: RainfallData[] = [];
+  private isKeyPressed: { [key: string]: boolean } = {};
+  showAlert: boolean = false;
+
+  constructor(private notificationService: NotificationService) {
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeyDown(event: KeyboardEvent) {
+    this.isKeyPressed[event.key.toLowerCase()] = true;
+
+    if (this.isKeyPressed['c'] && this.isKeyPressed['z']) {
+      this.setDemoValues();
+    }
+  }
+
+  @HostListener('window:keyup', ['$event'])
+  handleKeyUp(event: KeyboardEvent) {
+    this.isKeyPressed[event.key.toLowerCase()] = false;
+  }
+
+  private setDemoValues() {
+    this.rainfallData = [
+      {
+        time: '현재',
+        displayTime: '현재',
+        amount: 5,
+        ...this.getStatus(5)
+      },
+      {
+        time: this.getTimeString(3),
+        displayTime: '3시간 후',
+        amount: 8,  // 관심 단계
+        ...this.getStatus(8)
+      },
+      {
+        time: this.getTimeString(6),
+        displayTime: '6시간 후',
+        amount: 12,  // 주의 단계
+        ...this.getStatus(12)
+      },
+      {
+        time: this.getTimeString(10),
+        displayTime: '10시간 후',
+        amount: 15,  // 위험 단계
+        ...this.getStatus(15)
+      }
+    ];
+
+    this.checkAlertStatus();
+  }
 
   ngOnInit() {
     this.updateRainfallData();
     // 1분마다 데이터 업데이트
-    setInterval(() => this.updateRainfallData(), 60000);
+    // setInterval(() => this.updateRainfallData(), 60000);
+  }
+
+  private getStatus(amount: number): { status: string; color: string } {
+    if (amount >= 20) {
+      return { status: '위험', color: '#dc3545' };
+    } else if (amount >= 15) {
+      return { status: '주의', color: '#ffc107' };
+    } else if (amount >= 10) {
+      return { status: '관심', color: '#17a2b8' };
+    } else {
+      return { status: '정상', color: '#28a745' };
+    }
   }
 
   private updateRainfallData() {
@@ -26,24 +91,32 @@ export class RainfallForecastComponent implements OnInit {
       {
         time: '현재',
         displayTime: '현재',
-        amount: this.getRandomRainfall()
+        amount: 5,
+        ...this.getStatus(5)
       },
       {
         time: this.getTimeString(3),
         displayTime: '3시간 후',
-        amount: this.getRandomRainfall()
+        amount: 4,
+        ...this.getStatus(4)
       },
       {
         time: this.getTimeString(6),
         displayTime: '6시간 후',
-        amount: this.getRandomRainfall()
+        amount: 3,
+        ...this.getStatus(3)
       },
       {
         time: this.getTimeString(10),
         displayTime: '10시간 후',
-        amount: this.getRandomRainfall()
+        amount: 5,
+        ...this.getStatus(5)
       }
     ];
+  }
+
+  private checkAlertStatus() {
+    this.showAlert = this.rainfallData.some(data => data.amount >= 15);
   }
 
   private getTimeString(hoursToAdd: number): string {
@@ -52,7 +125,9 @@ export class RainfallForecastComponent implements OnInit {
     return `${date.getHours()}시`;
   }
 
-  private getRandomRainfall(): number {
-    return Number((Math.random() * 30).toFixed(1));
+  protected readonly onclick = onclick;
+
+  openModal() {
+    this.notificationService.noti.emit("");
   }
 }
