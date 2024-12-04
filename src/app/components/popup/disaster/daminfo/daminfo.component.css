@@ -67,33 +67,16 @@
 
   /* 기존 스타일 유지 */
   /* 디엘 정주영 수정 */
-  .dam-control-panel {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    /* background-color: rgba(30, 30, 30, 0.9); */
-    background: rgb(32, 34, 41, 0.9);
-    border-radius: 8px;
-    width: 800px; /* 테이블이 더 잘 보이도록 너비 증가 */
-    transition: all 0.3s ease;
-    z-index: 1000;
-  }
   
-  .panel-content {
-    max-height: calc(80vh - 60px);
-    overflow-y: auto;
-    padding: 15px;
-  }
   
   .dam-control-panel {
     position: fixed;
-    top: 110px;
-    right: 15px;
+    top: 180px;
+    left: 15px;
     /* background-color: rgba(30, 30, 30, 0.9); */
     background: rgb(32, 34, 41, 0.9);
     border-radius: 8px;
-    width: 40vw;
-    height: calc(100vh - 125px); /* 테이블이 더 잘 보이도록 너비 증가 */
+    width: 35vw;
     transition: all 0.3s ease;
     color: white;
     z-index: 1000;
@@ -102,7 +85,7 @@
   .dam-control-panel.collapsed {
     width: auto;
   }
-  
+
   .panel-header {
     display: flex;
     justify-content: space-between;
@@ -115,7 +98,24 @@
     margin: 0;
     font-size: 16px;
   }
+
+  .dam-control-tit{
+    padding:15px;
+    font-size: 13px;
+  }
   
+  .dam-control-tit > label{
+    padding-right: 10px;
+  }
+
+  .dam-control-tit .dam-tit2{
+    padding-left:15px;
+  }
+  .panel-content {
+    max-height: calc(80vh - 60px);
+    overflow-y: auto;
+  }
+
   .panel-controls {
     display: flex;
     align-items: center;

@@ -6,34 +6,29 @@
     /* background-color: rgba(30, 30, 30, 0.9); */
     background: rgb(32, 34, 41, 0.9);
     border-radius:8px;
-    width: 57.65vw;
+    width: 400px; /* 테이블이 더 잘 보이도록 너비 증가 */
     transition: all 0.3s ease;
     z-index: 1000;
   }
 
 .status-statistics {
-    width: 57.65vw;
+    width: 400px;
     padding: 10px 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-
+  
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
   .status-grid > div{
     text-align: center;
   }
 
-  .status-grid {
-    display: flex;
-    /* gap: 8px; */
-    align-items: center;
-  }
-  .status-grid > div:nth-child(odd){
-    width:30%;
-  }
-  .status-grid > div:nth-child(even){
-   width: 70%;
-  }
   .status-item {
-    padding: 8px  15px;
+    padding: 8px ;
     border-radius: 4px;
     align-items: center;
   }
