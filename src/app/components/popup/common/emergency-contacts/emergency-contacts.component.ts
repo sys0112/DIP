@@ -1,0 +1,72 @@
+import { Component, ChangeDetectorRef } from '@angular/core';
+interface EmergencyContact {
+  region: string;
+  mainContact: {
+    role: string;
+    name: string;
+    department: string;
+    phone: string;
+  };
+  subContacts: {
+    role: string;
+    name: string;
+    department: string;
+    phone: string;
+  }[];
+}
+
+@Component({
+  selector: 'app-popup-emergency-contacts',
+  templateUrl: './emergency-contacts.component.html',
+  styleUrls: ['./emergency-contacts.component.css']
+})
+export class PopupEmergencyContactsComponent{
+  isPopupVisible: boolean = true;
+
+  emergencyContacts: EmergencyContact[] = [
+    {
+      region: '충청북도 수자원 관리과',
+      mainContact: {
+        role: '주무관',
+        name: '윤종진',
+        department: '하수도팀',
+        phone: '043-220-4095'
+      },
+      subContacts: [
+        {
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
+        },
+        {
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
+        },
+        {
+          role: '주무관',
+          name: '윤종진',
+          department: '하수도팀',
+          phone: '043-220-4095'
+        }
+      ]
+    },
+  ];
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  showStatsModal() {
+    this.isPopupVisible = true;
+    this.cdr.detectChanges();
+  }
+
+  closePopup(event: MouseEvent) {
+    if (
+      (event.target as HTMLElement).classList.contains('close-button')
+    ) {
+      this.isPopupVisible = false;
+    }
+  }
+}

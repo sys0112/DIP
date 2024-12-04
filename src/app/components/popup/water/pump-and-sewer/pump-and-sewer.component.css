@@ -1,0 +1,26 @@
+.box {
+    position: absolute;
+    top: 26rem; 
+    left: 2rem;
+    cursor: move;
+    color: #f5f5f5;
+    border-radius: 5px;
+    padding: 15px 0;
+    margin: auto;
+    -webkit-user-select: none;
+    user-select: none;
+    background: rgba(18, 24, 39, 0.9);
+    z-index: 999;
+    transform: translate(0px, 0px);
+}
+
+.box-header {
+    display: flex; 
+    justify-content: space-between;
+    padding: 0 15px 15px;
+    border-bottom: 1px solid #676767;
+}
+
+.box-body {
+    padding-inline: 15px;
+}

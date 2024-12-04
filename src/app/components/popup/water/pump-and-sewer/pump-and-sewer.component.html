@@ -1,0 +1,10 @@
+<div class="box" *ngIf="isPopupVisible">
+    <div class="box-header">
+      <h3 class="text-base font-bold">펌프 / 하수관로 정보</h3>
+      <button class="close-button" (click)="closeModal($event)">&times;</button>
+    </div>
+    <div class="box-body">
+      <app-pump-station-selector #pumpStation [viewer]="viewer"></app-pump-station-selector>
+      <app-underground-location-selector [viewer]="viewer"></app-underground-location-selector>
+    </div>
+  </div>
