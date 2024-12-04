@@ -53,6 +53,7 @@ import { PopUpDamInfoComponent } from './components/popup/disaster/daminfo/damin
 import { PopupEmergencyContactsComponent } from './components/popup/common/emergency-contacts/emergency-contacts.component';
 import { PopupCctvPoiComponent } from './components/popup/common/cctv-poi/cctv-poi.component';
 import { PopUpDamStatusComponent } from './components/popup/disaster/damstatus/damstatus.component';
+import { PopUpWaterResourceMapComponent } from './components/popup/disaster/water-resource-map-info/water-resource-map-info.component'
 
 import { DamDataService } from './components/popup/disaster/services/dam-data.service';
 
@@ -101,6 +102,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PopupCctvPoiComponent,
     PopupEmergencyContactsComponent,
     PopupFloodChartComponent,
+    PopUpWaterResourceMapComponent
   ],
   imports: [
     BrowserModule,

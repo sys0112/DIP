@@ -42,6 +42,10 @@
   <!-- 메뉴 -->
   <div class="menu">
     <ul class="horizontal-list">
+      <li class="common-button-menu" (click)="popupCctvPoi.showStatsPopup()"><a href="#map"><span
+            class="tooltip">CCTV</span></a></li>
+      <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsPopup()"><a href="#map"><span
+            class="tooltip">비상연락망</span></a></li>
       <li *ngIf="showMenu==='calamityDept'" class="dept-button-menu" (click)="setMenu('Dam')"><a href="#map"><span
             class="tooltip">댐정보</span></a></li>
       <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="setMenu('Rainfall')"><a href="#map"><span
@@ -50,13 +54,9 @@
             class="tooltip">펌프/하수관로</span></a></li>
       <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="setMenu('Statistics')"><a href="#map"><span
             class="tooltip">통계</span></a></li>
-      <li class="common-button-menu" (click)="popupCctvPoi.showStatsPopup()"><a href="#map"><span
-            class="tooltip">CCTV</span></a></li>
-      <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsPopup()"><a href="#map"><span
-            class="tooltip">비상연락망</span></a></li>
+      <app-popup-cctv-poi #popupCctvPoi></app-popup-cctv-poi>
+      <app-popup-emergency-contacts #popupEmergencyContacts></app-popup-emergency-contacts>
     </ul>
-    <app-popup-cctv-poi #popupCctvPoi></app-popup-cctv-poi>
-    <app-popup-emergency-contacts #popupEmergencyContacts></app-popup-emergency-contacts>
   </div>
 
 
@@ -92,6 +92,7 @@
   <app-cctv-poi #cctvPoi [viewer]="viewer">
   </app-cctv-poi>
 
+  <app-water-resource-popup [viewer]="viewer"></app-water-resource-popup>
   <app-map-information></app-map-information>
   <app-dam-info-popup #info [viewer]="viewer"></app-dam-info-popup>
   <app-dam-status-popup></app-dam-status-popup>

@@ -1,0 +1,22 @@
+.waterinfo-control-panel {
+    position: fixed;
+    top: 170px;
+    left: 700px;
+    background-color: rgba(30, 30, 30, 0.9);
+    border-radius: 8px;
+    width: 400px; /* 테이블이 더 잘 보이도록 너비 증가 */
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.waterinfo-statistics {
+    width: 400px;
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: whitesmoke;
+    text-align: center;
+}
+
+.waterinfo-button-group {
+    display: flex;
+}

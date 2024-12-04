@@ -1,0 +1,15 @@
+<div class="waterinfo-control-panel" *ngIf="isPopupVisible">
+    <div class="waterinfo-statistics">
+        <h3>수자원 지도 정보</h3>
+        <div class="waterinfo-button-group">
+            <button
+                *ngFor="let river of riverTypes"
+                [class.active]="selectedRivers[river.value]"
+                (click)="toggleRiver(river.value)"
+                class="btn btn-outline-primary"
+                [disabled]="!river.value">
+                {{ river.name }}
+            </button>
+        </div>
+    </div>
+</div>
