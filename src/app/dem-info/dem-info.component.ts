@@ -39,7 +39,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   private damEntities: { [key: string]: { point: any; label: any } } = {};
   @Input()
   hidden: any = true;
-  
+
   damGroups = [
     { area: "괴산군" },
     { area: "단양군" },
@@ -53,6 +53,11 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     { area: "진천군" },
     { area: "청주시" },
     { area: "충주시" }
+  ];
+
+  riverSystemGroups = [
+    { area: "한강", riverCode: "H" },
+    { area: "금강", riverCode: "K" }
   ];
 
 
