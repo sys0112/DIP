@@ -1,9 +1,8 @@
 .popup {
   display: none;
   position: fixed;
-  top: 19.5vh;
+  top: 35vh;
   right: 15px;
-  width: 30%;
   height: 30vh;
   z-index: 1000;
   color: black;
@@ -17,7 +16,6 @@
   color:#fff;
   background: rgb(32, 34, 41, 0.9);
   border-radius: 8px;
-  width: 90%;
   max-width: 1200px;
   max-height: 90vh;
   overflow-y: auto;
@@ -135,7 +133,6 @@
   cursor: pointer;
   font-size: 24px;
   color: #fff;
-
 }
 
 
