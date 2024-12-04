@@ -1,0 +1,51 @@
+<div class="box" *ngIf="isModalVisible">
+    <div class="box-header">
+        <h3>충청북도 노후 건축물 통계</h3>
+        <div class="header-controls">
+            <span class="close-button" (click)="closeModal($event)">&times;</span>
+        </div>
+    </div>
+    <div class="box-body">
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h4>전체 건축물</h4>
+                <p>{{ getTotalBuildings().toLocaleString() }}동</p>
+            </div>
+            <div class="summary-card">
+                <h4>30년 이상 건축물</h4>
+                <p>{{ getTotalOver30Years().toLocaleString() }}동</p>
+            </div>
+            <div class="summary-card">
+                <h4>평균 노후화율</h4>
+                <p>{{ getAverageOver30YearsPercent().toFixed(1) }}%</p>
+            </div>
+        </div>
+
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th>지역</th>
+                    <th>전체 건축물</th>
+                    <th>30년 이상</th>
+                    <th>노후화율</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stat of buildingStats">
+                    <td>{{stat.region}}</td>
+                    <td>{{stat.totalBuildings.toLocaleString()}}동</td>
+                    <td>{{stat.over30Years.toLocaleString()}}동</td>
+                    <td>{{stat.over30YearsPercent.toFixed(1)}}%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="chart-container">
+            <ngx-charts-bar-vertical-2d [view]="[width, 400]" [scheme]="colorScheme" [results]="chartData"
+                [gradient]="false" [xAxis]="true" [yAxis]="true" [legend]="true" [showXAxisLabel]="true"
+                [showYAxisLabel]="true" xAxisLabel="지역" yAxisLabel="건물 수" [schemeType]="ScaleType.Ordinal"
+                [animations]="false" [trimXAxisTicks]="false" [maxXAxisTickLength]="30">
+            </ngx-charts-bar-vertical-2d>
+        </div>
+    </div>
+</div>
