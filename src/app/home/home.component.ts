@@ -19,7 +19,7 @@ declare const $:any;
 })
 export class HomeComponent implements AfterViewInit {
   menu: string = 'ALL'; // 기본값 설정
-  showMenu: string ='calamityDept';
+  showMenu: string ='waterDept';
 
   @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
 
@@ -54,6 +54,7 @@ export class HomeComponent implements AfterViewInit {
     this.globalEvtSvc.menuEvt.emit(menuType);
   }
   ngAfterViewInit(): void {
+    this.globalEvtSvc.DeptNameEvt.emit(this.showMenu);
     // viewer 초기화를 setTimeout으로 감싸기
     setTimeout(() => {
       this.viewer = this.cesiumService.initViewer();
