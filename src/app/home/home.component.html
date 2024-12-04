@@ -44,27 +44,25 @@
     <ul class="horizontal-list">
       <li *ngIf="showMenu==='calamityDept'" class="dept-button-menu" (click)="damInfo.showStatsPopup()"><a
           href="#map"><span class="tooltip">댐정보</span></a></li>
-      <li *ngIf="showMenu==='calamityDept'" class="dept-button-menu" (click)="waterResource.showStatsPopup()"><a
-          href="#map"><span class="tooltip">수자원 지도 정보</span></a></li>
       <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="urbanflood.showStatsPopup()"><a
           href="#map"><span class="tooltip">도시침수예측</span></a></li>
       <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="pumpAndSewer.showStatsPopup()"><a
           href="#map"><span class="tooltip">펌프/하수관로</span></a></li>
       <li *ngIf="showMenu==='waterDept'" class="dept-button-menu" (click)="statistics.showStatsPopup()"><a
           href="#map"><span class="tooltip">통계</span></a></li>
-      <li class="common-button-menu" (click)="popupCctvPoi.showStatsPopup()"><a href="#map"><span
+      <li class="common-button-menu" (click)="setMenu('popupCctvPoi')"><a href="#map"><span
             class="tooltip">CCTV</span></a></li>
-      <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsPopup()"><a href="#map"><span
+      <li class="common-button-menu" (click)="setMenu('popupEmergencyContacts')"><a href="#map"><span
             class="tooltip">비상연락망</span></a></li>
     </ul>
   </div>
 
-  <app-popup-cctv-poi #popupCctvPoi></app-popup-cctv-poi>
-  <app-popup-emergency-contacts #popupEmergencyContacts></app-popup-emergency-contacts>
+  <app-popup-cctv-poi />
+  <app-popup-emergency-contacts />
 
-  <app-dam-info-popup #damInfo [viewer]="viewer"></app-dam-info-popup>
-  <app-dam-status-popup></app-dam-status-popup>
-  <app-water-resource-popup #waterResource [viewer]="viewer"></app-water-resource-popup>
+  <app-dam-info-popup #damInfo [viewer]="viewer"/>
+  <app-water-resource-popup [viewer]="viewer" />
+  <app-dam-status-popup />
 
   <app-popup-urbanflood #urbanflood [viewer]="viewer" />
   <app-popup-pumpAndSewer #pumpAndSewer [viewer]="viewer" />
