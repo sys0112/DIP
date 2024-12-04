@@ -63,29 +63,29 @@
     color: #f5f5f5;
 }
 
-.table-container{
+.table-container {
     width: 100%;
     max-height: 253px;
     overflow-y: auto;
-    display: block; 
+    display: block;
 }
 
 .table-container::-webkit-scrollbar {
     width: 6px;
-  }
-  
-  .table-container::-webkit-scrollbar-track {
+}
+
+.table-container::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.1);
-  }
-  
-  .table-container::-webkit-scrollbar-thumb {
+}
+
+.table-container::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.3);
     border-radius: 3px;
-  }
-  
-  .table-container::-webkit-scrollbar-thumb:hover {
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.4);
-  }
+}
 
 .stats-table {
     width: 100%;
@@ -123,4 +123,21 @@
 ::ng-deep .legend-title-text {
     color: #222;
     font-weight: 400;
+}
+
+::ng-deep .legend-labels::-webkit-scrollbar {
+    width: 6px;
+}
+
+::ng-deep .legend-labels::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::ng-deep .legend-labels::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+::ng-deep .legend-labels::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
 }
