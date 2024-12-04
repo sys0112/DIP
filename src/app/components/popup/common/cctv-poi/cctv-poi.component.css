@@ -6,7 +6,7 @@
   width: 100%;
   max-width: 480px;
   z-index: 1000;
-  color: black;
+ 
 }
 
 .popup.show {
@@ -45,12 +45,6 @@
   border: none;
   background: none;
   padding: 0;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-}
-
-.close-button:hover {
-  opacity: 1;
 }
 
 .popup-body {
