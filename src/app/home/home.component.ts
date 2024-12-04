@@ -19,7 +19,7 @@ declare const $:any;
 })
 export class HomeComponent implements AfterViewInit {
   menu: string = 'ALL'; // 기본값 설정
-  showMenu: string ='calamityDept';
+  showMenu: string ='waterDept';
 
   @ViewChild(CesiumComponent) cesiumComponent: CesiumComponent | undefined;
 

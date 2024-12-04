@@ -1,6 +1,6 @@
 <div class="box" *ngIf="isPopupVisible">
   <div class="box-header">
-    <h3 class="text-base font-bold">도시 침수 예측</h3>
+    <h3 class="popupTit text-base">도시 침수 예측</h3>
     <button class="close-button" (click)="closeModal($event)">&times;</button>
   </div>
   <div class="box-body">
@@ -39,8 +39,8 @@
         홍수 분석 시작
       </button>
     </div>
-    <div class="active-layer-info" *ngIf="activeLayer">
+    <!-- <div class="active-layer-info" *ngIf="activeLayer">
       <p>현재 분석중: {{selectedDuration}}분 지속, {{selectedRainfall}}mm 강우</p>
-    </div>
+    </div> -->
   </div>
 </div>
