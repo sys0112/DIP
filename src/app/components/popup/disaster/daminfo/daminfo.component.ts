@@ -30,6 +30,22 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   damLevels: DamLevel[] = [];
 
+  damGroups = [
+    { area: "괴산군" },
+    { area: "단양군" },
+    { area: "보은군" },
+    { area: "영동군" },
+    { area: "옥천군" },
+    { area: "음성군" },
+    { area: "제천시" },
+    { area: "증평군" },
+    { area: "진안군" },
+    { area: "진천군" },
+    { area: "청주시" },
+    { area: "충주시" }
+  ];
+
+  selectedGroup: string = '';
   isPanelCollapsed = false;
   selectedDam: DamLevel | null = null;
   private updateInterval: any;
@@ -154,5 +170,15 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     if (this.updateInterval) {
       clearInterval(this.updateInterval);
     }
+  }
+
+  onGroupChange() {
+    this.damLevels.forEach(dam => {
+      if (dam.groupName === this.selectedGroup) {
+        dam.showObj = true;
+      } else {
+        dam.showObj = false;
+      }
+    });
   }
 }
