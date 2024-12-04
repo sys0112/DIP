@@ -1,8 +1,10 @@
+<app-popup-edit-emergency-contacts #popupEditEmergencyContacts></app-popup-edit-emergency-contacts>
 <div class="popup" [class.show]="isPopupVisible">
   <div class="popup-content" *ngIf="isPopupVisible">
     <div class="popup-header">
       <h2>충청북도 상황대처 비상연락망</h2>
       <div class="header-controls">
+        <span class="edit-button" (click)="popupEditEmergencyContacts.showStatsModal()">편집</span>
         <span class="close-button" (click)="closePopup($event)">&times;</span>
       </div>
     </div>
