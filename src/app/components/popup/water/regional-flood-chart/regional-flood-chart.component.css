@@ -88,12 +88,7 @@
     background: rgba(255, 255, 255, 0.9);
     padding: 15px;
 }
-::ng-deep ngx-charts .chart-legend .legend-title-text{
-    display: block;
-    color:#222 !important;
-    font-weight: 600 !important;
-  margin: 0 auto;
-  background-color: #f9f9f9;
-  fill: #007bff; /* 원하는 색상으로 변경 */
+::ng-deep .legend-title-text {
+    color: #222;
+    font-weight: 400;
 }
- 
