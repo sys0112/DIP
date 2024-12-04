@@ -21,7 +21,7 @@ interface EmergencyContact {
   styleUrls: ['./emergency-contacts.component.css']
 })
 export class PopupEmergencyContactsComponent{
-  isPopupVisible: boolean = true;
+  isPopupVisible: boolean = false;
 
   emergencyContacts: EmergencyContact[] = [
     {
@@ -57,8 +57,8 @@ export class PopupEmergencyContactsComponent{
 
   constructor(private cdr: ChangeDetectorRef) {}
 
-  showStatsModal() {
-    this.isPopupVisible = true;
+  showStatsPopup() {
+    this.isPopupVisible = !this.isPopupVisible;
     this.cdr.detectChanges();
   }
 
@@ -66,7 +66,7 @@ export class PopupEmergencyContactsComponent{
     if (
       (event.target as HTMLElement).classList.contains('close-button')
     ) {
-      this.isPopupVisible = false;
+      this.isPopupVisible = !this.isPopupVisible;
     }
   }
 }

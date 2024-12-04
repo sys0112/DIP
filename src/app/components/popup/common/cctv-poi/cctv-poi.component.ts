@@ -125,7 +125,7 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
 
   private cctvEntities: { [key: string]: any } = {};
   showCctvPoints: boolean = false;
-  isModalVisible: boolean = false;
+  isPopupVisible: boolean = false;
   selectedCctv: CctvPoint | null = null;
 
   constructor(public globalEvtSvc: GlobalEvtService) {
@@ -133,7 +133,7 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
       if (p === 'cctvOpen') {
         // this.showCctvPoints = !this.showCctvPoints;
         // this.toggleCctvPoints();
-        this.showStatsModal();
+        this.showStatsPopup();
       }
     })
   }
@@ -148,8 +148,8 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     this.hideCctvs();
   }
 
-  showStatsModal() {
-    this.isModalVisible = true;
+  showStatsPopup() {
+    this.isPopupVisible = !this.isPopupVisible;
     this.selectedCctv = null;  // 모달 열 때 선택된 CCTV 초기화
   }
 
@@ -243,7 +243,7 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
       const pickedObject = this.viewer.scene.pick(click.position);
       if (Cesium.defined(pickedObject) && pickedObject.id && pickedObject.id.cctvData) {
         this.selectedCctv = pickedObject.id.cctvData;
-        this.isModalVisible = true;
+        this.isPopupVisible = !this.isPopupVisible;
       }
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   }
@@ -259,12 +259,12 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     this.cctvEntities = {};
   }
 
-  closeModal(event: MouseEvent) {
+  closePopup(event: MouseEvent) {
     if (
-      (event.target as HTMLElement).classList.contains('modal') ||
+      (event.target as HTMLElement).classList.contains('popup') ||
       (event.target as HTMLElement).classList.contains('close-button')
     ) {
-      this.isModalVisible = false;
+      this.isPopupVisible = !this.isPopupVisible;
       this.selectedCctv = null;
     }
   }

@@ -30,7 +30,7 @@
   color: white;
 }
 
-.modal {
+.popup {
   display: none;
   position: fixed;
   top: 0;
@@ -41,13 +41,13 @@
   z-index: 1000;
 }
 
-.modal.show {
+.popup.show {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.modal-content {
+.popup-content {
   background-color: #323438;
   border-radius: 8px;
   width: 90%;
@@ -57,7 +57,7 @@
   color: white;
 }
 
-.modal-header {
+.popup-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -65,7 +65,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.modal-header h3 {
+.popup-header h3 {
   margin: 0;
   font-size: 1.25rem;
   color: white;
@@ -87,7 +87,7 @@
   opacity: 1;
 }
 
-.modal-body {
+.popup-body {
   padding: 20px;
 }
 

@@ -1,10 +1,10 @@
-<div class="modal" [class.show]="isModalVisible" (click)="closeModal($event)">
-  <div class="modal-content">
-    <div class="modal-header">
+<div class="popup" [class.show]="isPopupVisible" (click)="closePopup($event)">
+  <div class="popup-content">
+    <div class="popup-header">
       <h3>{{ selectedCctv?.location }} CCTV</h3>
-      <button class="close-button" (click)="closeModal($event)">&times;</button>
+      <button class="close-button" (click)="closePopup($event)">&times;</button>
     </div>
-    <div class="modal-body">
+    <div class="popup-body">
       <div class="cctv-list" *ngIf="!selectedCctv">
         <h4>CCTV 목록</h4>
         <div class="cctv-item" *ngFor="let cctv of cctvPoints" (click)="selectCctv(cctv)">

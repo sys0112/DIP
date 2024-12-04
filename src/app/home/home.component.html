@@ -42,9 +42,9 @@
   <!-- 메뉴 -->
   <div class="menu">
     <ul class="horizontal-list">
-      <li class="common-button-menu" (click)="popupCctvPoi.showStatsModal()"><a href="#map"><span
+      <li class="common-button-menu" (click)="popupCctvPoi.showStatsPopup()"><a href="#map"><span
             class="tooltip">CCTV</span></a></li>
-      <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsModal()"><a href="#map"><span
+      <li class="common-button-menu" (click)="popupEmergencyContacts.showStatsPopup()"><a href="#map"><span
             class="tooltip">비상연락망</span></a></li>
       <li *ngIf="showMenu==='calamityDept'" class="dept-button-menu" (click)="setMenu('Dam')"><a href="#map"><span
             class="tooltip">댐정보</span></a></li>
@@ -94,7 +94,7 @@
 
   <app-map-information></app-map-information>
   <app-dam-info-popup></app-dam-info-popup>
-  <app-map-information></app-map-information>
+  <app-dam-status-popup></app-dam-status-popup>
   <div class="wrapper">
     <!-- 기존 코드 -->
     <app-rainfall-forecast></app-rainfall-forecast>
