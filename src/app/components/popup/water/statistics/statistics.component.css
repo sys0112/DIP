@@ -46,7 +46,7 @@
 .box-body .stats-button-container:last-child button{
     margin-bottom: 0;
 }
-.box-body button:hover {
+.box-body button:hover,.box-body button:focus,.box-body button:active {
     background: #4156EB;
     transition: all .3s;
 }

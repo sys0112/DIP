@@ -11,17 +11,29 @@
       </div>
     </div>
   </div>
-  <div class="dropdown-container">
-    <label for="groupName">지역 선택 :</label>
-    <select
-      id="groupName"
-      [(ngModel)]="selectedGroup"
-      (change)="onGroupChange()"
-      class="form-select">
-      <option *ngFor="let groupName of damGroups" [value]="groupName.area">
-        {{groupName.area}}
-      </option>
-    </select>
+  <div class="dropdown-wrap">
+    <div class="dropdown-container">
+      <label for="groupName">지역 선택 :</label>
+      <select
+        id="groupName"
+        [(ngModel)]="selectedGroup"
+        (change)="onGroupChange()"
+        class="form-select">
+        <option *ngFor="let groupName of damGroups" [value]="groupName.area">
+          {{groupName.area}}
+        </option>
+      </select>
+    </div>
+    <div class="dropdown-container">
+      <label for="groupName">하천 수계 선택 :</label>
+      <select
+        id="groupName"
+        class="form-select">
+        <option>test1</option>
+        <option>test2</option>
+        <option>test3</option>
+      </select>
+    </div>
   </div>
 
 

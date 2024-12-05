@@ -109,4 +109,6 @@ export class HomeComponent implements AfterViewInit {
     this.showMenu = menu;
     this.globalEvtSvc.DeptNameEvt.emit(menu);
 }
+
+
 }

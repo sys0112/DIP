@@ -37,7 +37,9 @@
 .menu {position:absolute;z-index:999;right:15px;top:110px;}
 .horizontal-list {display: flex;gap: 10px;padding: 0;margin: 0;list-style: none;}
 .common-button-menu {padding: 10px 15px;background-color: #202229;color: #fff;border-radius: 50px; font-size: 13px;}
-.dept-button-menu {padding: 10px 15px;background-color: #4156EB;color: #fff;border-radius: 50px; font-size: 13px;}
+.common-button-menu:hover,.common-button-menu:focus,.common-button-menu:active{background-color: #4156EB; transition: all .3s;}
+.dept-button-menu {padding: 10px 15px;background-color: #202229;color: #fff;border-radius: 50px; font-size: 13px;}
+.dept-button-menu:hover,.dept-button-menu:focus,.dept-button-menu:active{background-color: #4156EB; transition: all .3s;}
 
 /* 서브메뉴 */
 .depth-second-wrap {position:absolute;left:69px;top:0;bottom:0;display:none;width:304px;height:100vh;background:#323438;color:#fff;}

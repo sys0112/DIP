@@ -217,7 +217,8 @@
     cursor: pointer;
     font-size: 24px;
     color: #fff;
-    margin-left: 10px;
+    font-weight: 500;
+    padding-bottom: 5px;
   }
 
   @media (max-width: 768px) {
