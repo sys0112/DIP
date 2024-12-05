@@ -81,7 +81,7 @@
 .zoom-wrap {position:absolute;right: 15px;bottom:64px;z-index:50;}
 .zoom-wrap > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
 .zoom-wrap a.on,.zoom-wrap a:hover {background:#30333e;}
-.zoom-wrap ul {border:1px solid #0d0e0f;margin:10px 0;border-radius:4px;}
+.zoom-wrap ul {margin:10px 0;border-radius:4px;}
 .zoom-wrap ul li a {display:block;width:40px;height:40px;border-radius:3px 3px 0 0;border-bottom:1px solid #2d303a;}
 .zoom-wrap ul li:last-child a {border-bottom:none;border-radius:0 0 3px 3px;}
 .zoom-wrap a.crr-location   {background:url("../images/init.svg") no-repeat center #202229; }

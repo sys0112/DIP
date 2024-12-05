@@ -1,22 +1,22 @@
 // 윈도우 리사이즈 이벤트 리스너
-window.addEventListener('resize', function () {
+// window.addEventListener('resize', function () {
 
-  if ($('#side-wrap-original').css('right') === '0px') {  // 차트데이터 활성화시
-    $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
-    $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
-    $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
-  }
-  else if ($('#side-wrap-wide').css('right') === '0px') {  // 차트상세 데이터 활성화시
-    $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
-    $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
-    $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
-  }
-  else {
-    $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16}, 100);
-    $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16}, 100);
-    $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16}, 100);
-  }
-});
+//   if ($('#side-wrap-original').css('right') === '0px') {  // 차트데이터 활성화시
+//     $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
+//     $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
+//     $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16 - $('#side-wrap-original').find('.statistics-wrap').width()}, 100);
+//   }
+//   else if ($('#side-wrap-wide').css('right') === '0px') {  // 차트상세 데이터 활성화시
+//     $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
+//     $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
+//     $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16 - $('#side-wrap-wide').find('.statistics-wrap').width()}, 100);
+//   }
+//   else {
+//     $('.quick-menu').animate({left: window.innerWidth - $('.quick-menu').width() - 16}, 100);
+//     $('.zoom-wrap').animate({left: window.innerWidth - $('.zoom-wrap').width() - 16}, 100);
+//     $('.altitude-angle').animate({left: window.innerWidth - $('.altitude-angle').width() - 16}, 100);
+//   }
+// });
 
 $(function () {
   $('a').click(function (e) {
