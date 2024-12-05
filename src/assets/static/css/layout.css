@@ -74,6 +74,10 @@
 .depth-second-wrap .depth-second li.lungs a span              {background-image:url("../images/icon_menu_lungs.png");background-repeat:no-repeat;background-position:center;}
 .depth-second-wrap .depth-second li.thermometer a span              {background-image:url("../images/icon_menu_thermometer.png");background-repeat:no-repeat;background-position:center;}
 
+.region-line {position:fixed; right:15px; bottom: 260px; z-index: 50000;}
+.region-line > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
+.region-line a.item         {background:url("../images/init.svg") no-repeat center #202229;}
+.region-line a.item.on,.region-line a.item:hover   {background:url("../images/init.svg") no-repeat center #30333e;}
 .zoom-wrap {position:absolute;left:calc((46px + 16px) * (-1));bottom:64px;z-index:50;}
 .zoom-wrap > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
 .zoom-wrap a.on,.zoom-wrap a:hover {background:#30333e;}
@@ -88,7 +92,7 @@
 .zoom-wrap a.plus.on,.zoom-wrap a.plus:hover           {background:url("../images/icon_plus.png") no-repeat center #30333e;}
 .zoom-wrap a.minus.on,.zoom-wrap a.minus:hover         {background:url("../images/icon_minus.png") no-repeat center #30333e;}
 .zoom-wrap a.compass.on,.zoom-wrap a.compass:hover     {background:url("../images/north.svg") no-repeat center #30333e;}
-.altitude-angle {position:absolute;left:calc((240px + 16px) * (-1));bottom:16px;display:flex;align-items:center;width:240px;height:40px;background:rgba(0,0,0,.8);z-index:50;}
+.altitude-angle {position:absolute;right:15px;bottom:16px;display:flex;align-items:center;width:240px;height:40px;background:rgba(0,0,0,.8);z-index:50;}
 .altitude-angle .item {display:flex;align-items:center;justify-content:space-between;width:50%;height:25px;color:#fff;padding:0 12px;}
 .altitude-angle .item:first-child {border-right:1px solid rgba(255,255,255,.4);}
 .altitude-angle .item label {font-size:12px;}
