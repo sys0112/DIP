@@ -78,7 +78,7 @@
 .region-line > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
 .region-line a.item         {background:url("../images/init.svg") no-repeat center #202229;}
 .region-line a.item.on,.region-line a.item:hover   {background:url("../images/init.svg") no-repeat center #30333e;}
-.zoom-wrap {position:absolute;left:calc((46px + 16px) * (-1));bottom:64px;z-index:50;}
+.zoom-wrap {position:absolute;right: 15px;bottom:64px;z-index:50;}
 .zoom-wrap > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
 .zoom-wrap a.on,.zoom-wrap a:hover {background:#30333e;}
 .zoom-wrap ul {border:1px solid #0d0e0f;margin:10px 0;border-radius:4px;}
@@ -90,6 +90,7 @@
 .zoom-wrap a.minus          {background:url("../images/icon_minus.png") no-repeat center #202229;}
 .zoom-wrap a.compass        {background:url("../images/north.svg") no-repeat center #202229;}
 .zoom-wrap a.crr-location.on,.zoom-wrap a.crr-location:hover   {background:url("../images/init.svg") no-repeat center #30333e;}
+.region-line  a.item.on,.region-line a.item:hover   {background:url("../images/map_line.svg") no-repeat center #30333e;}
 .zoom-wrap a.plus.on,.zoom-wrap a.plus:hover           {background:url("../images/icon_plus.png") no-repeat center #30333e;}
 .zoom-wrap a.minus.on,.zoom-wrap a.minus:hover         {background:url("../images/icon_minus.png") no-repeat center #30333e;}
 .zoom-wrap a.compass.on,.zoom-wrap a.compass:hover     {background:url("../images/north.svg") no-repeat center #30333e;}
