@@ -58,6 +58,7 @@ import { ModalEditEmergencyContactsComponent } from './components/popup/common/e
 
 import { DamDataService } from './components/popup/disaster/services/dam-data.service';
 import { MapSelectComponent } from './main/quick-menu/map-select/map-select.component';
+import { MapLayerControlComponent } from './map-layer-control/map-layer-control.component';
 
 // TranslateLoader 초기화 함수
 export function HttpLoaderFactory(http: HttpClient) {
@@ -106,7 +107,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     PopupFloodChartComponent,
     PopUpWaterResourceMapComponent,
     ModalEditEmergencyContactsComponent,
-    MapSelectComponent
+    MapSelectComponent,
+    MapLayerControlComponent
   ],
   imports: [
     BrowserModule,
