@@ -53,17 +53,30 @@
     </div>
 
     
-    <div class="dropdown-container">
-      <label for="groupName">지역 선택:</label>
-      <select
-        id="groupName"
-        [(ngModel)]="selectedGroup"
-        (change)="onGroupChange()"
-        class="form-select">
-        <option *ngFor="let groupName of damGroups" [value]="groupName.area">
-          {{groupName.area}}
-        </option>
-      </select>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+      <!-- 지역 선택 메뉴 -->
+      <div class="dropdown-container">
+        <label for="groupName1">지역 선택:</label>
+        <select
+          id="groupName1"
+          [(ngModel)]="selectedGroup"
+          (change)="onGroupChange()"
+          class="form-select">
+          <option *ngFor="let groupName of damGroups" [value]="groupName.area">
+            {{ groupName.area }}
+          </option>
+        </select>
+      </div>
+    
+      <!-- 댐 메뉴 -->
+      <div class="dropdown-container" style="text-align: right;">
+        <label for="groupName2">댐:</label>
+        <select id="groupName" [(ngModel)]="selectedGroup" (change)="onGroupDamChange()">
+          <option *ngFor="let group of damGr" [value]="group.facilityName">
+            {{ group.facilityName }}
+          </option>
+        </select>
+      </div>
     </div>
 
   </div>
