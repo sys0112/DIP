@@ -172,6 +172,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.damLevels.forEach(dam => {
       if (dam.groupName === this.selectedGroup) {
         dam.showObj = true;
+      } else if(this.selectedGroup === ''){
+        dam.showObj = true;
       } else {
         dam.showObj = false;
       }

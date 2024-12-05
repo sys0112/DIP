@@ -19,6 +19,7 @@
         [(ngModel)]="selectedGroup"
         (change)="onGroupChange()"
         class="form-select">
+        <option value="">전체</option>
         <option *ngFor="let groupName of damGroups" [value]="groupName.area">
           {{groupName.area}}
         </option>
