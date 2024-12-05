@@ -93,7 +93,6 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   }
 
   onRiverSystemGroupChange() {
-    console.log("수계 선택 : " + this.selectedGroup);
     this.damLevels.forEach(dam => {
       if (dam.riverSystem === this.selectedGroup) {
         dam.showObj = true;
