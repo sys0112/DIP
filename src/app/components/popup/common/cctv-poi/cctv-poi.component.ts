@@ -150,7 +150,7 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
       if(evt == 'popupCctvPoi') {
-        this.isPopupVisible = true;
+        this.isPopupVisible = !this.isPopupVisible;
       }
       else {
         this.isPopupVisible = false;

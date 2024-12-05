@@ -68,7 +68,7 @@ export class PopupEmergencyContactsComponent implements OnInit{
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
       if(evt == 'popupEmergencyContacts') {
-        this.isPopupVisible = true;
+        this.isPopupVisible = !this.isPopupVisible;
       }
       else {
         this.isPopupVisible = false;
