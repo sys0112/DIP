@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
 import { CctvComponentData } from '../interface/cctv.interface';
 import { GlobalEvtService } from '../global-evt.service';
 import { DamDataService, DamLevel } from '../components/popup/disaster/services/dam-data.service'
+import { environment } from '../../environments/environment';
 
 declare const Cesium: any;
 declare const $:any;
@@ -31,7 +32,9 @@ export class HomeComponent implements AfterViewInit {
               public globalEvtSvc: GlobalEvtService,
               private cdr: ChangeDetectorRef,  // ChangeDetectorRef 추가
               private damDataService: DamDataService
-              ) { }
+              ) {
+    this.vworld_key = environment.vworldAPIKey;
+  }
 
 
   title = 'Urban and City Flood AI Simulation Anti Disaster System';
@@ -59,18 +62,18 @@ export class HomeComponent implements AfterViewInit {
     setTimeout(() => {
       this.viewer = this.cesiumService.initViewer();
       this.viewer.scene.screenSpaceCameraController.minimumZoomDistance = 500;
-      this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
-      this.cesiumBackgroundService.loadArea2(this.viewer);
+      // this.viewer.scene.screenSpaceCameraController.maximumZoomDistance = 200000;
+      // this.cesiumBackgroundService.loadArea2(this.viewer);
 
-      this.viewer.camera.moveEnd.addEventListener(() => {
-        this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
-        this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
-        if (this.cameraHeight > 50000) {
-          this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);
-        } else {
-          this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.MIDDLE);
-        }
-      });
+      // this.viewer.camera.moveEnd.addEventListener(() => {
+      //   this.cameraHeight = this.viewer.camera.positionCartographic.height.toFixed(0);
+      //   this.cameraAngle = Math.abs(Cesium.Math.toDegrees(this.viewer.camera.pitch)).toFixed(1);
+      //   if (this.cameraHeight > 50000) {
+      //     this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.HIGH);
+      //   } else {
+      //     this.cesiumBackgroundService.showArea(this.viewer, AreaViewerLevel.MIDDLE);
+      //   }
+      // });
 
       this.buildingTile = this.cesiumTileService.load3DBuildingTile(this.viewer);
       $('.cesium-viewer-bottom').hide();
@@ -84,13 +87,14 @@ export class HomeComponent implements AfterViewInit {
   /** cctv 컴포넌트 활성화 유무 **/
   cctvComponentActive: boolean | undefined = false;
   cctvComponentData: CctvComponentData | undefined;
+  vworld_key: string;
 
   onClickChartDetail($event: { chartType: string, chartData: any, chartDataType: string }) {}
 
   onSubViewer($event: {subViewerState: any}) {
     if($event.subViewerState == 'open') {
       this.cesiumComponent?.openSubViewer();
-      this.subViewer = this.cesiumService.initSubViewer();
+      // this.subViewer = this.cesiumService.initSubViewer();
     }
     else {
       this.subViewer = null;

@@ -61,7 +61,7 @@ export class CesiumService {
     }
     this.viewer = new Cesium.Viewer('cesium-container', options);
 
-    this.cesiumCameraService.setDefaultZoomAmount(this.viewer, 30000);
+    // this.cesiumCameraService.setDefaultZoomAmount(this.viewer, 30000);
     this.cesiumCameraService.setDefaultFlyTo(this.viewer);
 
     // this.viewer.scene.globe.material = Cesium.createElevationBandMaterial({
@@ -96,46 +96,46 @@ export class CesiumService {
   /** 참조 소스
    * https://sandcastle.cesium.com/?src=Multiple%20Synced%20Views.html&label=All
    * **/
-  initSubViewer() {
-
-    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NjgxYmRmZi03NDAyLTRmODctYTNmNy1jYTdkYjA3Y2EzYjkiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4NzV9.BFP3I0LaY_plMhIMisnmNtNo3QNc5XRTJnyFYHPB33c';
-    let options = {
-      // terrainProvider: Cesium.createWorldTerrain(), //지형정보
-      baseLayerPicker: false,
-      geocoder: false,
-      infoBox: false,
-      scene3DOnly: true,
-      timeline: false,
-      animation: false,
-      navigationHelpButton : false,
-      homeButton: false,
-      fullscreenButton: false,
-      contextOptions: {
-        webgl: {
-          preserveDrawingBuffer: true
-        }
-      }
-    }
-    this.subViewer = new Cesium.Viewer('cesium-container-sub', options);
-
-    // Since the 2D view follows the 3D view, we disable any
-    // camera movement on the 2D view
-    this.subViewer.scene.screenSpaceCameraController.enableRotate = false;
-    this.subViewer.scene.screenSpaceCameraController.enableTranslate = false;
-    this.subViewer.scene.screenSpaceCameraController.enableZoom = false;
-    this.subViewer.scene.screenSpaceCameraController.enableTilt = false;
-    this.subViewer.scene.screenSpaceCameraController.enableLook = false;
-
-    // Apply our sync function every time the 3D camera view changes
-    this.cameraEventListenerBySubViewerCamera = this.viewer.camera.changed.addEventListener( () => {
-      this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
-    });
-
-    this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
-    this.viewer.camera.percentageChanged = 0.01;
-
-    return this.subViewer;
-  }
+  // initSubViewer() {
+  //
+  //   Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NjgxYmRmZi03NDAyLTRmODctYTNmNy1jYTdkYjA3Y2EzYjkiLCJpZCI6MTIxMTM0LCJpYXQiOjE2NzM1MDc4NzV9.BFP3I0LaY_plMhIMisnmNtNo3QNc5XRTJnyFYHPB33c';
+  //   let options = {
+  //     // terrainProvider: Cesium.createWorldTerrain(), //지형정보
+  //     baseLayerPicker: false,
+  //     geocoder: false,
+  //     infoBox: false,
+  //     scene3DOnly: true,
+  //     timeline: false,
+  //     animation: false,
+  //     navigationHelpButton : false,
+  //     homeButton: false,
+  //     fullscreenButton: false,
+  //     contextOptions: {
+  //       webgl: {
+  //         preserveDrawingBuffer: true
+  //       }
+  //     }
+  //   }
+  //   this.subViewer = new Cesium.Viewer('cesium-container-sub', options);
+  //
+  //   // Since the 2D view follows the 3D view, we disable any
+  //   // camera movement on the 2D view
+  //   this.subViewer.scene.screenSpaceCameraController.enableRotate = false;
+  //   this.subViewer.scene.screenSpaceCameraController.enableTranslate = false;
+  //   this.subViewer.scene.screenSpaceCameraController.enableZoom = false;
+  //   this.subViewer.scene.screenSpaceCameraController.enableTilt = false;
+  //   this.subViewer.scene.screenSpaceCameraController.enableLook = false;
+  //
+  //   // Apply our sync function every time the 3D camera view changes
+  //   this.cameraEventListenerBySubViewerCamera = this.viewer.camera.changed.addEventListener( () => {
+  //     this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
+  //   });
+  //
+  //   this.cesiumCameraService.lookAtViewer(this.viewer, this.subViewer);
+  //   this.viewer.camera.percentageChanged = 0.01;
+  //
+  //   return this.subViewer;
+  // }
 
   destroySubViewer() {
     this.cameraEventListenerBySubViewerCamera();
