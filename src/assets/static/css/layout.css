@@ -74,7 +74,7 @@
 .depth-second-wrap .depth-second li.lungs a span              {background-image:url("../images/icon_menu_lungs.png");background-repeat:no-repeat;background-position:center;}
 .depth-second-wrap .depth-second li.thermometer a span              {background-image:url("../images/icon_menu_thermometer.png");background-repeat:no-repeat;background-position:center;}
 
-.region-line {position:fixed; right:15px; bottom: 260px; z-index: 50000;}
+.region-line {position:fixed; right:15px; bottom: 260px; z-index: 50;}
 .region-line > a {display:block;width:42px;height:42px;border-radius:4px;border:1px solid #0d0e0f;}
 .region-line a.item         {background:url("../images/init.svg") no-repeat center #202229;}
 .region-line a.item.on,.region-line a.item:hover   {background:url("../images/init.svg") no-repeat center #30333e;}
