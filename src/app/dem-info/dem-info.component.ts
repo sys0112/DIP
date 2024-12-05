@@ -16,6 +16,7 @@ interface DamLevel {
   status?: string;
   orderCode?: number; // 상태 순서
   groupName?: string; // 지역 이름
+  riverSystem?: string; // 수계 이름
   showObj?: boolean; // 표시 여부
 }
 declare var Cesium: any;
@@ -89,6 +90,17 @@ export class DamInfoComponent implements OnInit, OnDestroy {
 
   togglePanel() {
     this.isPanelCollapsed = !this.isPanelCollapsed;
+  }
+
+  onRiverSystemGroupChange() {
+    console.log("수계 선택 : " + this.selectedGroup);
+    this.damLevels.forEach(dam => {
+      if (dam.riverSystem === this.selectedGroup) {
+        dam.showObj = true;
+      } else {
+        dam.showObj = false;
+      }
+    });    
   }
 
   onDamLevelsChange() {

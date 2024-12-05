@@ -52,11 +52,11 @@
       </div>
     </div>
 
-    
+
     <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-      <!-- 지역 선택 메뉴 -->
+      <!-- 행정지역 선택 메뉴 -->
       <div class="dropdown-container">
-        <label for="groupName1">지역 선택:</label>
+        <label for="groupName1">행정지역 :</label>
         <select
           id="groupName1"
           [(ngModel)]="selectedGroup"
@@ -67,6 +67,16 @@
           </option>
         </select>
       </div>
+
+      <!-- 수계 메뉴 -->
+      <div class="dropdown-container2" style="text-align: right;">
+        <label for="groupName2">수계:</label> 
+        <select id="groupName" [(ngModel)]="selectedGroup" (change)="onRiverSystemGroupChange()">
+          <option *ngFor="let group of riverSystemGroups" [value]="group.riverCode">
+            {{ group.area }}
+          </option>
+        </select>
+      </div>      
     
       <!-- 댐 메뉴 -->
       <div class="dropdown-container" style="text-align: right;">
