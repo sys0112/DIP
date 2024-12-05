@@ -7,7 +7,7 @@
     height: 100%;
     z-index: 10000;
     color: black;
-    background: rgb(32, 34, 41, 0.9);
+    background: rgb(73, 73, 73, 0.9);
   }
 
   .modal.show {
@@ -100,7 +100,8 @@
 
   .contact-card.primary {
     background-color: #3C3D42;
-    border: 2px solid #4a90e2;
+    border: 1px solid rgb(65, 86, 235);
+    background:rgba(65, 86, 235, 0.2);;
     height: 100%;
   }
 
