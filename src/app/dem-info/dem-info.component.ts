@@ -220,8 +220,8 @@ export class DamInfoComponent implements OnInit, OnDestroy {
             }
             this.updateDamLabel(dam);
             this.updateDamPointColor(dam); // 지도상의 포인트 색상도 업데이트
-            this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
             this.damLevels.sort((a, b) => b.currentLevel - a.currentLevel); // 수위 순서대로 정렬
+            this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
           }
         },
         error: (error) => {

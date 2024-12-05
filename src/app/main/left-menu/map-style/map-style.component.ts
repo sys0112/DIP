@@ -9601,9 +9601,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       stage: "정상",
       currentLevel: 0,
       warningLevels: {
-        attention: 4.50,
-        caution: 5.00,
-        serious: 6.00
+        attention: 15.00,
+        caution: 16.00,
+        serious: 17.00
       },
       latitude: 36.980458,
       longitude: 128.34527,
@@ -9649,9 +9649,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       stage: "정상",
       currentLevel: 0,
       warningLevels: {
-        attention: 4.50,
-        caution: 5.00,
-        serious: 6.00
+        attention: 140.00,
+        caution: 140.50,
+        serious: 150.00
       },
       latitude: 37.002769,
       longitude: 128.18007,
@@ -10193,9 +10193,9 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       stage: "정상",
       currentLevel: 0,
       warningLevels: {
-        attention: 4.00,
-        caution: 4.50,
-        serious: 5.50
+        attention: 11.00,
+        caution: 11.50,
+        serious: 12.00
       },
       latitude: 36.933645,
       longitude: 128.31903,
