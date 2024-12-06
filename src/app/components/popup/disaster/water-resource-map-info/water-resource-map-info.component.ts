@@ -61,12 +61,15 @@ export class PopUpWaterResourceMapComponent implements OnDestroy, OnInit {
   isPopupVisible: boolean = false;
 
   async toggleRiver(riverValue: string) {
+    // 현재 상태를 반전
     this.selectedRivers[riverValue] = !this.selectedRivers[riverValue];
 
     if (this.selectedRivers[riverValue]) {
+      // 선택된 경우 하천 데이터 로드
       const river = this.riverTypes.find(r => r.value === riverValue);
       await this.loadRiver(river);
     } else {
+      // 선택 해제된 경우 하천 데이터 제거
       this.removeRiver(riverValue);
     }
   }
@@ -81,7 +84,7 @@ export class PopUpWaterResourceMapComponent implements OnDestroy, OnInit {
       });
       this.dataSources[river.value] = dataSource;
       this.viewer.dataSources.add(dataSource);
-      this.viewer.flyTo(dataSource);
+      // this.viewer.flyTo(dataSource);
     } catch (error) {
       console.error(`Error loading ${river.name}:`, error);
     }
