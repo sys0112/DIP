@@ -93,6 +93,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   }
 
   onRiverSystemGroupChange() {
+    console.log("sel2 : " + this.selectedGroup);
     this.damLevels.forEach(dam => {
       if (dam.riverSystem === this.selectedGroup) {
         dam.showObj = true;
@@ -269,7 +270,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
             this.updateDamLabel(dam);
             this.updateDamPointColor(dam); // 지도상의 포인트 색상도 업데이트
             this.damLevels.sort((a, b) => b.currentLevel - a.currentLevel); // 수위 순서대로 정렬
-            this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
+            // this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
           }
         },
         error: (error) => {
@@ -277,7 +278,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
         }
       });
     });
-    this.damLevels.sort((a, b) => b.orderCode - a.orderCode);
+    // this.damLevels.sort((a, b) => b.orderCode - a.orderCode);
   }
 
 // 지도상의 포인트 색상 업데이트 함수 추가

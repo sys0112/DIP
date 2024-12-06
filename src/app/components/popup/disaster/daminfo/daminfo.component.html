@@ -3,10 +3,12 @@
     <h3>하천 수위 정보</h3>
     <div class="panel-controls">
       <div class="control-group">
-          <label>댐 선택 :</label>
-          <select>
-            <option>댐 선택</option>
-          </select>
+        <label for="groupName2">댐:</label>
+        <select id="groupName" [(ngModel)]="selectedGroup" (change)="onGroupDamChange()">
+          <option *ngFor="let group of damGr" [value]="group.facilityName">
+            {{ group.facilityName }}
+          </option>
+        </select>
           <button class="close-button" (click)="closeModal($event)">&times;</button>
       </div>
     </div>
@@ -26,14 +28,12 @@
       </select>
     </div>
     <div class="dropdown-container">
-      <label for="groupName">하천 수계 선택 :</label>
-      <select
-        id="groupName"
-        class="form-select">
-        <option>test1</option>
-        <option>test2</option>
-        <option>test3</option>
-      </select>
+      <label for="groupName2">수계:</label> 
+        <select id="groupName" [(ngModel)]="selectedGroup" (change)="onRiverSystemGroupChange()">
+          <option *ngFor="let group of riverSystemGroups" [value]="group.riverCode">
+            {{ group.area }}
+          </option>
+        </select>
     </div>
   </div>
 

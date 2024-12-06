@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, Injectable, OnInit, OnDestroy } from '@angular/core';
 import { GlobalEvtService } from 'src/app/global-evt.service';
-import { DamDataService, DamLevel } from '../services/dam-data.service';
+import { DamDataService, DamLevel} from '../services/dam-data.service';
 
 export interface WaterLevelData {
   wlobscd: string;    // 관측소 코드
@@ -43,6 +43,17 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     { area: "진천군" },
     { area: "청주시" },
     { area: "충주시" }
+  ];
+  damGr = [
+    { facilityName: "청주시(대청댐)" },
+    { facilityName: "진안군(용담댐)" },
+    { facilityName: "충주시(충주댐)" },
+    { facilityName: "괴산군(괴산댐)" },
+  ];
+  
+  riverSystemGroups = [
+    { area: "한강", riverCode: "H" },
+    { area: "금강", riverCode: "K" }
   ];
 
   selectedGroup: string = '';
@@ -175,6 +186,42 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       } else if(this.selectedGroup === ''){
         dam.showObj = true;
       } else {
+        dam.showObj = false;
+      }
+    });
+  }
+
+  onRiverSystemGroupChange() {
+    console.log("sel : " + this.selectedGroup);
+    this.damLevels.forEach(dam => {
+      if (dam.riverSystem === this.selectedGroup) {
+        dam.showObj = true;
+      } else {
+        dam.showObj = false;
+      }
+    });    
+  }
+
+  onGroupDamChange() {
+    this.damLevels.forEach(dam => {
+      if (this.selectedGroup === "진안군(용담댐)") {
+        // 진안군(용담댐)을 선택한 경우: 진안군, 옥천군, 영동군 포함 항목 표시
+        dam.showObj = 
+          dam.facilityName.includes("진안군") ||
+          dam.facilityName.includes("옥천군") ||
+          dam.facilityName.includes("영동군");
+      } else if (this.selectedGroup === "청주시(대청댐)") {
+        // 청주시(대청댐)을 선택한 경우: 증평군, 진천군, 음성군, 청주시 포함 항목 표시
+        dam.showObj = 
+          dam.facilityName.includes("증평군") ||
+          dam.facilityName.includes("진천군") ||
+          dam.facilityName.includes("음성군") ||
+          dam.facilityName.includes("청주시");
+      } else if (this.selectedGroup && dam.facilityName.includes(this.selectedGroup.split("(")[0])) {
+        // 기본 필터링: 선택된 지역명(괄호 앞 부분)과 일치하는 항목 표시
+        dam.showObj = true;
+      } else {
+        // 조건에 맞지 않는 항목은 숨김
         dam.showObj = false;
       }
     });
