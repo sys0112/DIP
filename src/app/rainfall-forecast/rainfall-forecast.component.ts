@@ -1,6 +1,6 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { NotificationService } from '../notification-modal/notification.service';
-import { GlobalEvtService } from '../global-evt.service';
+import { analyzeFlood, GlobalEvtService } from '../global-evt.service';
 
 interface RainfallData {
   time: string;
@@ -74,8 +74,43 @@ export class RainfallForecastComponent implements OnInit {
       this.isPopupVisible = (evt == 'waterDept');
     })
     this.updateRainfallData();
+
+    setInterval(() => this.checkRainfallDurationValue(), 3000);
     // 1분마다 데이터 업데이트
     // setInterval(() => this.updateRainfallData(), 60000);
+  }
+
+  private checkRainfallDurationValue() {
+    if( analyzeFlood.rainDuration !== 0 && analyzeFlood.rainFall !== 0 ) {
+
+      interface Thresholds {
+        [key: number]: number;
+      }
+
+      // const advisoryThresholds: Thresholds = { 30: 20, 60: 50, 90: 70, 120: 100 }; // 호우 주의보 기준 (mm)
+      const advisoryThresholds: Thresholds  = { 30: 50, 60: 100, 90: 150, 120: 200 }; // 호우 경보 기준 (mm)
+      const warningThresholds: Thresholds   = { 30: 50, 60: 100, 90: 150, 120: 200 }; // 호우 경보 기준 (mm)
+
+  //    const totalRainfall = al.wl + amount;
+      let totalRainfall = analyzeFlood.rainFall;
+      let duration      = analyzeFlood.rainDuration;
+
+      if (advisoryThresholds[duration] !== undefined) {
+        if (totalRainfall >= warningThresholds[duration]) {
+          this.setDemoValues();
+          // return `[경보] XX 지역에 ${duration}분 동안 강우량 ${totalRainfall}mm로 호우 경보가 발효되었습니다.`;
+        } else if (totalRainfall >= advisoryThresholds[duration]) {
+          this.setDemoValues();
+          // return `[주의보] XX 지역에 ${duration}분 동안 강우량 ${totalRainfall}mm로 호우 주의보가 발효되었습니다.`;
+        } else {
+          // console.log('nothing ~');
+        }
+      }
+    }
+
+    analyzeFlood.rainDuration = 0;
+    analyzeFlood.rainFall     = 0;
+
   }
 
   private getStatus(amount: number): { status: string; color: string } {
@@ -134,5 +169,7 @@ export class RainfallForecastComponent implements OnInit {
 
   openModal() {
     this.notificationService.noti.emit("");
+    this.showAlert = false;
+
   }
 }

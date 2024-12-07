@@ -1,4 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
+import { duration } from 'moment';
 
 @Injectable({
   providedIn: 'root'
@@ -13,3 +14,11 @@ export class GlobalEvtService {
   @Output()
   DeptNameEvt = new EventEmitter<string>();
 }
+
+export let analyzeFlood = {
+  rainDuration  : 0,
+  rainFall      : 0 
+};
+
+
+

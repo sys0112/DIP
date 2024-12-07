@@ -2,7 +2,7 @@ import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { AreaViewerLevel, CesiumBackgroundService } from "../../../../cesium/service/cesium-background.service";
 import { CesiumTileService } from "../../../../cesium/service/cesium-tile.service";
 import { environment } from '../../../../../environments/environment';
-import { GlobalEvtService } from '../../../../global-evt.service';
+import { GlobalEvtService, analyzeFlood } from '../../../../global-evt.service';
 
 declare const $: any;
 declare const Cesium: any;
@@ -27,6 +27,8 @@ interface RegionBounds {
         north: number;
     }
 }
+
+
 
 const REGION_BOUNDS: RegionBounds = {
     'cheongju_seowon': {
@@ -135,6 +137,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     @Input() viewer: any;
     isPopupVisible: boolean = false;
 
+
     durations = [30, 60, 90, 120];
     rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
     selectedLocation: string = '';
@@ -148,6 +151,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     constructor(
         public globalEvtSvc: GlobalEvtService) {
     }
+
+
 
     locations: Location[] = [
         { name: '옥천군', value: 'okcheon', type: 'wms' },
@@ -9510,7 +9515,6 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     ];
 
     ngOnInit() {
-        console.log("urbanflood init : " + this.globalEvtSvc);
         this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
             this.isPopupVisible = (evt == 'waterDept');
         })
@@ -9649,6 +9653,10 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
         }];
 
         this.activeLayer = layerName;
+
+        analyzeFlood.rainDuration   = this.selectedDuration;
+        analyzeFlood.rainFall       = this.selectedRainfall;
+        // console.log(analyzeFlood.rainDuration+ " " + analyzeFlood.rainFall);
     }
 
     onLayerChange() {
