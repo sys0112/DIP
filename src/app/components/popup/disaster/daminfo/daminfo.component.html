@@ -2,13 +2,8 @@
   <div class="panel-header">
     <h3>하천 수위 정보</h3>
       <div class="control-group">
-<<<<<<< HEAD
         <label for="groupName" class="label-right">댐 선택:</label>
-        <select id="groupName" [(ngModel)]="selectedGroup" (change)="onGroupDamChange()">
-=======
-        <label for="groupName" style="float: right; margin-right: 20px;">댐:</label>
         <select id="groupName" [(ngModel)]="selectedGroupDam" (change)="onGroupDamChange()">
->>>>>>> de468c979352ad3de2cdeb66a321de4607625323
           <option value="" disabled selected hidden>댐 선택</option> <!-- 초기 렌더링에만 표시 -->
           <option *ngFor="let group of damGr" [value]="group.facilityName">
             {{ group.facilityName }}
@@ -25,21 +20,15 @@
         [(ngModel)]="selectedGroup"
         (change)="onGroupChange()"
         class="form-select">
-        <option value="" disabled selected hidden>전체</option>
+        <option value="">전체</option>
         <option *ngFor="let groupName of damGroups" [value]="groupName.area">
           {{groupName.area}}
         </option>
       </select>
     </div>
-<<<<<<< HEAD
     <div class="dropdown-container">
       <label for="groupName2">하천 수계 선택:</label>
-      <select id="groupName2" [(ngModel)]="selectedGroup" (change)="onRiverSystemGroupChange()" class="form-select">
-=======
-    <div class="dropdown-container" style="display: flex; justify-content: flex-end; align-items: center;">
-      <label for="groupName" style="margin-right: 10px;">수계:</label>
-      <select id="groupName" [(ngModel)]="selectedGroupRiver" (change)="onRiverSystemGroupChange()">
->>>>>>> de468c979352ad3de2cdeb66a321de4607625323
+      <select id="groupName2" [(ngModel)]="selectedGroupRiver" (change)="onRiverSystemGroupChange()" class="form-select">
         <option value="" disabled selected hidden>수계 선택</option> <!-- 초기 렌더링에만 표시 -->
         <option *ngFor="let group of riverSystemGroups" [value]="group.riverCode">
           {{ group.area }}
