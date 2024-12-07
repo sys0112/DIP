@@ -9510,6 +9510,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     ];
 
     ngOnInit() {
+        console.log("urbanflood init : " + this.globalEvtSvc);
         this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
             this.isPopupVisible = (evt == 'waterDept');
         })
