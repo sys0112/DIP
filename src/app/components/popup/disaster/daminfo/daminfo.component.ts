@@ -57,6 +57,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   ];
 
   selectedGroup: string = '';
+  selectedGroupDam: string = '';
+  selectedGroupRiver: string = '';
   isPanelCollapsed = false;
   selectedDam: DamLevel | null = null;
   private updateInterval: any;
@@ -192,9 +194,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   }
 
   onRiverSystemGroupChange() {
-    console.log("sel : " + this.selectedGroup);
+    // console.log("sel : " + this.selectedGroup);
     this.damLevels.forEach(dam => {
-      if (dam.riverSystem === this.selectedGroup) {
+      if (dam.riverSystem === this.selectedGroupRiver) {
         dam.showObj = true;
       } else {
         dam.showObj = false;
@@ -204,20 +206,20 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   onGroupDamChange() {
     this.damLevels.forEach(dam => {
-      if (this.selectedGroup === "진안군(용담댐)") {
+      if (this.selectedGroupDam === "진안군(용담댐)") {
         // 진안군(용담댐)을 선택한 경우: 진안군, 옥천군, 영동군 포함 항목 표시
         dam.showObj = 
           dam.facilityName.includes("진안군") ||
           dam.facilityName.includes("옥천군") ||
           dam.facilityName.includes("영동군");
-      } else if (this.selectedGroup === "청주시(대청댐)") {
+      } else if (this.selectedGroupDam === "청주시(대청댐)") {
         // 청주시(대청댐)을 선택한 경우: 증평군, 진천군, 음성군, 청주시 포함 항목 표시
         dam.showObj = 
           dam.facilityName.includes("증평군") ||
           dam.facilityName.includes("진천군") ||
           dam.facilityName.includes("음성군") ||
           dam.facilityName.includes("청주시");
-      } else if (this.selectedGroup && dam.facilityName.includes(this.selectedGroup.split("(")[0])) {
+      } else if (this.selectedGroupDam && dam.facilityName.includes(this.selectedGroupDam.split("(")[0])) {
         // 기본 필터링: 선택된 지역명(괄호 앞 부분)과 일치하는 항목 표시
         dam.showObj = true;
       } else {
