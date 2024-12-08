@@ -43,13 +43,15 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     { area: "진안군" },
     { area: "진천군" },
     { area: "청주시" },
-    { area: "충주시" }
+    { area: "충주시" },
+    { area: "세종시" },
   ];
   damGr = [
     { facilityName: "청주시(대청댐)" },
     { facilityName: "진안군(용담댐)" },
     { facilityName: "충주시(충주댐)" },
     { facilityName: "괴산군(괴산댐)" },
+    { facilityName: "세종시(세종댐)" },
   ];
 
   riverSystemGroups = [
