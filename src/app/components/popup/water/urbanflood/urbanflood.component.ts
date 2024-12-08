@@ -113,10 +113,15 @@ const REGION_BOUNDS: RegionBounds = {
     }
 };
 
-interface Location {
-    name: string;
-    value: string;
-    type: 'geojson' | 'wms';  // 위치 타입 구분
+// location.interface.ts
+export interface Location {
+  name: string;
+  value: string;
+  type: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
 }
 
 interface FloodLayer {
@@ -154,23 +159,89 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
         public globalEvtSvc: GlobalEvtService) {
     }
 
-
-
-    locations: Location[] = [
-        { name: '옥천군', value: 'okcheon', type: 'wms' },
-        { name: '청주시 서원구', value: 'cheongju_seowon', type: 'wms' },
-        { name: '괴산군', value: 'goesan', type: 'wms' },
-        { name: '단양군', value: 'danyang', type: 'wms' },
-        { name: '보은군', value: 'boeun', type: 'wms' },
-        { name: '영동군', value: 'yeongdong', type: 'wms' },
-        { name: '음성군', value: 'eumseong', type: 'wms' },
-        { name: '제천시', value: 'jecheon', type: 'wms' },
-        { name: '증평군', value: 'jeungpyeong', type: 'wms' },
-        { name: '청주시 상당구', value: 'cheongju_sangdang', type: 'wms' },
-        { name: '청주시 청원구', value: 'cheongju_cheongwon', type: 'wms' },
-        { name: '청주시 흥덕구', value: 'cheongju_heungdeok', type: 'wms' },
-        { name: '충주시', value: 'chungju', type: 'wms' }
-    ];
+  locations: Location[] = [
+    {
+      name: '옥천군',
+      value: 'okcheon',
+      type: 'wms',
+      coordinates: {
+        lat: 36.30355,
+        lng: 127.5736333
+      }
+    },
+    {
+      name: '괴산군',
+      value: 'goesan',
+      type: 'wms',
+      coordinates: {
+        lat: 36.81243056,
+        lng: 127.7888306
+      }
+    },
+    {
+      name: '단양군',
+      value: 'danyang',
+      type: 'wms',
+      coordinates: {
+        lat: 36.98178056,
+        lng: 128.3678417
+      }
+    },
+    {
+      name: '보은군',
+      value: 'boeun',
+      type: 'wms',
+      coordinates: {
+        lat: 36.48653333,
+        lng: 127.7316083
+      }
+    },
+    {
+      name: '영동군',
+      value: 'yeongdong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.17205833,
+        lng: 127.7856111
+      }
+    },
+    {
+      name: '음성군',
+      value: 'eumseong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.93740556,
+        lng: 127.6926222
+      }
+    },
+    {
+      name: '제천시',
+      value: 'jecheon',
+      type: 'wms',
+      coordinates: {
+        lat: 37.12976944,
+        lng: 128.1931528
+      }
+    },
+    {
+      name: '증평군',
+      value: 'jeungpyeong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.78218056,
+        lng: 127.5832889
+      }
+    },
+    {
+      name: '충주시',
+      value: 'chungju',
+      type: 'wms',
+      coordinates: {
+        lat: 36.98818056,
+        lng: 127.9281444
+      }
+    }
+  ];
     availableLayers: FloodLayer[] = [
         {
             "layer_name": "flood_sim_okcheon_60_120_max",
@@ -9539,83 +9610,79 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
             this.wmsLayers = [];
         }
     }
+  onLocationChange() {
+    // 기존 WMS 레이어 제거
+    this.removeWmsLayer();
+    this.activeLayer = null;
 
-    onLocationChange() {
-        // 기존 레이어들 제거
-        this.removeWmsLayer();
-        this.activeLayer = null;
+    // 기존 모든 DataSource 제거 (POI 포함)
+    this.viewer.dataSources.removeAll();
+    this.currentDataSource = null;
 
-        if (this.currentDataSource) {
-            this.viewer.dataSources.remove(this.currentDataSource);
+    if (!this.selectedLocation) return;
+
+    // 선택된 위치 정보 찾기
+    const selectedLoc = this.locations.find(loc => loc.value === this.selectedLocation);
+    if (!selectedLoc) return;
+
+    // 새로운 POI 마커 추가
+    if (selectedLoc.coordinates) {
+      this.currentDataSource = new Cesium.CustomDataSource('poi');
+
+      const poiEntity = new Cesium.Entity({
+        position: Cesium.Cartesian3.fromDegrees(
+          selectedLoc.coordinates.lng,
+          selectedLoc.coordinates.lat
+        ),
+        billboard: {
+          image: 'assets/images/marker.png',
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+          scale: 0.5
+        },
+        label: {
+          text: selectedLoc.name,
+          font: '14px sans-serif',
+          horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+          verticalOrigin: Cesium.VerticalOrigin.TOP,
+          pixelOffset: new Cesium.Cartesian2(0, -30),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
         }
+      });
 
-        if (!this.selectedLocation) return;
-
-        // 선택된 위치 정보 찾기
-        const selectedLoc = this.locations.find(loc => loc.value === this.selectedLocation);
-        if (!selectedLoc) return;
-
-        if (selectedLoc.type === 'geojson') {
-            // 기존 GeoJSON 처리 로직 유지
-            const geojsonData = {
-                "type": "FeatureCollection",
-                "features": this.getFeaturesByLocation(this.selectedLocation)
-            };
-
-            const dataSourcePromise = Cesium.GeoJsonDataSource.load(geojsonData, {
-                strokeWidth: 3,
-                stroke: Cesium.Color.BLUE,
-            });
-
-            dataSourcePromise.then((dataSource: any) => {
-                this.currentDataSource = dataSource;
-                this.viewer.dataSources.add(dataSource);
-
-                const feature = geojsonData.features[0];
-                const coordinates = feature.geometry.coordinates;
-                const bounds = this.calculateBounds(coordinates);
-
-                this.viewer.camera.flyTo({
-                    destination: Cesium.Rectangle.fromDegrees(
-                        bounds.west - 0.01,
-                        bounds.south - 0.01,
-                        bounds.east + 0.01,
-                        bounds.north + 0.01
-                    ),
-                    duration: 1
-                });
-            });
-        }
-        // WMS 타입인 경우
-        else if (selectedLoc.type === 'wms') {
-            const bounds = REGION_BOUNDS[selectedLoc.value];
-            if (bounds) {
-                // WMS 경계에 바운딩 박스 추가
-                this.addBoundingBox(bounds);
-
-                const defaultLayer = this.availableLayers.find(layer =>
-                    layer.admin_area_eng_name === selectedLoc.value &&
-                    layer.time_step === 'max'
-                );
-
-                if (defaultLayer) {
-                    this.selectedDuration = defaultLayer.duration;
-                    this.selectedRainfall = defaultLayer.rainfall;
-                    this.analyzeFlood();
-                }
-
-                this.viewer.camera.flyTo({
-                    destination: Cesium.Rectangle.fromDegrees(
-                        bounds.west,
-                        bounds.south,
-                        bounds.east,
-                        bounds.north
-                    ),
-                    duration: 1
-                });
-            }
-        }
+      this.currentDataSource.entities.add(poiEntity);
+      this.viewer.dataSources.add(this.currentDataSource);
     }
+
+    // WMS 타입인 경우
+    if (selectedLoc.type === 'wms') {
+      const bounds = REGION_BOUNDS[selectedLoc.value];
+      if (bounds) {
+        this.addBoundingBox(bounds);
+
+        const defaultLayer = this.availableLayers.find(layer =>
+          layer.admin_area_eng_name === selectedLoc.value &&
+          layer.time_step === 'max'
+        );
+
+        if (defaultLayer) {
+          this.selectedDuration = defaultLayer.duration;
+          this.selectedRainfall = defaultLayer.rainfall;
+          this.analyzeFlood();
+        }
+
+        this.viewer.camera.flyTo({
+          destination: Cesium.Rectangle.fromDegrees(
+            bounds.west,
+            bounds.south,
+            bounds.east,
+            bounds.north
+          ),
+          duration: 1
+        });
+      }
+    }
+  }
 
     analyzeFlood() {
         // 기존 레이어 제거
@@ -9745,12 +9812,21 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     showStatsPopup() {
         this.isPopupVisible = !this.isPopupVisible;
     }
+  closeModal(event: MouseEvent) {
+    if ((event.target as HTMLElement).classList.contains('close-button')) {
+      // 팝업 숨기기
+      this.isPopupVisible = false;
 
-    closeModal(event: MouseEvent) {
-        if (
-            (event.target as HTMLElement).classList.contains('close-button')
-        ) {
-            this.isPopupVisible = false;
-        }
+      // WMS 레이어 제거
+      this.removeWmsLayer();
+      this.activeLayer = null;
+
+      // 모든 DataSource 제거 (POI 포함)
+      this.viewer.dataSources.removeAll();
+      this.currentDataSource = null;
+
+      // 선택된 위치 초기화
+      this.selectedLocation = null;
     }
+  }
 }

@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, Injectable, OnInit, OnDestroy } from '@angular/core';
 import { GlobalEvtService } from 'src/app/global-evt.service';
 import { DamDataService, DamLevel} from '../services/dam-data.service';
+import { WaterLevelService } from '../../../../main/left-menu/map-style/map-style.component';
 
 export interface WaterLevelData {
   wlobscd: string;    // 관측소 코드
@@ -50,7 +51,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     { facilityName: "충주시(충주댐)" },
     { facilityName: "괴산군(괴산댐)" },
   ];
-  
+
   riverSystemGroups = [
     { area: "한강", riverCode: "H" },
     { area: "금강", riverCode: "K" }
@@ -70,7 +71,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   constructor(
     public globalEvtSvc: GlobalEvtService,
-    private damDataService: DamDataService
+    private damDataService: DamDataService,
+    private waterLevelService: WaterLevelService
   ) { }
 
   isPopupVisible: boolean = false;
@@ -84,9 +86,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     });
     this.showDamLevels = true;
     this.autoRefreshEnabled = true;
-    if (this.showDamLevels) {
+    this.startWaterLevelUpdates();
+    setTimeout(() => {
       this.showDams();
-    }
+    },2000)
   }
 
   ngOnDestroy() {
@@ -124,43 +127,6 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     });
   }
 
-  private showDams() {
-    if (!this.viewer) return;
-
-    this.damLevels.forEach(dam => {
-      if (this.damEntities[dam.facilityName]) return;
-
-      const pointEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        point: {
-          pixelSize: 10,
-          color: Cesium.Color.BLUE,
-          outlineColor: Cesium.Color.WHITE,
-          outlineWidth: 2
-        }
-      });
-
-      const labelEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        label: {
-          text: dam.facilityName,
-          font: "15px Pretendard Bold",
-          fillColor: Cesium.Color.WHITE,
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          outlineWidth: 2,
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
-        }
-      });
-
-      this.damEntities[dam.facilityName] = {
-        point: pointEntity,
-        label: labelEntity
-      };
-    });
-  }
-
   private hideDams() {
     if (!this.viewer) return;
 
@@ -181,6 +147,153 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     }
   }
 
+
+  closeModal(event: MouseEvent) {
+    if (
+      (event.target as HTMLElement).classList.contains('close-button')
+    ) {
+      this.isPopupVisible = false;
+      this.hideDams();
+    }
+  }
+  private startWaterLevelUpdates() {
+    this.updateWaterLevels();
+
+    // 10분마다 업데이트
+    this.updateInterval = setInterval(() => {
+      this.updateWaterLevels();
+    }, 10 * 60 * 1000);
+  }
+
+
+  private updateDamLabel(dam: DamLevel) {
+    const entity = this.damEntities[dam.facilityName];
+    if (entity && entity.label) {
+      entity.label.label.text = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
+    }
+  }
+
+  private getWaterLevelStatus(level: number): string {
+    // 수위에 따른 상태 결정 (임계값은 실제 상황에 맞게 조정 필요)
+    if (level > 8) return '위험';
+    if (level > 6) return '주의';
+    if (level > 4) return '관심';
+    return '정상';
+  }
+
+  private updateWaterLevels() {
+    this.damLevels.forEach(dam => {
+      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
+        next: (response) => {
+          if (response.content && response.content.length > 0) {
+            const latestData = response.content[0];
+            dam.currentLevel = 0;
+            dam.status = this.getWaterLevelStatus(0);
+            if (latestData.wl !== ' ') {
+              dam.currentLevel = parseFloat(latestData.wl);
+              dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
+
+              dam.orderCode = dam.currentLevel;
+
+            }
+            this.updateDamLabel(dam);
+          }
+        },
+        error: (error) => {
+          console.error('Error fetching water level:', error);
+        }
+      });
+      this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
+      console.log(this.damLevels);
+
+    });
+
+  }
+
+  showDams() {
+    if (!this.viewer) return;
+
+    // First, hide all existing dams
+    this.hideDams();
+
+    // Filter dams based on selected criteria
+    const visibleDams = this.damLevels.filter(dam => {
+      if (this.selectedGroupDam) {
+        if (this.selectedGroupDam === "진안군(용담댐)") {
+          return dam.facilityName.includes("진안군") ||
+            dam.facilityName.includes("옥천군") ||
+            dam.facilityName.includes("영동군");
+        } else if (this.selectedGroupDam === "청주시(대청댐)") {
+          return dam.facilityName.includes("증평군") ||
+            dam.facilityName.includes("진천군") ||
+            dam.facilityName.includes("음성군") ||
+            dam.facilityName.includes("청주시");
+        } else {
+          return dam.facilityName.includes(this.selectedGroupDam.split("(")[0]);
+        }
+      }
+
+      if (this.selectedGroupRiver) {
+        return dam.riverSystem === this.selectedGroupRiver;
+      }
+
+      if (this.selectedGroup) {
+        return dam.groupName === this.selectedGroup;
+      }
+
+      return true; // Show all dams if no filter is selected
+    });
+
+    // Show only the filtered dams
+    visibleDams.forEach(dam => {
+      if (this.damEntities[dam.facilityName]) return;
+
+      const pointEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        point: {
+          pixelSize: 10,
+          color: this.getDamStatusColor(dam.status),
+          outlineColor: Cesium.Color.WHITE,
+          outlineWidth: 2
+        }
+      });
+
+      const labelEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+        label: {
+          text: `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`,
+          font: "15px Pretendard Bold",
+          fillColor: Cesium.Color.WHITE,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          outlineWidth: 2,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -10),
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
+        }
+      });
+
+      this.damEntities[dam.facilityName] = {
+        point: pointEntity,
+        label: labelEntity
+      };
+    });
+  }
+
+  // Add new helper method to get color based on dam status
+  private getDamStatusColor(status: string): any {
+    switch (status) {
+      case '위험':
+        return Cesium.Color.RED;
+      case '주의':
+        return Cesium.Color.YELLOW;
+      case '관심':
+        return Cesium.Color.ORANGE;
+      default:
+        return Cesium.Color.BLUE;
+    }
+  }
+
+  // Update the filter methods to call showDams()
   onGroupChange() {
     this.damLevels.forEach(dam => {
       if (dam.groupName === this.selectedGroup) {
@@ -191,49 +304,40 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
         dam.showObj = false;
       }
     });
+    this.showDams(); // Add this line
   }
 
   onRiverSystemGroupChange() {
-    // console.log("sel : " + this.selectedGroup);
     this.damLevels.forEach(dam => {
       if (dam.riverSystem === this.selectedGroupRiver) {
         dam.showObj = true;
       } else {
         dam.showObj = false;
       }
-    });    
+    });
+    this.showDams(); // Add this line
   }
 
   onGroupDamChange() {
     this.damLevels.forEach(dam => {
       if (this.selectedGroupDam === "진안군(용담댐)") {
-        // 진안군(용담댐)을 선택한 경우: 진안군, 옥천군, 영동군 포함 항목 표시
-        dam.showObj = 
+        dam.showObj =
           dam.facilityName.includes("진안군") ||
           dam.facilityName.includes("옥천군") ||
           dam.facilityName.includes("영동군");
       } else if (this.selectedGroupDam === "청주시(대청댐)") {
-        // 청주시(대청댐)을 선택한 경우: 증평군, 진천군, 음성군, 청주시 포함 항목 표시
-        dam.showObj = 
+        dam.showObj =
           dam.facilityName.includes("증평군") ||
           dam.facilityName.includes("진천군") ||
           dam.facilityName.includes("음성군") ||
           dam.facilityName.includes("청주시");
       } else if (this.selectedGroupDam && dam.facilityName.includes(this.selectedGroupDam.split("(")[0])) {
-        // 기본 필터링: 선택된 지역명(괄호 앞 부분)과 일치하는 항목 표시
         dam.showObj = true;
       } else {
-        // 조건에 맞지 않는 항목은 숨김
         dam.showObj = false;
       }
     });
+    this.showDams(); // Add this line
   }
 
-  closeModal(event: MouseEvent) {
-    if (
-      (event.target as HTMLElement).classList.contains('close-button')
-    ) {
-      this.isPopupVisible = false;
-    }
-  }
 }

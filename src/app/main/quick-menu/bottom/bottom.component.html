@@ -12,7 +12,10 @@
   <a href="#" class="compass" (click)="defaultRotation()"></a>
 </div>
 <!-- 맵버튼 선택 -->
-<app-map-select />
+<app-map-select
+[viewer]="viewer"
+>
+</app-map-select>
 <!-- 고도/각도 -->
 <div class="altitude-angle">
   <div class="item altitude">
