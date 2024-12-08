@@ -1,7 +1,11 @@
 <div class="map-select-panel">
     <div class="map-button-group">
-        <button>일반</button>
-        <button>야간</button>
-        <button>영상</button>
+      <button
+        *ngFor="let layer of layers"
+        [class.active]="selectedLayer.layer === layer.layer"
+        (click)="changeLayer(layer)"
+      >
+        {{ layer.displayName }}
+      </button>
     </div>
 </div>

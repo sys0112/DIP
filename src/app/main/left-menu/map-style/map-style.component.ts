@@ -82,7 +82,7 @@ interface DamLevel {
   status?: string;
   orderCode?: number;    // 순서
   groupName?: string;    // 지역, 그룹
-  riverSystem?: string;  // 하천수계 
+  riverSystem?: string;  // 하천수계
   showObj: boolean;
 }
 interface RegionBounds {
