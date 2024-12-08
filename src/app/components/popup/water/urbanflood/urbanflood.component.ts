@@ -3,6 +3,8 @@ import { AreaViewerLevel, CesiumBackgroundService } from "../../../../cesium/ser
 import { CesiumTileService } from "../../../../cesium/service/cesium-tile.service";
 import { environment } from '../../../../../environments/environment';
 import { GlobalEvtService, analyzeFlood } from '../../../../global-evt.service';
+import { delay } from 'rxjs/operators';
+import { of } from 'rxjs'
 
 declare const $: any;
 declare const Cesium: any;
@@ -9654,10 +9656,20 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
 
         this.activeLayer = layerName;
 
+        of(null)
+            .pipe(delay(4000)) // 2초 지연
+            .subscribe(() => {
+        // console.log('End sleep after 2 seconds!');
         analyzeFlood.rainDuration   = this.selectedDuration;
         analyzeFlood.rainFall       = this.selectedRainfall;
+      });
+
+        // analyzeFlood.rainDuration   = this.selectedDuration;
+        // analyzeFlood.rainFall       = this.selectedRainfall;
         // console.log(analyzeFlood.rainDuration+ " " + analyzeFlood.rainFall);
     }
+
+
 
     onLayerChange() {
         // 선택값 변경 시에는 레이어를 바로 변경하지 않음
