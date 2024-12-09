@@ -61,6 +61,11 @@ export class CesiumService {
     }
     this.viewer = new Cesium.Viewer('cesium-container', options);
 
+    // 카메라 고도 감시 이벤트 추가
+    this.viewer.camera.changed.addEventListener(() => {
+      this.checkCameraAltitude();
+    });
+
     // this.cesiumCameraService.setDefaultZoomAmount(this.viewer, 30000);
     this.cesiumCameraService.setDefaultFlyTo(this.viewer);
 
@@ -136,6 +141,22 @@ export class CesiumService {
   //
   //   return this.subViewer;
   // }
+
+  // 카메라 고도를 체크하는 메서드
+  checkCameraAltitude() {
+    const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
+    if (altitude > 100) {
+      console.log(`카메라 고도: ${altitude} 미터 - 100 미터를 초과했습니다.`);
+      this.viewer.entities.label.show = false;
+      this.viewer.entities.values.forEach(entity => {
+        if (entity.position && entity.position.elevation > 1000) {
+          entity.label.show = false;
+          console.log("onWheelEvent 13")
+        }
+        console.log("onWheelEvent 14")
+      });
+    }
+  }
 
   destroySubViewer() {
     this.cameraEventListenerBySubViewerCamera();

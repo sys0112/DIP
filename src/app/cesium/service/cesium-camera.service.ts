@@ -76,15 +76,18 @@ export class CesiumCameraService {
   }
 
   lookAtViewer(viewer: any, subViewer: any) {
+    console.log('1111111111112');
     let ray = viewer.camera.getPickRay(new Cesium.Cartesian2(
       Math.round(viewer.scene.canvas.clientWidth / 2),
       Math.round(viewer.scene.canvas.clientHeight / 2)
     ));
+    console.log('1111111111113');
     let position = viewer.scene.globe.pick(ray, viewer.scene);
     // var cartographic = Cesium.Ellipsoid.WGS84.cartesianToCartographic(position);
     // var height = cartographic.height;
     let range = Cesium.Cartesian3.distance(position, viewer.camera.position);
     subViewer.camera.lookAt(position, new Cesium.HeadingPitchRange(viewer.camera.heading, viewer.camera.pitch, range));
+    console.log('1111111111114');
   }
 
   zoomIn(viewer: any) {
