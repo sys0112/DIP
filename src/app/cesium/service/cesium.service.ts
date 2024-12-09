@@ -143,17 +143,40 @@ export class CesiumService {
   // }
 
   // 카메라 고도를 체크하는 메서드
-  checkCameraAltitude() {
+  checkCameraAltitude2() {
     const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
     if (altitude > 100) {
       console.log(`카메라 고도: ${altitude} 미터 - 100 미터를 초과했습니다.`);
       this.viewer.entities.label.show = false;
       this.viewer.entities.values.forEach(entity => {
-        if (entity.position && entity.position.elevation > 1000) {
+        // if (entity.position && entity.position.elevation > 1000) {
           entity.label.show = false;
           console.log("onWheelEvent 13")
-        }
+        // }
         console.log("onWheelEvent 14")
+      });
+    }
+  }
+
+    // 카메라 고도를 체크하는 메서드
+  checkCameraAltitude() {
+    const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
+    console.log(`카메라 고도: ${altitude} 미터. `);
+    if (altitude > 100000) {
+      console.log(`카메라 고도: ${altitude} 미터. `);
+      
+      // 모든 엔티티의 라벨을 숨김
+      this.viewer.entities.values.forEach(entity => {
+        if (entity.label) {
+          entity.label.show = false; // 라벨 숨기기
+        }
+      });
+    } else {
+      // 고도가 100미터 이하일 경우 라벨을 다시 보이게 할 수 있습니다.
+      this.viewer.entities.values.forEach(entity => {
+        if (entity.label) {
+          entity.label.show = true; // 라벨 보이기
+        }
       });
     }
   }
