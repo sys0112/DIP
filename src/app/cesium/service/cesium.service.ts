@@ -11,6 +11,7 @@ export class CesiumService {
 
   private viewer: any;
   private subViewer: any;
+  private altitudeCheckInterval: any; 
 
   private cameraEventListenerBySubViewerCamera: any;
 
@@ -95,6 +96,12 @@ export class CesiumService {
     // this.viewer.scene.primitives.add(Cesium.createOsmBuildings());
 
     // this.cesiumCameraTestService.getLocationInformation(this.viewer);
+
+    // 1초마다 카메라 고도를 체크하는 interval 설정
+    this.altitudeCheckInterval = setInterval(() => {
+      this.checkCameraAltitude();
+    }, 1000); // 1000ms = 1초
+
     return this.viewer;
   }
 
@@ -142,21 +149,6 @@ export class CesiumService {
   //   return this.subViewer;
   // }
 
-  // 카메라 고도를 체크하는 메서드
-  checkCameraAltitude2() {
-    const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
-    if (altitude > 100) {
-      console.log(`카메라 고도: ${altitude} 미터 - 100 미터를 초과했습니다.`);
-      this.viewer.entities.label.show = false;
-      this.viewer.entities.values.forEach(entity => {
-        // if (entity.position && entity.position.elevation > 1000) {
-          entity.label.show = false;
-          console.log("onWheelEvent 13")
-        // }
-        console.log("onWheelEvent 14")
-      });
-    }
-  }
 
     // 카메라 고도를 체크하는 메서드
   checkCameraAltitude() {
