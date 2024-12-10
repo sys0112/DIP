@@ -145,7 +145,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       },
       {
         time: this.getTimeString(10),
-        displayTime: '10시간 후',
+        displayTime: '12시간 후',
         amount: 5,
         ...this.getStatus(5)
       }
@@ -193,7 +193,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       },
       {
         time: this.getTimeString(10),
-        displayTime: '10시간 후',
+        displayTime: '12시간 후',
         amount: 15,
         ...this.getStatus(15)
       }

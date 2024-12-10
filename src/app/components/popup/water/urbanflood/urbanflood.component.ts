@@ -240,7 +240,44 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
         lat: 36.98818056,
         lng: 127.9281444
       }
-    }
+    },
+    {
+      name: '청주시 상당구',
+      value: 'jeungpyeong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.59214948466195,
+        lng: 127.58496639095107
+      }
+    },
+    {
+      name: '청주시 서원구',
+      value: 'jeungpyeong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.54729420347243,
+        lng: 127.43841386154526
+      }
+    },
+    {
+      name: '청주시 흥덕구',
+      value: 'jeungpyeong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.64697078179165,
+        lng: 127.36927581806763
+      }
+    },
+    {
+      name: '청주시 청원구',
+      value: 'jeungpyeong',
+      type: 'wms',
+      coordinates: {
+        lat: 36.72057011797696,
+        lng: 127.4913119762709
+      }
+    },
+    
   ];
     availableLayers: FloodLayer[] = [
         {
