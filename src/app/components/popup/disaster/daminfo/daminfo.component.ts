@@ -304,6 +304,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       } else {
         dam.showObj = false;
       }
+      this.selectedGroupRiver = "";
+      this.selectedGroupDam = "";
+
     });
     this.showDams(); // Add this line
   }
@@ -316,6 +319,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
         dam.showObj = false;
       }
     });
+
+    this.selectedGroup = "";
+    this.selectedGroupDam = "";
+
     this.showDams(); // Add this line
   }
 
@@ -337,6 +344,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       } else {
         dam.showObj = false;
       }
+
+      this.selectedGroup = "";
+      this.selectedGroupRiver = "";
     });
     this.showDams(); // Add this line
   }
