@@ -205,7 +205,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
         }
       });
       this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
-      console.log(this.damLevels);
+      // console.log(this.damLevels);
 
     });
 
