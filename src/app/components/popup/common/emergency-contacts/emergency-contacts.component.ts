@@ -33,7 +33,7 @@ export class PopupEmergencyContactsComponent implements OnInit{
   isEditMode = false;
   hasUnsavedChanges = false;
   backupContacts: EmergencyContact[] = [];
-
+  
   // emergencyContacts: EmergencyContact[] = [
   //   {
   //     region: '충청북도 수자원 관리과',
@@ -71,11 +71,12 @@ export class PopupEmergencyContactsComponent implements OnInit{
     public globalEvtSvc: GlobalEvtService) {}
 
   ngOnInit() {
+    this.loadBaseContacts();
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = false;
-      this.loadBaseContacts();
+      
 
-      setInterval(this.checkStatus, 1000);
+      
     });
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
@@ -86,12 +87,20 @@ export class PopupEmergencyContactsComponent implements OnInit{
         this.isPopupVisible = false;
       }
     })
+
+    let checkInterval = setInterval(() => {
+      this.checkStatus();
+    }, 1000); // 1000ms = 1초
+    
   }
+
+  
 
   checkStatus() {
     let status = localStorage.getItem('status');
     if ( status === '1' ) {
-      this.ngOnInit()
+      this.loadBaseContacts()
+      // console.log("emg : " + this.emergencyContacts[0].mainContact);
       localStorage.setItem('status', '0');
     }
 

@@ -153,9 +153,9 @@ export class CesiumService {
     // 카메라 고도를 체크하는 메서드
   checkCameraAltitude() {
     const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
-    console.log(`카메라 고도: ${altitude} 미터. `);
+    // console.log(`카메라 고도: ${altitude} 미터. `);
     if (altitude > 100000) {
-      console.log(`카메라 고도: ${altitude} 미터. `);
+      // console.log(`카메라 고도: ${altitude} 미터. `);
       
       // 모든 엔티티의 라벨을 숨김
       this.viewer.entities.values.forEach(entity => {
