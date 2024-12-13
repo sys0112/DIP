@@ -42,7 +42,7 @@ export class PopupFloodChartComponent implements OnInit {
   waterStats: YearlyData = {
     '2023': [
       { region: '청주시', drainage: 8, pump: 5, inlet: 120 },
-      { region: '증평시', drainage: 2, pump: 1, inlet: 45 },
+      { region: '증평군', drainage: 2, pump: 1, inlet: 45 },
       { region: '제천시, 장락동', drainage: 1, pump: 1, inlet: 85 },
       { region: '보은2, 삼산, 이평', drainage: 1, pump: 0, inlet: 30 },
       { region: '진천1, 백곡', drainage: 1, pump: 0, inlet: 25 },
@@ -51,7 +51,7 @@ export class PopupFloodChartComponent implements OnInit {
     ],
     '2024': [
       { region: '청주시', drainage: 9, pump: 6, inlet: 150 },
-      { region: '증평시', drainage: 3, pump: 2, inlet: 55 },
+      { region: '증평군', drainage: 3, pump: 2, inlet: 55 },
       { region: '제천시, 장락동', drainage: 1, pump: 1, inlet: 93 },
       { region: '보은2, 삼산, 이평', drainage: 1, pump: 0, inlet: 35 },
       { region: '진천1, 백곡', drainage: 1, pump: 0, inlet: 30 },

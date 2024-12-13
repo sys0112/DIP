@@ -1,24 +1,30 @@
 import { Component, OnInit } from '@angular/core';
 import { NotificationService } from './notification.service';
+import { HttpClient, HttpClientModule } from '@angular/common/http'; // HTTP 클라이언트
+import { inject } from '@angular/core'; // inject로 HttpClient 인스턴스 주입
 
 interface NotificationTypes {
   sms: boolean;
   email: boolean;
 }
+
 @Component({
   selector: 'app-notification-modal',
   templateUrl: './notification-modal.component.html',
-  styleUrls: ['./notification-modal.component.css']
+  styleUrls: ['./notification-modal.component.css'],
 })
 export class NotificationModalComponent implements OnInit {
+  private http = inject(HttpClient); // HttpClient 인스턴스 주입
+
   isNotificationModalVisible: boolean = false;
-  constructor(private notificationService: NotificationService) {
-  }
 
   notificationTypes: NotificationTypes = {
     sms: true,
     email: false
   };
+
+  constructor(private notificationService: NotificationService) {}
+
   showNotificationModal() {
     this.isNotificationModalVisible = true;
   }
@@ -27,22 +33,22 @@ export class NotificationModalComponent implements OnInit {
     this.isNotificationModalVisible = false;
   }
 
-  sendNotifications() {
-    const selectedMethods: string[] = [];
-    if (this.notificationTypes.sms) selectedMethods.push('문자');
-    if (this.notificationTypes.email) selectedMethods.push('이메일');
+  onClick() {
+    const emailData = {
+      to: 'tlstjr8323@naver.com', // 수신자 이메일
+      subject: '강우 경보', // 이메일 제목
+      body: '강우 경보', // 이메일 내용
+    };
 
-    if (selectedMethods.length === 0) {
-      alert('알림 수단을 하나 이상 선택해주세요.');
-      return;
-    }
-
-    alert(`선택된 수단(${selectedMethods.join(', ')})으로 관계자들에게 알림이 발송되었습니다.`);
-    this.closeNotificationModal();
+    this.http.post<{ message: string }>('http://182.213.27.103:50016/send-email', emailData)
+      .subscribe({
+        next: (response) => alert(response.message), // 성공 메시지
+        error: (err) => alert('Error sending email: ' + err.error.message), // 에러 메시지
+      });
   }
 
   ngOnInit(): void {
-    this.notificationService.noti.subscribe((params) => {
+    this.notificationService.noti.subscribe(() => {
       this.showNotificationModal();
     });
   }

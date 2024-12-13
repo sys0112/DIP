@@ -7,10 +7,6 @@
     </div>
     <div class="p-6 space-y-4">
       <div class="flex items-center space-x-4">
-        <input type="checkbox" id="sms" [(ngModel)]="notificationTypes.sms" class="w-4 h-4 text-blue-600">
-        <label for="sms" class="text-gray-700">문자 메시지 발송</label>
-      </div>
-      <div class="flex items-center space-x-4">
         <input type="checkbox" id="email" [(ngModel)]="notificationTypes.email" class="w-4 h-4 text-blue-600">
         <label for="email" class="text-gray-700">이메일 발송</label>
       </div>
@@ -22,7 +18,7 @@
       <button (click)="closeNotificationModal()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200">
         취소
       </button>
-      <button (click)="sendNotifications()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+      <button (click)="onClick()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
         발송
       </button>
     </div>
