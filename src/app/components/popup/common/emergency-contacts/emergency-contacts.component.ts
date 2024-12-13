@@ -4,15 +4,19 @@ import { GlobalEvtService } from '../../../../global-evt.service';
 interface EmergencyContact {
   region: string;
   mainContact: {
+    idx : string;
     role: string;
     name: string;
     department: string;
+    mail: string;
     phone: string;
   };
   subContacts: {
+    idx : string;
     role: string;
     name: string;
     department: string;
+    mail: string;
     phone: string;
   }[];
 }
@@ -24,38 +28,43 @@ interface EmergencyContact {
 })
 export class PopupEmergencyContactsComponent implements OnInit{
   isPopupVisible: boolean = false;
+  emergencyContacts: EmergencyContact[] = [];
+  isModalVisible = false;
+  isEditMode = false;
+  hasUnsavedChanges = false;
+  backupContacts: EmergencyContact[] = [];
 
-  emergencyContacts: EmergencyContact[] = [
-    {
-      region: '충청북도 수자원 관리과',
-      mainContact: {
-        role: '주무관',
-        name: '윤종진',
-        department: '하수도팀',
-        phone: '043-220-4095'
-      },
-      subContacts: [
-        {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
-        },
-        {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
-        },
-        {
-          role: '주무관',
-          name: '윤종진',
-          department: '하수도팀',
-          phone: '043-220-4095'
-        }
-      ]
-    },
-  ];
+  // emergencyContacts: EmergencyContact[] = [
+  //   {
+  //     region: '충청북도 수자원 관리과',
+  //     mainContact: {
+  //       role: '주무관',
+  //       name: '윤종진',
+  //       department: '하수도팀',
+  //       phone: '043-220-4095'
+  //     },
+  //     subContacts: [
+  //       {
+  //         role: '주무관',
+  //         name: '윤종진',
+  //         department: '하수도팀',
+  //         phone: '043-220-4095'
+  //       },
+  //       {
+  //         role: '주무관',
+  //         name: '윤종진',
+  //         department: '하수도팀',
+  //         phone: '043-220-4095'
+  //       },
+  //       {
+  //         role: '주무관',
+  //         name: '윤종진',
+  //         department: '하수도팀',
+  //         phone: '043-220-4095'
+  //       }
+  //     ]
+  //   },
+  // ];
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -64,6 +73,9 @@ export class PopupEmergencyContactsComponent implements OnInit{
   ngOnInit() {
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = false;
+      this.loadBaseContacts();
+
+      setInterval(this.checkStatus, 1000);
     });
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
@@ -75,6 +87,72 @@ export class PopupEmergencyContactsComponent implements OnInit{
       }
     })
   }
+
+  checkStatus() {
+    let status = localStorage.getItem('status');
+    if ( status === '1' ) {
+      this.ngOnInit()
+      localStorage.setItem('status', '0');
+    }
+
+  }
+
+  loadBaseContacts() {
+    const savedContacts = localStorage.getItem('emergencyContacts');
+    if (savedContacts) {
+      this.emergencyContacts = JSON.parse(savedContacts);
+    } else {
+      // 초기 데이터 설정
+      this.emergencyContacts = [
+        {
+          region: '충청북도 수자원 관리과',
+          mainContact: {
+            idx : '1',
+            role: '주무관',
+            name: '윤종진',
+            department: '하수도팀',
+            mail: 'aaa@bbb.com',
+            phone: '043-220-4095'
+          },
+          subContacts: [
+            {
+              idx : '3',
+              role: '주무관',
+              name: '윤종진',
+              department: '하수도팀',
+              mail: 'aaa@bbb.com',
+              phone: '043-220-4095'
+            },
+            {
+              idx : '4',
+              role: '주무관',
+              name: '윤종진',
+              department: '하수도팀',
+              mail: 'aaa@bbb.com',
+              phone: '043-220-4095'
+            },
+            {
+              idx : '5',
+              role: '주무관',
+              name: '윤종진',
+              department: '하수도팀',
+              mail: 'aaa@bbb.com',
+              phone: '043-220-4095'
+            }
+          ]
+        },
+      ];
+    }
+  }
+
+  saveChanges() {
+    localStorage.setItem('emergencyContacts', JSON.stringify(this.emergencyContacts));
+    this.hasUnsavedChanges = false;
+    this.isModalVisible = false;
+    // 저장 성공 시 현재 데이터를 새로운 백업으로 설정
+    this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
+    alert('저장되었습니다.');
+  }  
 
   showStatsPopup() {
     this.isPopupVisible = !this.isPopupVisible;

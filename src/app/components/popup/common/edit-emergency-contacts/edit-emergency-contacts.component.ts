@@ -99,6 +99,7 @@ export class ModalEditEmergencyContactsComponent {
     this.isModalVisible = false;
     // 저장 성공 시 현재 데이터를 새로운 백업으로 설정
     this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
+    localStorage.setItem('status', '1');
     alert('저장되었습니다.');
   }
 
