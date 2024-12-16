@@ -156,6 +156,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       
       if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
         argLocal.eventTime = new Date();
+        this.showAlert = true;
       } else {
         argLocal.eventTime = null;
       }
