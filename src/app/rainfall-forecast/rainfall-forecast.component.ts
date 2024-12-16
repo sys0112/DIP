@@ -19,6 +19,19 @@ interface LocationData {
   rainfall: number;
 }
 
+interface AlertLocation{
+  facilityName: string;
+  englishName: string;
+  readTime? : Date; // 검사시간 
+  eventTime? : Date; // 발생시간 
+  sendTime? : Date; // 발송시간 
+  isCheck? : number; // 발생확인 여부 
+  f00? : number;
+  f03? : number;
+  f06? : number;
+  f12? : number;
+}
+
 declare const Cesium: any;
 
 @Component({
@@ -45,9 +58,23 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     { facilityName: "음성군", englishName: "eumseong", latitude: 36.93740556, longitude: 127.6926222, rainfall: 11 },
     { facilityName: "제천시", englishName: "jecheon", latitude: 37.12976944, longitude: 128.1931528, rainfall: 8 },
     { facilityName: "증평군", englishName: "jeungpyeong", latitude: 36.78218056, longitude: 127.5832889, rainfall: 7 },
-    { facilityName: "충주시", englishName: "jincheon", latitude: 36.98818056, longitude: 127.9281444, rainfall: 5 },
+    { facilityName: "진천군", englishName: "jincheon", latitude: 36.98818056, longitude: 127.9281444, rainfall: 5 },
     { facilityName: "청주시", englishName: "cheongju", latitude: 36.63518611, longitude: 127.4895333, rainfall: 0 },
     { facilityName: "충주시", englishName: "chungju", latitude: 36.98818056, longitude: 127.9281444, rainfall: 0 }
+  ];
+
+  private alertlocationData: AlertLocation[] = [
+    { facilityName: "괴산군", englishName: "goesan", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0 },
+    { facilityName: "단양군", englishName: "danyang", f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
+    { facilityName: "보은군", englishName: "boeun",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0 },
+    { facilityName: "영동군", englishName: "yeongdong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0 },
+    { facilityName: "옥천군", englishName: "okcheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
+    { facilityName: "음성군", englishName: "eumseong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },
+    { facilityName: "제천시", englishName: "jecheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
+    { facilityName: "증평군", englishName: "jeungpyeong",  f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },
+    { facilityName: "진천군", englishName: "jincheon",  f00: 0, f03:0, f06:0, f12:0,  isCheck : 0 },
+    { facilityName: "청주시", englishName: "cheongju",  f00: 0, f03:0, f06:0, f12:0, isCheck : 0 },
+    { facilityName: "충주시", englishName: "chungju", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0  }
   ];
 
 
@@ -94,8 +121,10 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
     setInterval(() => this.checkRainfallDurationValue(), 3000);
 
+    setInterval(() => this.fullLocationUpdate(), 30000);
+
     // 지역 선택 이벤트 구독
-    debugger;
+    // debugger;
     this.rainfallService.rainFallFcstEvt.subscribe((evt) => {
       if (evt) {
         this.selectedLocation = evt;
@@ -106,10 +135,47 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     // Refresh data every 5 minutes
     setInterval(() => this.loadRainfallData(), 5 * 60 * 1000);
   }
+  
+  fullLocationUpdate() {
+    for (let i = 0; i < this.alertlocationData.length; i++) {
+      // console.log(`Index: ${i}, Value: ${this.alertlocationData[i]}`);
+      this.rainFallDataUpdate(this.alertlocationData[i]); 
+      // setTimeout(() => {null;},5000);
+    }
+    console.log(this.alertlocationData);
+  }
+  
+  rainFallDataUpdate(argLocal?: AlertLocation) {
+    this.rainfallService.getRainfallData(argLocal.englishName).subscribe(data => {
+      // debugger;
+      argLocal.f00 = parseFloat(data.now_tm);
+      argLocal.f03 = parseFloat(data.thr_tm);
+      argLocal.f06 = parseFloat(data.six_tm);
+      argLocal.f12 = parseFloat(data.nin_tm);
+      argLocal.readTime = new Date();
+      
+      if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
+        argLocal.eventTime = new Date();
+      } else {
+        argLocal.eventTime = null;
+      }
 
+      // this.currentStatus = this.rainfallService.getStatus(this.currentRainfall);
+      // this.threeHourStatus = this.rainfallService.getStatus(this.threeHourRainfall);
+      // this.sixHourStatus = this.rainfallService.getStatus(this.sixHourRainfall);
+      // this.twelveHourStatus = this.rainfallService.getStatus(this.twelveHourRainfall);
+
+      // Show alert if any rainfall is in dangerous level
+      // this.showAlert = [this.currentRainfall, this.threeHourRainfall,
+        // this.sixHourRainfall, this.twelveHourRainfall]
+        // .some(rainfall => rainfall >= 70);
+    });
+  }
+
+  
   loadRainfallData(location?: string) {
     this.rainfallService.getRainfallData(location).subscribe(data => {
-      debugger;
+      // debugger;
       this.currentRainfall = parseFloat(data.now_tm);
       this.threeHourRainfall = parseFloat(data.thr_tm);
       this.sixHourRainfall = parseFloat(data.six_tm);
