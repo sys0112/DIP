@@ -34,10 +34,22 @@ export class NotificationModalComponent implements OnInit {
   }
 
   onClick() {
+    // 현재 시간 가져오기
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 +1
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+
+    // 제목에 포함할 현재 시간
+    const currentTime = `${year}년 ${month}월 ${day}일 ${hours}시 ${minutes}분`;
+
+    // 이메일 데이터
     const emailData = {
       to: 'tlstjr8323@naver.com', // 수신자 이메일
-      subject: '강우 경보', // 이메일 제목
-      body: '강우 경보', // 이메일 내용
+      subject: `[도시침수 분석 알람] ${currentTime} 상황 정보입니다.`, // 이메일 제목
+      body: '괴산군 강우량이 20mm 이상으로 호우 예보가 발생되었습니다.', // 이메일 내용
     };
 
     this.http.post<{ message: string }>('http://182.213.27.103:50016/send-email', emailData)
@@ -52,4 +64,5 @@ export class NotificationModalComponent implements OnInit {
       this.showNotificationModal();
     });
   }
+
 }
