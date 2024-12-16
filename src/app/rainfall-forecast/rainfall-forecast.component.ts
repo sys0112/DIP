@@ -1,6 +1,8 @@
 import { Component, OnInit, HostListener, Input, OnDestroy } from '@angular/core';
 import { NotificationService } from '../notification-modal/notification.service';
 import { analyzeFlood, GlobalEvtService } from '../global-evt.service';
+import { RainfallForecastService } from './rainfall-forecast.service';
+import { interval, Subscription } from 'rxjs';
 interface RainfallData {
   time: string;
   displayTime: string;
@@ -11,6 +13,7 @@ interface RainfallData {
 
 interface LocationData {
   facilityName: string;
+  englishName: string;
   latitude: number;
   longitude: number;
   rainfall: number;
@@ -32,35 +35,110 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   private rainfallEntities: { [key: string]: { point: any; label: any } } = {};
 
   // 지역별 위치 데이터
+
   private locationData: LocationData[] = [
-    { facilityName: "충주시", latitude: 36.98818056, longitude: 127.9281444, rainfall: 5 },
-    { facilityName: "제천시", latitude: 37.12976944, longitude: 128.1931528, rainfall: 8 },
-    { facilityName: "보은군", latitude: 36.48653333, longitude: 127.7316083, rainfall: 12 },
-    { facilityName: "옥천군", latitude: 36.30355, longitude: 127.5736333, rainfall: 15 },
-    { facilityName: "영동군", latitude: 36.17205833, longitude: 127.7856111, rainfall: 10 },
-    { facilityName: "증평군", latitude: 36.78218056, longitude: 127.5832889, rainfall: 7 },
-    { facilityName: "괴산군", latitude: 36.81243056, longitude: 127.7888306, rainfall: 9 },
-    { facilityName: "음성군", latitude: 36.93740556, longitude: 127.6926222, rainfall: 11 },
-    { facilityName: "단양군", latitude: 36.98178056, longitude: 128.3678417, rainfall: 6 }
+    { facilityName: "괴산군", englishName: "goesan", latitude: 36.81243056, longitude: 127.7888306, rainfall: 9 },
+    { facilityName: "단양군", englishName: "danyang", latitude: 36.98178056, longitude: 128.3678417, rainfall: 6 },
+    { facilityName: "보은군", englishName: "boeun", latitude: 36.48653333, longitude: 127.7316083, rainfall: 12 },
+    { facilityName: "영동군", englishName: "yeongdong", latitude: 36.17205833, longitude: 127.7856111, rainfall: 10 },
+    { facilityName: "옥천군", englishName: "okcheon", latitude: 36.30355, longitude: 127.5736333, rainfall: 15 },
+    { facilityName: "음성군", englishName: "eumseong", latitude: 36.93740556, longitude: 127.6926222, rainfall: 11 },
+    { facilityName: "제천시", englishName: "jecheon", latitude: 37.12976944, longitude: 128.1931528, rainfall: 8 },
+    { facilityName: "증평군", englishName: "jeungpyeong", latitude: 36.78218056, longitude: 127.5832889, rainfall: 7 },
+    { facilityName: "충주시", englishName: "jincheon", latitude: 36.98818056, longitude: 127.9281444, rainfall: 5 },
+    { facilityName: "청주시", englishName: "cheongju", latitude: 36.63518611, longitude: 127.4895333, rainfall: 0 },
+    { facilityName: "충주시", englishName: "chungju", latitude: 36.98818056, longitude: 127.9281444, rainfall: 0 }
   ];
-  constructor(private notificationService: NotificationService, public globalEvtSvc: GlobalEvtService) {
+
+
+  // 각 시간대별 강우량 데이터
+  currentRainfall: number = 0;
+  threeHourRainfall: number = 0;
+  sixHourRainfall: number = 0;
+  twelveHourRainfall: number = 0;
+
+  // 각 시간대별 상태
+  currentStatus: { status: string; color: string } = { status: '정상', color: '#28a745' };
+  threeHourStatus: { status: string; color: string } = { status: '정상', color: '#28a745' };
+  sixHourStatus: { status: string; color: string } = { status: '정상', color: '#28a745' };
+  twelveHourStatus: { status: string; color: string } = { status: '정상', color: '#28a745' };
+
+  private updateSubscription?: Subscription;
+  private dataRefreshInterval: number = 600000; // 10분 = 600000ms
+  private selectedLocation: string = '';
+  private readonly UPDATE_INTERVAL = 600000; // 10분
+
+  constructor(private notificationService: NotificationService,
+              public globalEvtSvc: GlobalEvtService,
+              private rainfallService: RainfallForecastService) {
   }
 
   ngOnInit() {
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = (evt == 'waterDept');
       if (this.isPopupVisible) {
-        this.showRainfallPOIs();
+        this.showRainfallPOIs()
       } else {
         this.hideRainfallPOIs();
       }
     });
-    this.updateRainfallData();
+
+    // 초기 데이터 로드
+    this.fetchAndUpdateData();
+
+    // 10분마다 데이터 갱신
+    // this.updateSubscription = interval(this.dataRefreshInterval).subscribe(() => {
+    //
+    // });
+    setTimeout(() => {this.fetchAndUpdateData();},5000)
+
     setInterval(() => this.checkRainfallDurationValue(), 3000);
+
+    // 지역 선택 이벤트 구독
+    debugger;
+    this.rainfallService.rainFallFcstEvt.subscribe((evt) => {
+      if (evt) {
+        this.selectedLocation = evt;
+        this.loadRainfallData(this.selectedLocation);
+        // this.updateSelectedLocationData();
+      }
+    });
+    // Refresh data every 5 minutes
+    setInterval(() => this.loadRainfallData(), 5 * 60 * 1000);
   }
 
+  loadRainfallData(location?: string) {
+    this.rainfallService.getRainfallData(location).subscribe(data => {
+      debugger;
+      this.currentRainfall = parseFloat(data.now_tm);
+      this.threeHourRainfall = parseFloat(data.thr_tm);
+      this.sixHourRainfall = parseFloat(data.six_tm);
+      this.twelveHourRainfall = parseFloat(data.nin_tm);
+
+      this.currentStatus = this.rainfallService.getStatus(this.currentRainfall);
+      this.threeHourStatus = this.rainfallService.getStatus(this.threeHourRainfall);
+      this.sixHourStatus = this.rainfallService.getStatus(this.sixHourRainfall);
+      this.twelveHourStatus = this.rainfallService.getStatus(this.twelveHourRainfall);
+
+      // Show alert if any rainfall is in dangerous level
+      this.showAlert = [this.currentRainfall, this.threeHourRainfall,
+        this.sixHourRainfall, this.twelveHourRainfall]
+        .some(rainfall => rainfall >= 70);
+      this.checkAlertStatus();
+
+      // POI 업데이트
+      if (this.isPopupVisible) {
+        this.showRainfallPOIs();
+      }
+
+      console.log('강우량 데이터 갱신 완료:', new Date().toLocaleString());
+    });
+  }
   ngOnDestroy() {
     this.hideRainfallPOIs();
+    if (this.updateSubscription) {
+      this.updateSubscription.unsubscribe();
+    }
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -122,39 +200,6 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     }
   }
 
-  private updateRainfallData() {
-    const now = new Date();
-    this.rainfallData = [
-      {
-        time: '현재',
-        displayTime: '현재',
-        amount: 5,
-        ...this.getStatus(5)
-      },
-      {
-        time: this.getTimeString(3),
-        displayTime: '3시간 후',
-        amount: 4,
-        ...this.getStatus(4)
-      },
-      {
-        time: this.getTimeString(6),
-        displayTime: '6시간 후',
-        amount: 3,
-        ...this.getStatus(3)
-      },
-      {
-        time: this.getTimeString(10),
-        displayTime: '12시간 후',
-        amount: 5,
-        ...this.getStatus(5)
-      }
-    ];
-  }
-
-  private checkAlertStatus() {
-    this.showAlert = this.rainfallData.some(data => data.amount >= 15);
-  }
 
   private getTimeString(hoursToAdd: number): string {
     const date = new Date();
@@ -170,46 +215,6 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
   }
 
-
-  private setDemoValues() {
-    this.rainfallData = [
-      {
-        time: '현재',
-        displayTime: '현재',
-        amount: 5,
-        ...this.getStatus(5)
-      },
-      {
-        time: this.getTimeString(3),
-        displayTime: '3시간 후',
-        amount: 8,
-        ...this.getStatus(8)
-      },
-      {
-        time: this.getTimeString(6),
-        displayTime: '6시간 후',
-        amount: 12,
-        ...this.getStatus(12)
-      },
-      {
-        time: this.getTimeString(10),
-        displayTime: '12시간 후',
-        amount: 15,
-        ...this.getStatus(15)
-      }
-    ];
-
-    // 데모 값으로 POI 데이터도 업데이트
-    this.locationData = this.locationData.map(location => ({
-      ...location,
-      rainfall: Math.floor(Math.random() * 20) + 5 // 5-25 사이의 임의의 강우량
-    }));
-
-    if (this.isPopupVisible) {
-      this.showRainfallPOIs();
-    }
-    this.checkAlertStatus();
-  }
 
   // POI 관련 새로운 메서드들
   private showRainfallPOIs() {
@@ -262,5 +267,51 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       }
     });
     this.rainfallEntities = {};
+  }
+
+  private setDemoValues() {
+    // 현재 시간
+    this.currentRainfall = 5;
+    this.currentStatus = this.getStatus(this.currentRainfall);
+
+    // 3시간 후
+    this.threeHourRainfall = 8;
+    this.threeHourStatus = this.getStatus(this.threeHourRainfall);
+
+    // 6시간 후
+    this.sixHourRainfall = 12;
+    this.sixHourStatus = this.getStatus(this.sixHourRainfall);
+
+    // 12시간 후
+    this.twelveHourRainfall = 15;
+    this.twelveHourStatus = this.getStatus(this.twelveHourRainfall);
+
+    // 데모 값으로 POI 데이터도 업데이트
+    this.locationData = this.locationData.map(location => ({
+      ...location,
+      rainfall: Math.floor(Math.random() * 20) + 5
+    }));
+
+    if (this.isPopupVisible) {
+      this.showRainfallPOIs();
+    }
+
+    this.checkAlertStatus();
+  }
+
+  private checkAlertStatus() {
+    this.showAlert =
+      this.currentRainfall >= 15 ||
+      this.threeHourRainfall >= 15 ||
+      this.sixHourRainfall >= 15 ||
+      this.twelveHourRainfall >= 15;
+  }
+
+
+
+  private fetchAndUpdateData() {
+  }
+
+  private updateSelectedLocationData() {
   }
 }

@@ -25,5 +25,18 @@
     "pathRewrite": {
       "^/api": ""
     }
+  },
+  "/wid": {
+    "target": "http://www.kma.go.kr",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/rain": {
+    "target": "http://182.213.27.103:50017",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
   }
 }

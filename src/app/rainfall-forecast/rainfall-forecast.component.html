@@ -3,25 +3,53 @@
     <h3 class="text-base">강우량 예보</h3>
   </div>
   <div class="p-4 space-y-3">
-    <div *ngFor="let data of rainfallData"
-      class="flex justify-between items-center px-4 py-2 rounded bg-[#202229]  transition-colors">
-      <span class="text-sm box_tit">{{data.displayTime}}</span>
-      <div class="flex items-center box_riWrap ">
-        <span class="box_ri_tit">{{data.amount}}mm</span>
-        <span [style.color]="data.color" class="box_ri_tit">{{data.status}}</span>
+    <!-- 현재 -->
+    <div class="flex justify-between items-center px-4 py-2 rounded bg-[#202229] transition-colors">
+      <span class="text-sm box_tit">현재</span>
+      <div class="flex items-center box_riWrap">
+        <span class="box_ri_tit">{{currentRainfall}}mm</span>
+        <span [style.color]="currentStatus.color" class="box_ri_tit">{{currentStatus.status}}</span>
+      </div>
+    </div>
+
+    <!-- 3시간 후 -->
+    <div class="flex justify-between items-center px-4 py-2 rounded bg-[#202229] transition-colors">
+      <span class="text-sm box_tit">3시간 후</span>
+      <div class="flex items-center box_riWrap">
+        <span class="box_ri_tit">{{threeHourRainfall}}mm</span>
+        <span [style.color]="threeHourStatus.color" class="box_ri_tit">{{threeHourStatus.status}}</span>
+      </div>
+    </div>
+
+    <!-- 6시간 후 -->
+    <div class="flex justify-between items-center px-4 py-2 rounded bg-[#202229] transition-colors">
+      <span class="text-sm box_tit">6시간 후</span>
+      <div class="flex items-center box_riWrap">
+        <span class="box_ri_tit">{{sixHourRainfall}}mm</span>
+        <span [style.color]="sixHourStatus.color" class="box_ri_tit">{{sixHourStatus.status}}</span>
+      </div>
+    </div>
+
+    <!-- 12시간 후 -->
+    <div class="flex justify-between items-center px-4 py-2 rounded bg-[#202229] transition-colors">
+      <span class="text-sm box_tit">12시간 후</span>
+      <div class="flex items-center box_riWrap">
+        <span class="box_ri_tit">{{twelveHourRainfall}}mm</span>
+        <span [style.color]="twelveHourStatus.color" class="box_ri_tit">{{twelveHourStatus.status}}</span>
       </div>
     </div>
   </div>
+
   <div *ngIf="showAlert" class="p-4 border-t border-[#0f0f11]">
     <button
       class="w-full py-3 px-4 bg-red-600 rounded flex items-center justify-center space-x-2 transition-colors"
       (click)="openModal()">
-      <!-- <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24"> -->
-        <!-- <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle> -->
-        <!-- <path class="opacity-75" fill="currentColor" -->
-          <!-- d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"> -->
-        <!-- </path> -->
-      <!-- </svg> -->
+<!--      <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24">-->
+<!--        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>-->
+<!--        <path class="opacity-75" fill="currentColor"-->
+<!--              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">-->
+<!--        </path>-->
+<!--      </svg>-->
       <span class="">강우 경보</span>
     </button>
   </div>

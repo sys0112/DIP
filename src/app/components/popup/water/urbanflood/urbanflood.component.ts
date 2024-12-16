@@ -5,6 +5,7 @@ import { environment } from '../../../../../environments/environment';
 import { GlobalEvtService, analyzeFlood } from '../../../../global-evt.service';
 import { delay } from 'rxjs/operators';
 import { of } from 'rxjs'
+import { RainfallForecastService } from '../../../../rainfall-forecast/rainfall-forecast.service';
 
 declare const $: any;
 declare const Cesium: any;
@@ -156,7 +157,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     selectedRainfall: number = 10;
 
     constructor(
-        public globalEvtSvc: GlobalEvtService) {
+        public globalEvtSvc: GlobalEvtService,
+        private rainfallService: RainfallForecastService,) {
     }
 
   locations: Location[] = [
@@ -277,7 +279,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
         lng: 127.4913119762709
       }
     },
-    
+
   ];
     availableLayers: FloodLayer[] = [
         {
@@ -9650,6 +9652,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
   onLocationChange() {
     // 기존 WMS 레이어 제거
     this.removeWmsLayer();
+    debugger;
+    this.rainfallService.rainFallFcstEvt.emit(this.selectedLocation)
     this.activeLayer = null;
 
     // 기존 모든 DataSource 제거 (POI 포함)

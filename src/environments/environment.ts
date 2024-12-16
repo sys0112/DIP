@@ -8,5 +8,6 @@ export const environment = {
   SECURITY_MODULE_URL: 'http://${DHUB_SECURITY_MODULE_IP}:30000',
   CLIENT_ID: '${YOUR_CLIENT_ID}',
   CLIENT_SECRET: '${YOUR_CLIENT_SECRET}',
-  REDIRECT_URI: 'http://${YOUR_APP_URL}/auth-callback'
+  REDIRECT_URI: 'http://${YOUR_APP_URL}/auth-callback',
+  rainfallAPI : 'http://182.213.27.103:50017',
 };
