@@ -34,6 +34,18 @@ export class HomeComponent implements AfterViewInit {
               private damDataService: DamDataService
               ) {
     this.vworld_key = environment.vworldAPIKey;
+
+    // parse http://localhost:4200/calamityDept, http://localhost:4200/waterDept
+    const url = window.location.href;
+    const urlArr = url.split('/');
+    const urlDept = urlArr[urlArr.length - 1];
+    if (urlDept == 'calamityDept') {
+      this.showMenu = 'calamityDept';
+    } else if (urlDept == 'waterDept') {
+      this.showMenu = 'waterDept';
+    } else {
+      this.showMenu = 'calamityDept';
+    }
   }
 
 
@@ -112,7 +124,5 @@ export class HomeComponent implements AfterViewInit {
   setDeptName(menu: string) {
     this.showMenu = menu;
     this.globalEvtSvc.DeptNameEvt.emit(menu);
-}
-
-
+  }
 }

@@ -18,11 +18,11 @@
       <p>홍수위험지도 정보시스템</p>
     </div>
     <ul class="header-nav">
-      <li [class.active]="showMenu.includes('calamityDept')" (click)="setDeptName('calamityDept')">
-        <a href="#map">홍수통제지도</a>
+      <li [class.active]="showMenu.includes('calamityDept')">
+        <a href="/calamityDept">홍수통제지도</a>
       </li>
-      <li [class.active]="showMenu.includes('waterDept')" (click)="setDeptName('waterDept')">
-        <a href="#map">도시침수지도</a>
+      <li [class.active]="showMenu.includes('waterDept')">
+        <a href="/waterDept">도시침수지도</a>
       </li>
     </ul>
   </header>

@@ -15,6 +15,8 @@ const routes: Routes = [
   { path: 'sewerpipe', component: SewerpipeComponent },
   { path: 'floor', component: FloorComponent },
   { path: 'cctv', component: CctvPageComponent },
+  { path: 'calamityDept', component: HomeComponent },
+  { path: 'waterDept', component: HomeComponent},
   // assets 경로는 라우팅에서 제외
   { path: 'assets', children: [] },  // assets 경로를 위한 빈 라우트
   // 그 외 모든 경로는 gis로 리다이렉트
