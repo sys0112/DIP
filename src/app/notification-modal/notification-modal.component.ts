@@ -52,7 +52,7 @@ export class NotificationModalComponent implements OnInit {
       body: '괴산군 강우량이 20mm 이상으로 호우 예보가 발생되었습니다.', // 이메일 내용
     };
 
-    this.http.post<{ message: string }>('http://182.213.27.103:50016/send-email', emailData)
+    this.http.post<{ message: string }>('http://localhost:50016/send-email', emailData)
       .subscribe({
         next: (response) => alert(response.message), // 성공 메시지
         error: (err) => alert('Error sending email: ' + err.error.message), // 에러 메시지
