@@ -2,6 +2,7 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 
 interface EmergencyContact {
   region: string;
+  email: string;
   mainContact: Contact;
   subContacts: Contact[];
 }
@@ -38,6 +39,7 @@ export class ModalEditEmergencyContactsComponent {
       this.emergencyContacts = [
         {
           region: '충청북도 수자원 관리과',
+          email: 'chungbukcb@gmail.com',
           mainContact: {
             role: '주무관',
             name: '윤종진',
@@ -106,7 +108,8 @@ export class ModalEditEmergencyContactsComponent {
   addNewRegion() {
     this.emergencyContacts.push({
       region: '',
-      mainContact: {
+      email: '',
+        mainContact: {
         role: '',
         name: '',
         department: '',

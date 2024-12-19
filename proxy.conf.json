@@ -32,7 +32,7 @@
     "changeOrigin": true
   },
   "/rain": {
-    "target": "http://localhost:50017",
+    "target": "http://182.213.27.103:50017",
     "secure": false,
     "changeOrigin": true,
     "pathRewrite": {

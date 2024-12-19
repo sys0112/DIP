@@ -3,6 +3,7 @@ import { GlobalEvtService } from '../../../../global-evt.service';
 
 interface EmergencyContact {
   region: string;
+  email: string;
   mainContact: {
     idx : string;
     role: string;
@@ -115,6 +116,7 @@ export class PopupEmergencyContactsComponent implements OnInit{
       this.emergencyContacts = [
         {
           region: '충청북도 수자원 관리과',
+          email: 'chungbukcb@gmail.com',
           mainContact: {
             idx : '1',
             role: '주무관',

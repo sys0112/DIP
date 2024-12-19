@@ -20,6 +20,7 @@
           <div class="region-title-edit">
             <ng-container *ngIf="isEditMode; else regionDisplay">
               <input [(ngModel)]="contact.region" (change)="markAsEdited()" placeholder="지역명" class="edit-input" />
+              <input [(ngModel)]="contact.email" (change)="markAsEdited()" placeholder="이메일" class="edit-input" />
               <button class="delete-btn" (click)="deleteRegion(regionIndex)">삭제</button>
             </ng-container>
             <ng-template #regionDisplay>
