@@ -64,7 +64,10 @@
 }
 
 .region-header {
-  padding:15px;
+  display: flex; /* Flexbox를 사용하여 수평 정렬 */
+  align-items: center; /* 세로 축 기준으로 중앙 정렬 */
+  justify-content: space-between; /* 좌우로 요소를 배치 */
+  padding: 15px;
   margin-bottom: 15px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
