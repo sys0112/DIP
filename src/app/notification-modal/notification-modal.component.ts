@@ -47,7 +47,7 @@ export class NotificationModalComponent implements OnInit {
     const contacts = JSON.parse(savedContacts);
 
      // 이메일 추출 (예: 충북 지역 이메일 가져오기)
-    const contact = contacts.find((c: any) => c.region === '충청북도 수자원 관리과'); // '충북' 지역 검색
+    const contact = contacts.find((c: any) => c.region.includes('충')); // '충북' 지역 검색
     const email = contact?.email || 'default@example.com'; // 이메일이 없으면 기본 값 설정
  
     // 현재 시간 가져오기
@@ -68,7 +68,7 @@ export class NotificationModalComponent implements OnInit {
       body: '괴산군 강우량이 20mm 이상으로 호우 예보가 발생되었습니다.', // 이메일 내용
     };
 
-    this.http.post<{ message: string }>('http://localhost:3000/send-email', emailData)
+    this.http.post<{ message: string }>('http://182.213.27.103:50016/send-email', emailData)
       .subscribe({
         next: (response) => alert(response.message), // 성공 메시지
         error: (err) => alert('Error sending email: ' + err.error.message), // 에러 메시지

@@ -146,13 +146,29 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   }
   
   rainFallDataUpdate(argLocal?: AlertLocation) {
+
+    if (!argLocal) {
+      console.log("argLocal is undefined");
+      return;
+    }
+
+    console.log('Fetching rainfall data for:', argLocal.englishName);
+
     this.rainfallService.getRainfallData(argLocal.englishName).subscribe(data => {
+
       // debugger;
       argLocal.f00 = parseFloat(data.now_tm);
       argLocal.f03 = parseFloat(data.thr_tm);
       argLocal.f06 = parseFloat(data.six_tm);
       argLocal.f12 = parseFloat(data.nin_tm);
       argLocal.readTime = new Date();
+
+      // 각 강수량 값 로그 출력
+      console.log(`Rainfall values for ${argLocal.englishName}:`);
+      console.log(`  f00 (Current rainfall): ${argLocal.f00}`);
+      console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
+      console.log(`  f06 (6-hour rainfall): ${argLocal.f06}`);
+      console.log(`  f12 (12-hour rainfall): ${argLocal.f12}`);
       
       if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
         argLocal.eventTime = new Date();
