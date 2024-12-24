@@ -163,7 +163,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       argLocal.f12 = parseFloat(data.nin_tm);
       argLocal.readTime = new Date();
 
-      // 각 강수량 값 로그 출력
+      //각 강수량 값 로그 출력
       console.log(`Rainfall values for ${argLocal.englishName}:`);
       console.log(`  f00 (Current rainfall): ${argLocal.f00}`);
       console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
@@ -255,10 +255,10 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
       if (advisoryThresholds[duration] !== undefined) {
         if (totalRainfall >= warningThresholds[duration]) {
-          this.setDemoValues();
+          // this.setDemoValues();
           // return `[경보] XX 지역에 ${duration}분 동안 강우량 ${totalRainfall}mm로 호우 경보가 발효되었습니다.`;
         } else if (totalRainfall >= advisoryThresholds[duration]) {
-          this.setDemoValues();
+          // this.setDemoValues();
           // return `[주의보] XX 지역에 ${duration}분 동안 강우량 ${totalRainfall}mm로 호우 주의보가 발효되었습니다.`;
         } else {
           // console.log('nothing ~');

@@ -39,7 +39,7 @@ export class HomeComponent implements AfterViewInit {
     const url = window.location.href;
     const urlArr = url.split('/');
     const urlDept = urlArr[urlArr.length - 1];
-    if (urlDept == 'calamityDept') {
+    if (urlDept == 'calamityDept' || urlDept == 'calamitydept') {
       this.showMenu = 'calamityDept';
     } else if (urlDept == 'waterDept') {
       this.showMenu = 'waterDept';

@@ -56,6 +56,8 @@ export class ModalEditEmergencyContactsComponent {
           ]
         }
       ];
+      // **로컬 스토리지에 기본값 저장**
+      localStorage.setItem('emergencyContacts', JSON.stringify(this.emergencyContacts));
     }
   }
 
