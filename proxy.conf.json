@@ -36,7 +36,7 @@
     "secure": false,
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": ""
+      "^/rain": ""
     }
   }
 }
