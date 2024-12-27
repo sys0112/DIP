@@ -93,3 +93,17 @@ docker load -i ./floods-city.tar &&
 # 컨테이너 실행
 docker run -d -p 50014:80 --name floods-city floods-city
 '
+
+
+# geoserver 실행명령어
+docker run -d \
+  --name geoserver \
+  -p 50012:8080 \
+  -e GEOSERVER_DATA_DIR=/opt/geoserver_data \
+  -e GEOSERVER_ADMIN_USER=admin \
+  -e GEOSERVER_ADMIN_PASSWORD=geoserver \
+  -e CORS_ENABLED=true \
+  -e CORS_ALLOWED_ORIGINS=* \
+  -e CORS_ALLOWED_METHODS=GET,POST,PUT,HEAD,OPTIONS \
+  -v /home/dosiwa/data/geoserver_data:/opt/geoserver_data \
+  docker.osgeo.org/geoserver:2.24.x
