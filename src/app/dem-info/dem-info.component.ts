@@ -100,7 +100,7 @@ export class DamInfoComponent implements OnInit, OnDestroy {
       } else {
         dam.showObj = false;
       }
-    });    
+    });
   }
 
   onDamLevelsChange() {
@@ -126,13 +126,13 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     this.damLevels.forEach(dam => {
       if (this.selectedGroup === "진안군(용담댐)") {
         // 진안군(용담댐)을 선택한 경우: 진안군, 옥천군, 영동군 포함 항목 표시
-        dam.showObj = 
+        dam.showObj =
           dam.facilityName.includes("진안군") ||
           dam.facilityName.includes("옥천군") ||
           dam.facilityName.includes("영동군");
       } else if (this.selectedGroup === "청주시(대청댐)") {
         // 청주시(대청댐)을 선택한 경우: 증평군, 진천군, 음성군, 청주시 포함 항목 표시
-        dam.showObj = 
+        dam.showObj =
           dam.facilityName.includes("증평군") ||
           dam.facilityName.includes("진천군") ||
           dam.facilityName.includes("음성군") ||
@@ -203,7 +203,9 @@ export class DamInfoComponent implements OnInit, OnDestroy {
           outlineWidth: 2,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
+          showBackground: true, // 배경 표시 설정 추가
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5),
+          backgroundPadding: new Cesium.Cartesian2(7, 5) // 배경 패딩 추가
         }
       });
 

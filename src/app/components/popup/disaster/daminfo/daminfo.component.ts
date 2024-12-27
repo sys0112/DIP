@@ -269,7 +269,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
           outlineWidth: 2,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
+          showBackground: true, // 배경 표시 설정 추가
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5),
+          backgroundPadding: new Cesium.Cartesian2(7, 5) // 배경 패딩 추가
         }
       });
 
