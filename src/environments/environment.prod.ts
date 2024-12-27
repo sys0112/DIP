@@ -1,7 +1,7 @@
 export const environment = {
   server :  'http://203.245.2.252',
   vworldAPIKey: 'B02C4260-6747-3DFF-BC31-39F203092038',
-  geoserver : 'http://127.0.0.1:8082/geoserver',
+  geoserver : 'http://182.213.27.103:50012/geoserver',
   apiserver : 'http://203.245.2.252/api',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',
