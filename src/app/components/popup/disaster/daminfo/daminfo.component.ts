@@ -72,7 +72,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   constructor(
     public globalEvtSvc: GlobalEvtService,
-    private damDataService: DamDataService,
+    public damDataService: DamDataService,
     private waterLevelService: WaterLevelService
   ) { }
 
@@ -316,7 +316,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   onRiverSystemGroupChange() {
     this.damLevels.forEach(dam => {
-      if (dam.riverSystem === this.selectedGroupRiver) {
+      if (this.selectedGroupRiver === '') {  // 전체가 선택된 경우
+        dam.showObj = true;
+      } else if (dam.riverSystem === this.selectedGroupRiver) {
         dam.showObj = true;
       } else {
         dam.showObj = false;
@@ -326,7 +328,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.selectedGroup = "";
     this.selectedGroupDam = "";
 
-    this.showDams(); // Add this line
+    this.showDams();
   }
 
   onGroupDamChange() {
@@ -371,4 +373,16 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       'danger': dam.status === '위험'
     };
   }
+  formatDateTime(dateTime: string): string {
+    if (!dateTime) return '';
+
+    const year = dateTime.substring(0, 4);
+    const month = dateTime.substring(4, 6);
+    const day = dateTime.substring(6, 8);
+    const hour = dateTime.substring(8, 10);
+    const minute = dateTime.substring(10, 12);
+
+    return `${year}-${month}-${day}-${hour}:${minute} 갱신`;
+  }
+
 }

@@ -39,6 +39,7 @@ export interface WaterLevelResponse {
     providedIn: 'root', // root 주입으로 앱 전체에서 사용 가능
 })
 export class DamDataService {
+  latestDemTime: string = '';
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -1042,6 +1043,7 @@ export class DamDataService {
         const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
         // console.log('start', start);
         // console.log('end', end);
+        this.latestDemTime = end;
         const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
         return this.http.get<WaterLevelResponse>(url).pipe(
             tap((response) => {

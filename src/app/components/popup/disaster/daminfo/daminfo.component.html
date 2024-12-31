@@ -1,6 +1,6 @@
 <div class="dam-control-panel" [class.collapsed]="isPanelCollapsed" *ngIf="isPopupVisible">
   <div class="panel-header">
-    <h3>하천 수위 정보</h3><small>( 주기 : 10분 )</small>
+    <h3>하천 수위 정보</h3><small>( 주기 : 10분 ) {{formatDateTime(damDataService.latestDemTime)}}</small>
       <div class="control-group">
         <label for="groupName" class="label-right">댐 선택:</label>
         <select id="groupName" [(ngModel)]="selectedGroupDam" (change)="onGroupDamChange()">
