@@ -236,6 +236,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       }
 
       if (this.selectedGroupRiver) {
+        // 전체를 선택했을 때는 모든 댐을 보여줌
+        if (this.selectedGroupRiver === 'ALL') {
+          return true;
+        }
         return dam.riverSystem === this.selectedGroupRiver;
       }
 
@@ -316,7 +320,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   onRiverSystemGroupChange() {
     this.damLevels.forEach(dam => {
-      if (this.selectedGroupRiver === '') {  // 전체가 선택된 경우
+      if (this.selectedGroupRiver === '' || this.selectedGroupRiver === 'ALL') {  // 전체가 선택된 경우
         dam.showObj = true;
       } else if (dam.riverSystem === this.selectedGroupRiver) {
         dam.showObj = true;
