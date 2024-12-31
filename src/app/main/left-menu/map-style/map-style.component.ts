@@ -10615,19 +10615,6 @@ export class MapStyleComponent implements OnInit, OnDestroy{
     this.stopWaterLevelUpdates();
   }
 
-  togglePanel() {
-    this.isPanelCollapsed = !this.isPanelCollapsed;
-  }
-
-  toggleDamLevels() {
-    // 체크박스 상태가 변경될 때마다 전체 제거 후 필요시 다시 생성
-    this.hideDams();
-    if (this.showDamLevels) {
-      this.showDams();
-      this.updateWaterLevels();
-    }
-  }
-
   private showDams() {
     if (!this.viewer) return;
 

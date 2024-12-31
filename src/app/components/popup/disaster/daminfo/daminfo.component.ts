@@ -175,10 +175,11 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   }
 
   private getWaterLevelStatus(level: number): string {
-    // 수위에 따른 상태 결정 (임계값은 실제 상황에 맞게 조정 필요)
-    if (level > 8) return '위험';
-    if (level > 6) return '주의';
-    if (level > 4) return '관심';
+    // @todo 실제 임계값을 참고하여 수정 필요
+    // if (level > 8) return '위험';
+    // if (level > 6) return '주의';
+    // if (level > 4) return '관심';
+    //
     return '정상';
   }
 
@@ -352,5 +353,22 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     });
     this.showDams(); // Add this line
   }
+//   [ngClass]="{
+//   'normal': dam.status === '정상',
+//   'attention': dam.status === '관심',
+//   'warning': dam.status === '주의',
+//   'danger': dam.status === '위험'
+// }"
+  getStatusClass(dam: DamLevel) {
+    if (dam.status === '위험') {
+      console.log('위험');
+    }
 
+    return {
+      'normal': dam.status === '정상',
+      'attention': dam.status === '관심',
+      'warning': dam.status === '주의',
+      'danger': dam.status === '위험'
+    };
+  }
 }

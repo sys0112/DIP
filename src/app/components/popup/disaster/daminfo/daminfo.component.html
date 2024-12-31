@@ -52,16 +52,11 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let dam of damLevels">
-          <tr *ngIf="dam.showObj" 
+          <tr *ngIf="dam.showObj"
               (click)="onDamClick(dam)"
               [class.selected]="selectedDam?.facilityName === dam.facilityName">
             <td>{{ dam.facilityName }}</td>
-            <td [ngClass]="{
-                'normal': dam.status === '정상',
-                'attention': dam.status === '관심',
-                'warning': dam.status === '주의',
-                'danger': dam.status === '위험'
-              }">{{ dam.stage }}</td>
+            <td  [ngClass]="getStatusClass(dam)">{{ dam.stage }}</td>
             <td>{{ dam.currentLevel?.toFixed(2) || '0.00' }}</td>
             <td style="color: #17a2b8">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>
             <td style="color: #ffc107">{{ dam.warningLevels?.caution?.toFixed(2) || '0.00' }}</td>
