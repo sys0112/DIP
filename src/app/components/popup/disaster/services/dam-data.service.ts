@@ -17,6 +17,7 @@ export interface DamLevel {
     longitude: number;
     status?: string;
     orderCode?: number; // 상태 순서
+    damCode?: string;
     groupName?: string; // 지역 이름
     riverSystem?: string // 수계
     showObj?: boolean; // 표시 여부
@@ -921,6 +922,7 @@ export class DamDataService {
       latitude: 36.47787,
       longitude: 127.4807,
       orderCode: 0,
+      damCode : "D",
       groupName: "청주시",
       riverSystem: "K",
       showObj: true
@@ -938,6 +940,7 @@ export class DamDataService {
       latitude: 35.945174,
       longitude: 127.52459,
       orderCode: 0,
+      damCode : "D",
       groupName: "진안군",
       riverSystem: "K",
       showObj: true
@@ -955,6 +958,7 @@ export class DamDataService {
       latitude: 37.00655,
       longitude: 127.9929,
       orderCode: 0,
+      damCode : "D",
       groupName: "충주시",
       riverSystem: "H",
       showObj: true
@@ -972,6 +976,7 @@ export class DamDataService {
       latitude: 36.75938,
       longitude: 127.8433,
       orderCode: 0,
+      damCode : "D",
       groupName: "괴산군",
       riverSystem: "K",
       showObj: true

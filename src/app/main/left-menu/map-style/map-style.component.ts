@@ -16,6 +16,11 @@ export interface WaterLevelResponse {
   links: any[];
 }
 
+export interface DamLevelResponse {
+  content: DamLevelData[];
+  links: any[];
+}
+
 interface RegionStats {
   region: string;
   drainage: number;
@@ -45,6 +50,17 @@ export class WaterLevelService {
     const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
     return this.http.get<WaterLevelResponse>(url);
   }
+
+  getDamLevel(observationCode: string): Observable<DamLevelResponse> {
+    const now = new Date();
+    const end = this.formatDate(now);
+    const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
+    // console.log('start', start);
+    // console.log('end', end);
+    const url = `${this.BASE_URL}/${this.API_KEY}/dam/list/10M/${observationCode}/${start}/${end}.json`;
+    return this.http.get<DamLevelResponse>(url);
+  }
+
   private formatDate(date: Date): string {
     // 10분 빼기
     const adjustedDate = new Date(date.getTime() - 10 * 60 * 1000);
@@ -67,6 +83,18 @@ export interface WaterLevelData {
   fw: string;         // 유량
   links: any[];
 }
+
+export interface DamLevelData {
+  dmobscd: string;    // 관측소 코드
+  ymdhm: string;      // 관측시간
+  swl: string;         // 수위
+  inf: string;         // 유량
+  sfw: string;
+  ecpc: string;
+  tototf: string;
+  links: any[];
+}
+
 interface DamLevel {
   facilityName: string;      // 관측소명
   observationCode: string;   // 관측소 코드

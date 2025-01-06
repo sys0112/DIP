@@ -93,6 +93,12 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     },2000)
   }
 
+  filterByDamCode(code: string): void {
+    this.damLevels.forEach(dam => {
+      dam.showObj = code === '' || dam.damCode === code;
+    });
+  }
+
   ngOnDestroy() {
     this.hideDams();
     this.stopWaterLevelUpdates();
@@ -197,6 +203,22 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
               dam.orderCode = dam.currentLevel;
 
+            } else {
+              // `wl` 값이 공백일 경우 `getDamLevel` 호출
+              this.waterLevelService.getDamLevel(dam.observationCode).subscribe({
+                next: (damResponse) => {
+                  if (damResponse.content && damResponse.content.length > 0) {
+                    const fallbackData = damResponse.content[0];
+                    if (fallbackData.swl !== ' ') {
+                      dam.currentLevel = parseFloat(fallbackData.swl);
+                      dam.orderCode = dam.currentLevel;
+                    }
+                  }
+                },
+                error: (error) => {
+                  console.error('Error fetching fallback water level:', error);
+                }
+              });
             }
             this.updateDamLabel(dam);
           }

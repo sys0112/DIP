@@ -1,7 +1,7 @@
 export const environment = {
   server :  'http://203.245.2.252',
   vworldAPIKey: 'B02C4260-6747-3DFF-BC31-39F203092038',
-  geoserver : 'http://182.213.27.103:50012/geoserver',
+  geoserver : 'http://210.104.148.150/geoserver',
   apiserver : 'http://203.245.2.252/api',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',
@@ -9,5 +9,5 @@ export const environment = {
   CLIENT_ID: '${YOUR_CLIENT_ID}',
   CLIENT_SECRET: '${YOUR_CLIENT_SECRET}',
   REDIRECT_URI: 'http://${YOUR_APP_URL}/auth-callback',
-  rainfallAPI : 'http://127.0.0.1:50017',
+  rainfallAPI : 'http://210.104.148.150',
 };
