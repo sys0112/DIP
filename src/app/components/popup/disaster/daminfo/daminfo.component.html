@@ -1,8 +1,8 @@
 <div class="dam-control-panel" [class.collapsed]="isPanelCollapsed" *ngIf="isPopupVisible">
   <div class="panel-header">
-    <h3>하천 수위 정보</h3><small>( 주기 : 10분 ) {{formatDateTime(damDataService.latestDemTime)}}</small>
+    <button value="" (click)="onGroupChange()" class="damclass"><h3>하천 수위 정보</h3></button><small>( 주기 : 10분 ) {{formatDateTime(damDataService.latestDemTime)}}</small>
       <div class="control-group">
-        <button (click)="filterByDamCode('D')" class="btn btn-primary">댐</button>
+        <button (click)="filterByDamCode('D')" class="damclass"><h3>댐 정보</h3></button>
         <button class="close-button" (click)="closeModal($event)">&times;</button>
       </div>
   </div>

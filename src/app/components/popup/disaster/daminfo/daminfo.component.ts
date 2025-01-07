@@ -180,6 +180,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     }
   }
 
+
   private getWaterLevelStatus(level: number): string {
     // @todo 실제 임계값을 참고하여 수정 필요
     // if (level > 8) return '위험';
@@ -209,8 +210,11 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
                 next: (damResponse) => {
                   if (damResponse.content && damResponse.content.length > 0) {
                     const fallbackData = damResponse.content[0];
+                    dam.currentLevel = 0;
                     if (fallbackData.swl !== ' ') {
                       dam.currentLevel = parseFloat(fallbackData.swl);
+                      dam.inf = parseFloat(fallbackData.inf);
+                      dam.tototf = parseFloat(fallbackData.tototf);
                       dam.orderCode = dam.currentLevel;
                     }
                   }
@@ -276,6 +280,11 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     visibleDams.forEach(dam => {
       if (this.damEntities[dam.facilityName]) return;
 
+      let labelText = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
+      if (dam.dams === 'D') {
+        labelText = `대권역: 한강\n중권역: ${dam.groupName}\n표준유역: ${dam.groupName}\n현재수위: ${dam.currentLevel}\n유입량: ${dam.inf}\n방류량: ${dam.tototf}`;
+      }
+
       const pointEntity = this.viewer.entities.add({
         position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
         point: {
@@ -289,7 +298,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       const labelEntity = this.viewer.entities.add({
         position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
         label: {
-          text: `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`,
+          text: labelText,
           font: "15px Pretendard Bold",
           fillColor: Cesium.Color.WHITE,
           style: Cesium.LabelStyle.FILL_AND_OUTLINE,

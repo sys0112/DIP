@@ -18,6 +18,9 @@ export interface DamLevel {
     status?: string;
     orderCode?: number; // 상태 순서
     damCode?: string;
+    dams?: string;
+    inf?: number;
+    tototf?: number;
     groupName?: string; // 지역 이름
     riverSystem?: string // 수계
     showObj?: boolean; // 표시 여부
@@ -31,9 +34,25 @@ export interface WaterLevelData {
     links: any[];
 }
 
+export interface DamLevelData {
+  dmobscd: string;    // 관측소 코드
+  ymdhm: string;      // 관측시간
+  swl: string;         // 수위
+  inf: string;         // 유량
+  sfw: string;
+  ecpc: string;
+  tototf: string;
+  links: any[];
+}
+
 export interface WaterLevelResponse {
     content: WaterLevelData[];
     links: any[];
+}
+
+export interface DamLevelResponse {
+  content: DamLevelData[];
+  links: any[];
 }
 
 @Injectable({
@@ -923,6 +942,9 @@ export class DamDataService {
       longitude: 127.4807,
       orderCode: 0,
       damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "청주시",
       riverSystem: "K",
       showObj: true
@@ -941,6 +963,9 @@ export class DamDataService {
       longitude: 127.52459,
       orderCode: 0,
       damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "진안군",
       riverSystem: "K",
       showObj: true
@@ -959,6 +984,9 @@ export class DamDataService {
       longitude: 127.9929,
       orderCode: 0,
       damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "충주시",
       riverSystem: "H",
       showObj: true
@@ -977,6 +1005,9 @@ export class DamDataService {
       longitude: 127.8433,
       orderCode: 0,
       damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "괴산군",
       riverSystem: "K",
       showObj: true
@@ -1008,6 +1039,10 @@ export class DamDataService {
     // 수위 데이터 상태 관리
     private waterLevelSubject = new BehaviorSubject<WaterLevelResponse | null>(null);
     waterLevel$ = this.waterLevelSubject.asObservable();
+
+    // 댐 데이터 상태 관리
+    private damLevelSubject = new BehaviorSubject<DamLevelResponse | null>(null);
+    damLevel$ = this.damLevelSubject.asObservable();
 
     private readonly API_KEY = '98FE9053-BB62-431E-ADE6-0BC54AEE023A';
     private readonly BASE_URL = 'https://api.hrfco.go.kr';
@@ -1053,6 +1088,24 @@ export class DamDataService {
         return this.http.get<WaterLevelResponse>(url).pipe(
             tap((response) => {
             this.waterLevelSubject.next(response); // 상태 업데이트
+            })
+        );
+    }
+
+    setDamLevel(damLevel: DamLevelResponse) {
+      this.damLevelSubject.next(damLevel);
+    }
+  
+    getDamLevel(observationCode: string): Observable<DamLevelResponse> {
+        const now = new Date();
+        const end = this.formatDate(now);
+        const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
+        // console.log('start', start);
+        // console.log('end', end);
+        const url = `${this.BASE_URL}/${this.API_KEY}/dam/list/10M/${observationCode}/${start}/${end}.json`;
+          return this.http.get<DamLevelResponse>(url).pipe(
+            tap((damResponse) => {
+            this.damLevelSubject.next(damResponse); // 상태 업데이트
             })
         );
     }
