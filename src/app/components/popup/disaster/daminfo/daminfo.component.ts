@@ -32,7 +32,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
   damLevels: DamLevel[] = [];
   damLevelsPrev: DamLevel[] = [];
-  damLevelsNext: DamLevel[] = [];
+  // damLevelsNext: DamLevel[] = [];
 
   damGroups = [
     { area: "괴산군" },
@@ -178,13 +178,14 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.updateInterval = setInterval(() => {
       this.updateWaterLevels();
 
-    }, 10 * 60 * 1000);
+    // }, 10 * 60 * 1000);
+    }, 1 * 3 * 1000);
 
     // 10분마다 업데이트
     this.updateInterval = setInterval(() => {
       this.updateOnlyDamLevels();
       
-    }, 1 * 3 * 1000);    
+    }, 1 * 30 * 1000);    
   }
 
 
@@ -237,6 +238,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.tempString = 'N';
     this.damLevelsPrev.forEach(dam => {
       if(dam.observationCode == code ) {
+        console.log("000003 : " + dam.observationCode + " p:" + dam.currentLevel + " n:" + waterLevel);
         if( dam.currentLevel < waterLevel ) {
           this.tempString = 'D';
         }   
@@ -263,11 +265,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
               dam.currentLevel = parseFloat(latestData.wl);
               if ( this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
                 this.damLevelsPrev = this.damLevels;
+                console.log("000001 : intial damLevelPrev ----=-=-=-=-=- ");
               }
               dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
-
-
-              console.log("000001 : " + dam.observationCode + " " + dam.diffOld);
+              // console.log("000005 : " + dam.observationCode + " " + dam.diffOld);
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
 
               dam.orderCode = dam.currentLevel;
@@ -310,7 +311,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       // }
       
       // if( this.isFirst ) {
-      sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
+      // sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
       // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장
       //   this.isFirst = false;
       // }
