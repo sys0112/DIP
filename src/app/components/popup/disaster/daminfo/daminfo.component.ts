@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, Injectable, OnInit, OnDestroy }
 import { GlobalEvtService } from 'src/app/global-evt.service';
 import { DamDataService, DamLevel} from '../services/dam-data.service';
 import { WaterLevelService } from '../../../../main/left-menu/map-style/map-style.component';
+import { ThisReceiver } from '@angular/compiler';
 
 export interface WaterLevelData {
   wlobscd: string;    // 관측소 코드
@@ -64,9 +65,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   selectedGroupDam: string = '';
   selectedGroupRiver: string = '';
   isPanelCollapsed = false;
+  tempString: string = '';
   // isFirst = true;
-  waterTimeStampf = Date.now();
-  waterTimeStamps = Date.now();
 
 
   selectedDam: DamLevel | null = null;
@@ -184,7 +184,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.updateInterval = setInterval(() => {
       this.updateOnlyDamLevels();
       
-    }, 1 * 2 * 1000);    
+    }, 1 * 3 * 1000);    
   }
 
 
@@ -233,9 +233,25 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     });
   }
 
+  private updateCheckWaterLevels(code, waterLevel) {
+    this.tempString = 'N';
+    this.damLevelsPrev.forEach(dam => {
+      if(dam.observationCode == code ) {
+        if( dam.currentLevel < waterLevel ) {
+          this.tempString = 'D';
+        }   
+        if( dam.currentLevel > waterLevel ) {
+          this.tempString = 'U';
+        }
+        this.tempString = 'N';
+      }
+    });
+    return this.tempString;
+  }
+
+
 
   private updateWaterLevels() {
-    this.waterTimeStamps = Date.now();
     this.damLevels.forEach(dam => {
       this.damDataService.getWaterLevel(dam.observationCode).subscribe({
         next: (response) => {
@@ -245,6 +261,13 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
             dam.status = this.getWaterLevelStatus(0);
             if (latestData.wl !== ' ') {
               dam.currentLevel = parseFloat(latestData.wl);
+              if ( this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+                this.damLevelsPrev = this.damLevels;
+              }
+              dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
+
+
+              console.log("000001 : " + dam.observationCode + " " + dam.diffOld);
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
 
               dam.orderCode = dam.currentLevel;
@@ -277,14 +300,14 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
       // console.log(this.damLevels);
     
-      if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
-        if (this.damLevelsNext instanceof Array && this.damLevelsNext.length === 0) {
-          this.damLevelsNext = this.damLevels;
-        }
-        this.damLevelsPrev = this.damLevelsNext;
-      } else {
-        this.damLevelsNext = this.damLevels;
-      }
+      // if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+      //   if (this.damLevelsNext instanceof Array && this.damLevelsNext.length === 0) {
+      //     this.damLevelsNext = this.damLevels;
+      //   }
+      //   this.damLevelsPrev = this.damLevelsNext;
+      // } else {
+      //   this.damLevelsNext = this.damLevels;
+      // }
       
       // if( this.isFirst ) {
       sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
