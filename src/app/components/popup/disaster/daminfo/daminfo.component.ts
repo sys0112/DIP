@@ -178,14 +178,14 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.updateInterval = setInterval(() => {
       this.updateWaterLevels();
 
-    // }, 10 * 60 * 1000);
-    }, 1 * 3 * 1000);
+    }, 10 * 60 * 1000);
+    // }, 1 * 3 * 1000);
 
     // 10분마다 업데이트
     this.updateInterval = setInterval(() => {
       this.updateOnlyDamLevels();
       
-    }, 1 * 30 * 1000);    
+    }, 1 * 3 * 1000);    
   }
 
 
