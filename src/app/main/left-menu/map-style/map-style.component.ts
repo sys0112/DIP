@@ -109,6 +109,10 @@ interface DamLevel {
   longitude: number;
   status?: string;
   orderCode?: number;    // 순서
+  damCode?: string;
+  dams?: string;
+  inf?: number;
+  tototf?: number;
   groupName?: string;    // 지역, 그룹
   riverSystem?: string;  // 하천수계
   showObj: boolean;
@@ -10472,6 +10476,10 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 36.47787,
       longitude: 127.4807,
       orderCode: 0,
+      damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "청주시",
       riverSystem: "K",
       showObj: true
@@ -10489,6 +10497,10 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 35.945174,
       longitude: 127.52459,
       orderCode: 0,
+      damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "진안군",
       riverSystem: "K",
       showObj: true
@@ -10506,6 +10518,10 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 37.00655,
       longitude: 127.9929,
       orderCode: 0,
+      damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "충주시",
       riverSystem: "H",
       showObj: true
@@ -10523,6 +10539,10 @@ export class MapStyleComponent implements OnInit, OnDestroy{
       latitude: 36.75938,
       longitude: 127.8433,
       orderCode: 0,
+      damCode : "D",
+      dams : "D",
+      inf : 0,
+      tototf : 0,
       groupName: "괴산군",
       riverSystem: "K",
       showObj: true

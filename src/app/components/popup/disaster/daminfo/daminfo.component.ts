@@ -30,6 +30,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   @Output() showDamLevelsChange = new EventEmitter<boolean>();
 
   damLevels: DamLevel[] = [];
+  damLevelsPrev: DamLevel[] = [];
+  damLevelsNext: DamLevel[] = [];
 
   damGroups = [
     { area: "괴산군" },
@@ -62,6 +64,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   selectedGroupDam: string = '';
   selectedGroupRiver: string = '';
   isPanelCollapsed = false;
+  isFirst = true;
+
+
   selectedDam: DamLevel | null = null;
   private updateInterval: any;
   private damEntities: { [key: string]: { point: any; label: any } } = {};
@@ -97,6 +102,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.damLevels.forEach(dam => {
       dam.showObj = code === '' || dam.damCode === code;
     });
+    this.showDams(); // Add this line
   }
 
   ngOnDestroy() {
@@ -169,7 +175,14 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     // 10분마다 업데이트
     this.updateInterval = setInterval(() => {
       this.updateWaterLevels();
+
     }, 10 * 60 * 1000);
+
+    // 10분마다 업데이트
+    this.updateInterval = setInterval(() => {
+      this.updateOnlyDamLevels();
+      
+    }, 1 * 2 * 1000);    
   }
 
 
@@ -190,9 +203,38 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     return '정상';
   }
 
+  private updateOnlyDamLevels() {
+    // this.damLevels =  JSON.parse(sessionStorage.getItem("damInfo"));
+    this.damLevels.forEach(dam => {
+      console.log("0000001");
+      if( dam.damCode == 'D') {
+        
+        this.damDataService.getDamLevel(dam.observationCode).subscribe({
+          next: (damResponse) => {
+            if (damResponse.content && damResponse.content.length > 0) {
+              const fallbackData = damResponse.content[0];
+              if (fallbackData.swl !== ' ') {
+                dam.currentLevel = parseFloat(fallbackData.swl);
+                dam.inf = parseFloat(fallbackData.inf);
+                dam.tototf = parseFloat(fallbackData.tototf);
+                dam.orderCode = dam.currentLevel;
+              }
+            }
+          },
+          error: (error) => {
+            console.error('Error fetching fallback water level:', error);
+          }
+        
+        });
+        console.log("0000002");
+      }
+    });
+  }
+
+
   private updateWaterLevels() {
     this.damLevels.forEach(dam => {
-      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
+      this.damDataService.getWaterLevel(dam.observationCode).subscribe({
         next: (response) => {
           if (response.content && response.content.length > 0) {
             const latestData = response.content[0];
@@ -203,14 +245,12 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
 
               dam.orderCode = dam.currentLevel;
-
             } else {
               // `wl` 값이 공백일 경우 `getDamLevel` 호출
-              this.waterLevelService.getDamLevel(dam.observationCode).subscribe({
+              this.damDataService.getDamLevel(dam.observationCode).subscribe({
                 next: (damResponse) => {
                   if (damResponse.content && damResponse.content.length > 0) {
                     const fallbackData = damResponse.content[0];
-                    dam.currentLevel = 0;
                     if (fallbackData.swl !== ' ') {
                       dam.currentLevel = parseFloat(fallbackData.swl);
                       dam.inf = parseFloat(fallbackData.inf);
@@ -233,9 +273,19 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       });
       this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
       // console.log(this.damLevels);
+      this.damLevelsPrev = this.damLevels;
+      this.damLevelsNext = this.damLevels;
+      // if( this.isFirst ) {
+      sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
+      // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장
+      //   this.isFirst = false;
+      // }
+
+
+      // sessionStorage에서 가져온 JSON 문자열을 다시 객체로 변환
+      // const retrievedObject = JSON.parse(sessionStorage.getItem("myObject"));
 
     });
-
   }
 
   showDams() {

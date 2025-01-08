@@ -60,6 +60,8 @@ export interface DamLevelResponse {
 })
 export class DamDataService {
   latestDemTime: string = '';
+
+  
   damLevels: DamLevel[] = [
     {
       facilityName: "단양군(단양1교)",
@@ -1036,13 +1038,13 @@ export class DamDataService {
     // 구독 가능한 Observable 제공
     damLevels$ = this.damLevelsSubject.asObservable();
 
-    // 수위 데이터 상태 관리
-    private waterLevelSubject = new BehaviorSubject<WaterLevelResponse | null>(null);
-    waterLevel$ = this.waterLevelSubject.asObservable();
+    // // 수위 데이터 상태 관리
+    // private waterLevelSubject = new BehaviorSubject<WaterLevelResponse | null>(null);
+    // waterLevel$ = this.waterLevelSubject.asObservable();
 
-    // 댐 데이터 상태 관리
-    private damLevelSubject = new BehaviorSubject<DamLevelResponse | null>(null);
-    damLevel$ = this.damLevelSubject.asObservable();
+    // // 댐 데이터 상태 관리
+    // private damLevelSubject = new BehaviorSubject<DamLevelResponse | null>(null);
+    // damLevel$ = this.damLevelSubject.asObservable();
 
     private readonly API_KEY = '98FE9053-BB62-431E-ADE6-0BC54AEE023A';
     private readonly BASE_URL = 'https://api.hrfco.go.kr';
@@ -1069,13 +1071,13 @@ export class DamDataService {
         this.damLevelsSubject.next(damLevels); // 데이터 전송
     }
 
-    getDamLevels(): DamLevel[] {
-        return this.damLevelsSubject.getValue();
-    }
+    // getDamLevels(): DamLevel[] {
+    //     return this.damLevelsSubject.getValue();
+    // }
 
-    setWaterLevel(waterLevel: WaterLevelResponse) {
-        this.waterLevelSubject.next(waterLevel);
-    }
+    // setWaterLevel(waterLevel: WaterLevelResponse) {
+    //     this.waterLevelSubject.next(waterLevel);
+    // }
 
     getWaterLevel(observationCode: string): Observable<WaterLevelResponse> {
         const now = new Date();
@@ -1085,28 +1087,25 @@ export class DamDataService {
         // console.log('end', end);
         this.latestDemTime = end;
         const url = `${this.BASE_URL}/${this.API_KEY}/waterlevel/list/10M/${observationCode}/${start}/${end}.json`;
-        return this.http.get<WaterLevelResponse>(url).pipe(
-            tap((response) => {
-            this.waterLevelSubject.next(response); // 상태 업데이트
-            })
-        );
+        return this.http.get<WaterLevelResponse>(url); 
+        //     .pipe(
+        //     tap((response) => {
+        //     this.waterLevelSubject.next(response); // 상태 업데이트
+        //     })
+        // );
     }
 
-    setDamLevel(damLevel: DamLevelResponse) {
-      this.damLevelSubject.next(damLevel);
-    }
+    // setDamLevel(damLevel: DamLevelResponse) {
+    //   this.damLevelSubject.next(damLevel);
+    // }
   
     getDamLevel(observationCode: string): Observable<DamLevelResponse> {
-        const now = new Date();
-        const end = this.formatDate(now);
-        const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
-        // console.log('start', start);
-        // console.log('end', end);
-        const url = `${this.BASE_URL}/${this.API_KEY}/dam/list/10M/${observationCode}/${start}/${end}.json`;
-          return this.http.get<DamLevelResponse>(url).pipe(
-            tap((damResponse) => {
-            this.damLevelSubject.next(damResponse); // 상태 업데이트
-            })
-        );
-    }
+      const now = new Date();
+      const end = this.formatDate(now);
+      const start = this.formatDate(new Date(now.getTime() - 24 * 60 * 60 * 1000)); // 24시간 전
+      // console.log('start', start);
+      // console.log('end', end);
+      const url = `${this.BASE_URL}/${this.API_KEY}/dam/list/10M/${observationCode}/${start}/${end}.json`;
+      return this.http.get<DamLevelResponse>(url);
+}
 }
