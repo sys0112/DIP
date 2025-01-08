@@ -64,7 +64,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   selectedGroupDam: string = '';
   selectedGroupRiver: string = '';
   isPanelCollapsed = false;
-  isFirst = true;
+  // isFirst = true;
+  waterTimeStampf = Date.now();
+  waterTimeStamps = Date.now();
 
 
   selectedDam: DamLevel | null = null;
@@ -206,7 +208,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   private updateOnlyDamLevels() {
     // this.damLevels =  JSON.parse(sessionStorage.getItem("damInfo"));
     this.damLevels.forEach(dam => {
-      console.log("0000001");
+      // console.log("0000001");
       if( dam.damCode == 'D') {
         
         this.damDataService.getDamLevel(dam.observationCode).subscribe({
@@ -226,13 +228,14 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
           }
         
         });
-        console.log("0000002");
+        // console.log("0000002");
       }
     });
   }
 
 
   private updateWaterLevels() {
+    this.waterTimeStamps = Date.now();
     this.damLevels.forEach(dam => {
       this.damDataService.getWaterLevel(dam.observationCode).subscribe({
         next: (response) => {
@@ -273,8 +276,16 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       });
       this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
       // console.log(this.damLevels);
-      this.damLevelsPrev = this.damLevels;
-      this.damLevelsNext = this.damLevels;
+    
+      if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+        if (this.damLevelsNext instanceof Array && this.damLevelsNext.length === 0) {
+          this.damLevelsNext = this.damLevels;
+        }
+        this.damLevelsPrev = this.damLevelsNext;
+      } else {
+        this.damLevelsNext = this.damLevels;
+      }
+      
       // if( this.isFirst ) {
       sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
       // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장

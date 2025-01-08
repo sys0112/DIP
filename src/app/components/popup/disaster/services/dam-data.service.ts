@@ -24,6 +24,7 @@ export interface DamLevel {
     groupName?: string; // 지역 이름
     riverSystem?: string // 수계
     showObj?: boolean; // 표시 여부
+    diffOld?: string;
 }
 
 export interface WaterLevelData {
@@ -78,7 +79,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(탄금교)",
@@ -95,7 +97,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(상진대교)",
@@ -112,7 +115,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(명서교)",
@@ -129,7 +133,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "괴산군(수전교)",
@@ -146,7 +151,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "괴산군",
       riverSystem: "H",
-      showObj:true
+      showObj:true,
+      diffOld: 'N'
     },
     {
       facilityName: "제천시(청풍교)",
@@ -163,7 +169,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "제천시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(목계교)",
@@ -180,7 +187,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(팔봉교)",
@@ -197,7 +205,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(향산리)",
@@ -214,7 +223,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(초강교)",
@@ -231,7 +241,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(여암교)",
@@ -248,7 +259,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "증평군(반탄교)",
@@ -265,7 +277,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "증평군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(호탄리)",
@@ -282,7 +295,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(심천교)",
@@ -299,7 +313,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "옥천군(이원대교)",
@@ -316,7 +331,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "옥천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "보은군(산성교)",
@@ -333,7 +349,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "보은군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "보은군(이평교)",
@@ -350,7 +367,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "보은군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "보은군(탄부교)",
@@ -367,7 +385,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "보은군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "옥천군(산계교)",
@@ -384,7 +403,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "옥천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(흥덕교)",
@@ -401,7 +421,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(팔결교)",
@@ -418,7 +439,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(환희교)",
@@ -435,7 +457,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(미호천교)",
@@ -452,7 +475,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진천군(신정교)",
@@ -469,7 +493,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "진천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "괴산군(목도교)",
@@ -486,7 +511,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "괴산군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(오사리)",
@@ -503,7 +529,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(북벽교)",
@@ -520,7 +547,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "옥천군(산계리)",
@@ -537,7 +565,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "옥천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(금상교)",
@@ -554,7 +583,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(율리)",
@@ -571,7 +601,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(양강교)",
@@ -588,7 +619,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(영동제2교)",
@@ -605,7 +637,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "영동군(백화교)",
@@ -622,7 +655,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "영동군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "제천시(부수동교)",
@@ -639,7 +673,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "제천시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "제천시(팔송교)",
@@ -656,7 +691,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "제천시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "제천시(구곡교)",
@@ -673,7 +709,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "제천시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "괴산군(비도교)",
@@ -690,7 +727,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "괴산군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(국원대교)",
@@ -707,7 +745,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "괴산군(추산교)",
@@ -724,7 +763,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "괴산군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(우화교)",
@@ -741,7 +781,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(옥화1교)",
@@ -758,7 +799,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "보은군(대양교)",
@@ -775,7 +817,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "보은군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(덕천교)",
@@ -792,7 +835,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "단양군(가대교)",
@@ -809,7 +853,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "단양군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진천군(금곡교)",
@@ -826,7 +871,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "진천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(용평교)",
@@ -843,7 +889,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진천군(가산교)",
@@ -860,7 +907,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "진천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진천군(인산리)",
@@ -877,7 +925,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "진천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진천군(오갑교)",
@@ -894,7 +943,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "진천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "옥천군(옥각교)",
@@ -911,7 +961,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "옥천군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "음성군(총천교)",
@@ -928,7 +979,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "음성군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "청주시(대청댐)",
@@ -949,7 +1001,8 @@ export class DamDataService {
       tototf : 0,
       groupName: "청주시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "진안군(용담댐)",
@@ -970,7 +1023,8 @@ export class DamDataService {
       tototf : 0,
       groupName: "진안군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "충주시(충주댐)",
@@ -991,7 +1045,8 @@ export class DamDataService {
       tototf : 0,
       groupName: "충주시",
       riverSystem: "H",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "괴산군(괴산댐)",
@@ -1012,7 +1067,8 @@ export class DamDataService {
       tototf : 0,
       groupName: "괴산군",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     },
     {
       facilityName: "세종시(상조천교)",
@@ -1029,7 +1085,8 @@ export class DamDataService {
       orderCode: 0,
       groupName: "세종시",
       riverSystem: "K",
-      showObj: true
+      showObj: true,
+      diffOld: 'N'
     }
   ];
 
