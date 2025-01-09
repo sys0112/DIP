@@ -469,10 +469,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     this.showDams(); // Add this line
   }
 
-  bbb(ccc)
+  getArrowCodeCharacter(upAndDown)
   {
-    if (ccc == 'U') return '↑'
-    if (ccc == 'D') return '↓'
+    if (upAndDown == 'U') return '↑'
+    if (upAndDown == 'D') return '↓'
     return '';
   }
 
