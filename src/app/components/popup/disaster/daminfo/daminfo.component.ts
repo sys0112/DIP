@@ -229,29 +229,61 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
           }
         
         });
-        // console.log("0000002");
       }
     });
   }
+  
+
 
   private updateCheckWaterLevels(code, waterLevel) {
-    this.tempString = 'N';
-    this.damLevelsPrev.forEach(dam => {
-      if(dam.observationCode == code ) {
-        console.log("000003 : " + dam.observationCode + " p:" + dam.currentLevel + " n:" + waterLevel);
-        if( dam.currentLevel < waterLevel ) {
-          this.tempString = 'D';
-        }   
-        if( dam.currentLevel > waterLevel ) {
-          this.tempString = 'U';
+    for (const dam of this.damLevelsPrev) {
+      if (dam.observationCode === code) {
+        // console.log(`000003 : ${dam.observationCode} p:${dam.currentLevel} n:${waterLevel}`);
+        if (dam.currentLevel < waterLevel) {
+          return 'D';
         }
-        this.tempString = 'N';
+        if (dam.currentLevel > waterLevel) {
+          return 'U';
+        }
       }
-    });
-    return this.tempString;
+    }
+    return 'N'; // 조건에 맞는 dam이 없을 경우
   }
 
 
+
+  private setDistributeArrayBasedOnTime() 
+  {
+    const now = new Date();
+    const minutes = now.getMinutes();
+    // 10분 단위 인덱스 계산 (0부터 5까지)
+    const index = Math.floor(minutes / 10);
+    // 해당 인덱스에 복사
+    sessionStorage.setItem("damPrev" + index , JSON.stringify(this.damLevels));
+//    result[index] = a[index];
+  // 테스트
+  }
+
+  private getDistributeArrayBasedOnTime() 
+  {
+    const now = new Date();
+    const minutes = now.getMinutes();
+    // 10분 단위 인덱스 계산 (0부터 5까지)
+    let index = Math.floor(minutes / 10);
+    let beforeIndex = 0;
+    if ( index == 0 ) {
+      beforeIndex = 5;
+    } else {
+      beforeIndex = index - 1;
+    } 
+    // 해당 인덱스에 복사
+    const data = sessionStorage.getItem("damPrev" + beforeIndex);
+    console.log(`get time index : ${beforeIndex}`); 
+    // 데이터를 복원하여 리턴
+    return data ? JSON.parse(data) : null;
+//    result[index] = a[index];
+  // 테스트
+  }
 
   private updateWaterLevels() {
     this.damLevels.forEach(dam => {
@@ -264,8 +296,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
             if (latestData.wl !== ' ') {
               dam.currentLevel = parseFloat(latestData.wl);
               if ( this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
-                this.damLevelsPrev = this.damLevels;
+                // this.damLevelsPrev = this.damLevels;
+                this.damLevelsPrev = Array.from(this.damLevels);
                 console.log("000001 : intial damLevelPrev ----=-=-=-=-=- ");
+              } else {
               }
               dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
               // console.log("000005 : " + dam.observationCode + " " + dam.diffOld);
@@ -309,7 +343,6 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       // } else {
       //   this.damLevelsNext = this.damLevels;
       // }
-      
       // if( this.isFirst ) {
       // sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
       // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장
@@ -321,6 +354,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       // const retrievedObject = JSON.parse(sessionStorage.getItem("myObject"));
 
     });
+    this.setDistributeArrayBasedOnTime();
+    this.damLevelsPrev = this.getDistributeArrayBasedOnTime();
   }
 
   showDams() {
@@ -432,6 +467,13 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
     });
     this.showDams(); // Add this line
+  }
+
+  bbb(ccc)
+  {
+    if (ccc == 'U') return '↑'
+    if (ccc == 'D') return '↓'
+    return '';
   }
 
   onRiverSystemGroupChange() {
