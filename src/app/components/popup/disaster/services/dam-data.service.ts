@@ -26,6 +26,9 @@ export interface DamLevel {
     riverSystem?: string // 수계
     showObj?: boolean; // 표시 여부
     diffOld?: string;
+    diffOldInf?: string;
+    diffOldTotof?: string;
+    diffOldSfw?: string;
 }
 
 export interface WaterLevelData {
@@ -1004,7 +1007,10 @@ export class DamDataService {
       groupName: "청주시",
       riverSystem: "K",
       showObj: true,
-      diffOld: 'N'
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
     },
     {
       facilityName: "진안군(용담댐)",
@@ -1027,7 +1033,10 @@ export class DamDataService {
       groupName: "진안군",
       riverSystem: "K",
       showObj: true,
-      diffOld: 'N'
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
     },
     {
       facilityName: "충주시(충주댐)",
@@ -1050,7 +1059,10 @@ export class DamDataService {
       groupName: "충주시",
       riverSystem: "H",
       showObj: true,
-      diffOld: 'N'
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
     },
     {
       facilityName: "괴산군(괴산댐)",
@@ -1073,7 +1085,10 @@ export class DamDataService {
       groupName: "괴산군",
       riverSystem: "K",
       showObj: true,
-      diffOld: 'N'
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
     },
     {
       facilityName: "세종시(상조천교)",

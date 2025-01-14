@@ -66,9 +66,21 @@
               <span *ngIf="dam.diffOld === 'D'" style="color: blue;">↓</span>
             </td>
 
-            <td *ngIf="isDamSelected">{{ dam.sfw?.toFixed(2) || '0.00' }}</td>
-            <td *ngIf="isDamSelected">{{ dam.inf?.toFixed(2) || '0.00' }}</td>
-            <td *ngIf="isDamSelected">{{ dam.tototf?.toFixed(2) || '0.00' }}</td>
+            <td *ngIf="isDamSelected">
+              {{ dam.sfw?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldSfw === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldSfw === 'D'" style="color: blue;">↓</span>
+            </td>
+            <td *ngIf="isDamSelected">
+              {{ dam.inf?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldInf === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldInf === 'D'" style="color: blue;">↓</span>
+            </td>
+            <td *ngIf="isDamSelected">
+              {{ dam.tototf?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldTotof === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldTotof === 'D'" style="color: blue;">↓</span>
+            </td>
             
 
             <td *ngIf="!isDamSelected" style="color: #17a2b8">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>

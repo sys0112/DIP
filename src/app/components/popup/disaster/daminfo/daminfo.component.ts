@@ -291,6 +291,51 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     return 'N'; // 조건에 맞는 dam이 없을 경우
   }
 
+  private updateCheckInf(code, Daminf) {
+    for (const dam of this.damLevelsPrev) {
+      if (dam.observationCode === code) {
+        // console.log(`000003 : ${dam.observationCode} p:${dam.currentLevel} n:${waterLevel}`);
+        if (dam.inf < Daminf) {
+          return 'D';
+        }
+        if (dam.inf > Daminf) {
+          return 'U';
+        }
+      }
+    }
+    return 'N'; // 조건에 맞는 dam이 없을 경우
+  }
+
+  private updateCheckTototf(code, Damtototf) {
+    for (const dam of this.damLevelsPrev) {
+      if (dam.observationCode === code) {
+        // console.log(`000003 : ${dam.observationCode} p:${dam.currentLevel} n:${waterLevel}`);
+        if (dam.tototf < Damtototf) {
+          return 'D';
+        }
+        if (dam.tototf > Damtototf) {
+          return 'U';
+        }
+      }
+    }
+    return 'N'; // 조건에 맞는 dam이 없을 경우
+  }
+
+  private updateCheckSfw(code, Damsfw) {
+    for (const dam of this.damLevelsPrev) {
+      if (dam.observationCode === code) {
+        // console.log(`000003 : ${dam.observationCode} p:${dam.currentLevel} n:${waterLevel}`);
+        if (dam.sfw < Damsfw) {
+          return 'D';
+        }
+        if (dam.sfw > Damsfw) {
+          return 'U';
+        }
+      }
+    }
+    return 'N'; // 조건에 맞는 dam이 없을 경우
+  }
+
 
 
   private setDistributeArrayBasedOnTime() 
@@ -440,6 +485,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
                       }
   
                       dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
+                      dam.diffOldInf = this.updateCheckInf(dam.observationCode, dam.inf);
+                      dam.diffOldTotof = this.updateCheckTototf(dam.observationCode, dam.tototf);
+                      dam.diffOldSfw = this.updateCheckSfw(dam.observationCode, dam.sfw);
                     }
                   }
                 },
