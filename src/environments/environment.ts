@@ -9,6 +9,6 @@ export const environment = {
   CLIENT_ID: '${YOUR_CLIENT_ID}',
   CLIENT_SECRET: '${YOUR_CLIENT_SECRET}',
   REDIRECT_URI: 'http://${YOUR_APP_URL}/auth-callback',
-  // rainfallAPI : 'http://210.104.148.150',
-  rainfallAPI : 'http://182.213.27.103:50017',
+  rainfallAPI : 'http://210.104.148.150',
+  // rainfallAPI : 'http://182.213.27.103:50017',
 };

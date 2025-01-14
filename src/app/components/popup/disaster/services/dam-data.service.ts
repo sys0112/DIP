@@ -21,6 +21,7 @@ export interface DamLevel {
     dams?: string;
     inf?: number;
     tototf?: number;
+    sfw?: number;
     groupName?: string; // 지역 이름
     riverSystem?: string // 수계
     showObj?: boolean; // 표시 여부
@@ -999,6 +1000,7 @@ export class DamDataService {
       dams : "D",
       inf : 0,
       tototf : 0,
+      sfw : 0,
       groupName: "청주시",
       riverSystem: "K",
       showObj: true,
@@ -1021,6 +1023,7 @@ export class DamDataService {
       dams : "D",
       inf : 0,
       tototf : 0,
+      sfw : 0,
       groupName: "진안군",
       riverSystem: "K",
       showObj: true,
@@ -1043,6 +1046,7 @@ export class DamDataService {
       dams : "D",
       inf : 0,
       tototf : 0,
+      sfw : 0,
       groupName: "충주시",
       riverSystem: "H",
       showObj: true,
@@ -1065,6 +1069,7 @@ export class DamDataService {
       dams : "D",
       inf : 0,
       tototf : 0,
+      sfw : 0,
       groupName: "괴산군",
       riverSystem: "K",
       showObj: true,

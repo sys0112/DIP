@@ -65,8 +65,18 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   selectedGroupDam: string = '';
   selectedGroupRiver: string = '';
   isPanelCollapsed = false;
+  isDamSelected: boolean = false;
   tempString: string = '';
   // isFirst = true;
+
+  tableHeaders: string[] = [
+    '관측소명',
+    '단계',
+    '수위',
+    '관심',
+    '주의',
+    '심각',
+  ];
 
 
   selectedDam: DamLevel | null = null;
@@ -101,10 +111,41 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   }
 
   filterByDamCode(code: string): void {
+    if (code === 'D') {
+      this.isDamSelected = true;
+      this.tableHeaders = [
+        '관측소명',
+        '단계',
+        '현재수위',
+        '계획홍수위',
+        '유입량',
+        '방유량',
+      ];
+    } else {
+      this.isDamSelected = false;
+      this.tableHeaders = [
+        '관측소명',
+        '단계',
+        '수위',
+        '관심',
+        '주의',
+        '심각',
+      ];
+    }
+
+    // 댐 데이터 필터링
     this.damLevels.forEach(dam => {
       dam.showObj = code === '' || dam.damCode === code;
     });
+
     this.showDams(); // Add this line
+  }
+
+    // Select a specific dam
+    selectDam(dam: any) {
+    this.selectedDam = dam;
+    this.isDamSelected = true;
+    this.filterByDamCode('D');  // Call the filter method to show dam-related data
   }
 
   ngOnDestroy() {
@@ -285,6 +326,79 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   // 테스트
   }
 
+  // private updateWaterLevels() {
+  //   this.damLevels.forEach(dam => {
+  //     this.damDataService.getWaterLevel(dam.observationCode).subscribe({
+  //       next: (response) => {
+  //         if (response.content && response.content.length > 0) {
+  //           const latestData = response.content[0];
+  //           dam.currentLevel = 0;
+  //           dam.status = this.getWaterLevelStatus(0);
+  //           if (latestData.wl !== ' ') {
+  //             dam.currentLevel = parseFloat(latestData.wl);
+  //             if ( this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+  //               // this.damLevelsPrev = this.damLevels;
+  //               this.damLevelsPrev = Array.from(this.damLevels);
+  //               console.log("000001 : intial damLevelPrev ----=-=-=-=-=- ");
+  //             } else {
+  //             }
+  //             dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
+  //             // console.log("000005 : " + dam.observationCode + " " + dam.diffOld);
+  //             dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
+
+  //             dam.orderCode = dam.currentLevel;
+  //           } else {
+  //             // `wl` 값이 공백일 경우 `getDamLevel` 호출
+  //             this.damDataService.getDamLevel(dam.observationCode).subscribe({
+  //               next: (damResponse) => {
+  //                 if (damResponse.content && damResponse.content.length > 0) {
+  //                   const fallbackData = damResponse.content[0];
+  //                   if (fallbackData.swl !== ' ') {
+  //                     dam.currentLevel = parseFloat(fallbackData.swl);
+  //                     dam.inf = parseFloat(fallbackData.inf);
+  //                     dam.tototf = parseFloat(fallbackData.tototf);
+  //                     dam.orderCode = dam.currentLevel;
+  //                   }
+  //                 }
+  //               },
+  //               error: (error) => {
+  //                 console.error('Error fetching fallback water level:', error);
+  //               }
+  //             });
+  //           }
+  //           this.updateDamLabel(dam);
+  //         }
+  //       },
+  //       error: (error) => {
+  //         console.error('Error fetching water level:', error);
+  //       }
+  //     });
+  //     this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
+  //     // console.log(this.damLevels);
+    
+  //     // if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+  //     //   if (this.damLevelsNext instanceof Array && this.damLevelsNext.length === 0) {
+  //     //     this.damLevelsNext = this.damLevels;
+  //     //   }
+  //     //   this.damLevelsPrev = this.damLevelsNext;
+  //     // } else {
+  //     //   this.damLevelsNext = this.damLevels;
+  //     // }
+  //     // if( this.isFirst ) {
+  //     // sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
+  //     // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장
+  //     //   this.isFirst = false;
+  //     // }
+
+
+  //     // sessionStorage에서 가져온 JSON 문자열을 다시 객체로 변환
+  //     // const retrievedObject = JSON.parse(sessionStorage.getItem("myObject"));
+
+  //   });
+  //   this.setDistributeArrayBasedOnTime();
+  //   this.damLevelsPrev = this.getDistributeArrayBasedOnTime();
+  // }
+
   private updateWaterLevels() {
     this.damLevels.forEach(dam => {
       this.damDataService.getWaterLevel(dam.observationCode).subscribe({
@@ -293,19 +407,19 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
             const latestData = response.content[0];
             dam.currentLevel = 0;
             dam.status = this.getWaterLevelStatus(0);
+  
             if (latestData.wl !== ' ') {
               dam.currentLevel = parseFloat(latestData.wl);
-              if ( this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
-                // this.damLevelsPrev = this.damLevels;
+  
+              if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
                 this.damLevelsPrev = Array.from(this.damLevels);
-                console.log("000001 : intial damLevelPrev ----=-=-=-=-=- ");
-              } else {
+                console.log("000001: Initial damLevelsPrev ----=-=-=-=-=- ");
               }
+  
               dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
-              // console.log("000005 : " + dam.observationCode + " " + dam.diffOld);
               dam.status = this.getWaterLevelStatus(parseFloat(latestData.wl));
-
               dam.orderCode = dam.currentLevel;
+  
             } else {
               // `wl` 값이 공백일 경우 `getDamLevel` 호출
               this.damDataService.getDamLevel(dam.observationCode).subscribe({
@@ -316,7 +430,16 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
                       dam.currentLevel = parseFloat(fallbackData.swl);
                       dam.inf = parseFloat(fallbackData.inf);
                       dam.tototf = parseFloat(fallbackData.tototf);
+                      dam.sfw = parseFloat(fallbackData.sfw);
                       dam.orderCode = dam.currentLevel;
+  
+                      // Initialize damLevelsPrev and compute diffOld for fallback case
+                      if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
+                        this.damLevelsPrev = Array.from(this.damLevels);
+                        console.log("000002: Initial damLevelsPrev in fallback ----=-=-=-=-=- ");
+                      }
+  
+                      dam.diffOld = this.updateCheckWaterLevels(dam.observationCode, dam.currentLevel);
                     }
                   }
                 },
@@ -325,6 +448,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
                 }
               });
             }
+  
             this.updateDamLabel(dam);
           }
         },
@@ -332,31 +456,12 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
           console.error('Error fetching water level:', error);
         }
       });
-      this.damLevels.sort((a, b) => a.currentLevel - b.currentLevel);
-      // console.log(this.damLevels);
-    
-      // if (this.damLevelsPrev instanceof Array && this.damLevelsPrev.length === 0) {
-      //   if (this.damLevelsNext instanceof Array && this.damLevelsNext.length === 0) {
-      //     this.damLevelsNext = this.damLevels;
-      //   }
-      //   this.damLevelsPrev = this.damLevelsNext;
-      // } else {
-      //   this.damLevelsNext = this.damLevels;
-      // }
-      // if( this.isFirst ) {
-      // sessionStorage.setItem("damPrev", JSON.stringify(this.damLevels));
-      // // 객체를 JSON 문자열로 변환하여 sessionStorage에 저장
-      //   this.isFirst = false;
-      // }
-
-
-      // sessionStorage에서 가져온 JSON 문자열을 다시 객체로 변환
-      // const retrievedObject = JSON.parse(sessionStorage.getItem("myObject"));
-
     });
+  
     this.setDistributeArrayBasedOnTime();
     this.damLevelsPrev = this.getDistributeArrayBasedOnTime();
   }
+  
 
   showDams() {
     if (!this.viewer) return;
@@ -402,7 +507,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
 
       let labelText = `${dam.facilityName}\n수위: ${dam.currentLevel}m\n상태: ${dam.status}`;
       if (dam.dams === 'D') {
-        labelText = `대권역: 한강\n중권역: ${dam.groupName}\n표준유역: ${dam.groupName}\n현재수위: ${dam.currentLevel}\n유입량: ${dam.inf}\n방류량: ${dam.tototf}`;
+        labelText = `대권역: 한강\n중권역: ${dam.groupName}\n표준유역: ${dam.groupName}\n현재수위: ${dam.currentLevel}\n계획홍수위: ${dam.sfw}\n유입량: ${dam.inf}\n방류량: ${dam.tototf}`;
       }
 
       const pointEntity = this.viewer.entities.add({
@@ -452,8 +557,24 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     }
   }
 
+  onEntity() {
+    this.isDamSelected = false;
+  
+    this.damLevels.forEach(dam => {
+      dam.showObj = this.selectedGroup === '' || dam.groupName === this.selectedGroup;
+    });
+  
+    this.selectedGroupRiver = "";
+    this.selectedGroupDam = "";
+    this.showDams(); // Ensure this line is called
+  }
+  
+  
+
   // Update the filter methods to call showDams()
   onGroupChange() {
+    this.isDamSelected = false;
+
     this.damLevels.forEach(dam => {
       if (dam.groupName === this.selectedGroup) {
         dam.showObj = true;
@@ -477,6 +598,8 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
   }
 
   onRiverSystemGroupChange() {
+    this.isDamSelected = false;
+
     this.damLevels.forEach(dam => {
       if (this.selectedGroupRiver === '' || this.selectedGroupRiver === 'ALL') {  // 전체가 선택된 경우
         dam.showObj = true;
