@@ -1,0 +1,20 @@
+<div class="condition-select">
+  <div class="dropdown no-border" style="width:100px;">
+    <strong class="dropdown-toggle">{{ year }}</strong>
+    <ul class="dropdown-menu">
+      <li><a href="#" (click)="selectYear('2020')">2020</a></li>
+      <li><a href="#" (click)="selectYear('2021')">2021</a></li>
+      <li><a href="#" (click)="selectYear('2022')">2022</a></li>
+    </ul>
+  </div>
+  <span>년</span>
+  <div class="dropdown transparent" style="width:180px;">
+    <strong class="dropdown-toggle">{{ season }}</strong>
+    <ul class="dropdown-menu">
+      <li><a href="#" (click)="selectSeason('겨울(12월, 1월, 2월)')">겨울(12월, 1월, 2월)</a></li>
+      <li><a href="#" (click)="selectSeason('봄(3월, 4월, 5월)')">봄(3월, 4월, 5월)</a></li>
+      <li><a href="#" (click)="selectSeason('여름(6월, 7월, 8월)')">여름(6월, 7월, 8월)</a></li>
+      <li><a href="#" (click)="selectSeason('가을(9월, 10월, 11월)')">가을(9월, 10월, 11월)</a></li>
+    </ul>
+  </div>
+</div>

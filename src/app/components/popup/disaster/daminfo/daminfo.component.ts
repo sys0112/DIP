@@ -223,10 +223,10 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     // }, 1 * 3 * 1000);
 
     // 10분마다 업데이트
-    this.updateInterval = setInterval(() => {
-      this.updateOnlyDamLevels();
+    // this.updateInterval = setInterval(() => {
+    //   this.updateOnlyDamLevels();
       
-    }, 1 * 3 * 1000);    
+    // }, 1 * 3 * 1000);    
   }
 
 
@@ -247,32 +247,32 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
     return '정상';
   }
 
-  private updateOnlyDamLevels() {
-    // this.damLevels =  JSON.parse(sessionStorage.getItem("damInfo"));
-    this.damLevels.forEach(dam => {
-      // console.log("0000001");
-      if( dam.damCode == 'D') {
+  // private updateOnlyDamLevels() {
+  //   // this.damLevels =  JSON.parse(sessionStorage.getItem("damInfo"));
+  //   this.damLevels.forEach(dam => {
+  //     // console.log("0000001");
+  //     if( dam.damCode == 'D') {
         
-        this.damDataService.getDamLevel(dam.observationCode).subscribe({
-          next: (damResponse) => {
-            if (damResponse.content && damResponse.content.length > 0) {
-              const fallbackData = damResponse.content[0];
-              if (fallbackData.swl !== ' ') {
-                dam.currentLevel = parseFloat(fallbackData.swl);
-                dam.inf = parseFloat(fallbackData.inf);
-                dam.tototf = parseFloat(fallbackData.tototf);
-                dam.orderCode = dam.currentLevel;
-              }
-            }
-          },
-          error: (error) => {
-            console.error('Error fetching fallback water level:', error);
-          }
+  //       this.damDataService.getDamLevel(dam.observationCode).subscribe({
+  //         next: (damResponse) => {
+  //           if (damResponse.content && damResponse.content.length > 0) {
+  //             const fallbackData = damResponse.content[0];
+  //             if (fallbackData.swl !== ' ') {
+  //               dam.currentLevel = parseFloat(fallbackData.swl);
+  //               dam.inf = parseFloat(fallbackData.inf);
+  //               dam.tototf = parseFloat(fallbackData.tototf);
+  //               dam.orderCode = dam.currentLevel;
+  //             }
+  //           }
+  //         },
+  //         error: (error) => {
+  //           console.error('Error fetching fallback water level:', error);
+  //         }
         
-        });
-      }
-    });
-  }
+  //       });
+  //     }
+  //   });
+  // }
   
 
 
@@ -497,7 +497,7 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
               });
             }
   
-            this.updateDamLabel(dam);
+            // this.updateDamLabel(dam);
           }
         },
         error: (error) => {

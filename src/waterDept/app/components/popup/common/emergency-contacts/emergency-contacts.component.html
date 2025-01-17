@@ -1,0 +1,46 @@
+<app-popup-edit-emergency-contacts #popupEditEmergencyContacts></app-popup-edit-emergency-contacts>
+<div class="popup" [class.show]="isPopupVisible">
+  <div class="popup-content" *ngIf="isPopupVisible">
+    <div class="popup-header">
+      <h2>충청북도 상황대처 비상연락망</h2>
+      <div class="header-controls">
+        <span class="edit-button" (click)="popupEditEmergencyContacts.showStatsModal()">편집</span>
+        <span class="close-button" (click)="closePopup($event)">&times;</span>
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="region-contacts" *ngFor="let contact of emergencyContacts">
+        <div class="region-header">
+          <h4>{{ contact.region }}</h4>
+          <h4>{{ contact.email }}</h4>
+        </div>
+        <div class="contact-grid">
+          <div class="main-contact">
+            <div class="contact-card primary">
+              <div class="contact-role">{{ contact.mainContact.role }}</div>
+              <div class="contact-info">
+                <div class="name">{{ contact.mainContact.name }}</div>
+                <div class="department">{{ contact.mainContact.department }}</div>
+                <div class="phone">
+                  <a [href]="'tel:' + contact.mainContact.phone">{{ contact.mainContact.phone }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sub-contacts">
+            <div class="contact-card" *ngFor="let subContact of contact.subContacts">
+              <div class="contact-role">{{ subContact.role }}</div>
+              <div class="contact-info">
+                <div class="name">{{ subContact.name }}</div>
+                <div class="department">{{ subContact.department }}</div>
+                <div class="phone">
+                  <a [href]="'tel:' + subContact.phone">{{ subContact.phone }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

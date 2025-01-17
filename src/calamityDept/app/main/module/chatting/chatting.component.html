@@ -1,0 +1,51 @@
+
+<div class="insight-register-box">
+  <div class="body chat-body">
+    <ul>
+      <li class="mine">
+        <div class="talk">
+          <span class="time">오후 2:23</span>
+          <p>- 강수량 : 165.0mm<br>- 최고기온 : 30.9 ℃</p>
+        </div>
+      </li>
+      <li class="mine">
+        <div class="talk">
+          <span class="time">오후 2:23</span>
+          <p>강수량이 많아 도로에 침수가 있을 수 있을 것으로 보입니다.</p>
+        </div>
+      </li>
+      <li class="mine">
+        <div class="talk image">
+          <span class="time">오후 2:23</span>
+          <img src="assets/static/images/sample_chart_20.png">
+        </div>
+      </li>
+      <li class="other">
+        <label class="chat-name"><strong>박정민</strong><span>&nbsp;수석</span></label>
+        <div class="talk">
+          <span class="time">오후 2:23</span>
+          <p>시간당 강수량은 5m정도 입니다.</p>
+        </div>
+      </li>
+      <li class="other">
+        <label class="chat-name"><strong>박정민</strong><span>&nbsp;수석</span></label>
+        <div class="talk">
+          <span class="time">오후 2:23</span>
+          <p>시간당 강수량으로 봤을때는 크게 문제가 없을거 같습니다.</p>
+        </div>
+      </li>
+      <li class="mine" *ngFor="let chat of chats;">
+        <div class="talk">
+          <span class="time">{{chat.date | customDate}}</span>
+          <p>{{chat.message}}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="foot">
+    <span class="icon capture"></span>
+    <span class="icon upload"></span>
+    <input #messageEle (keyup.enter)="sendMessage()" type="text" placeholder="인사이트를 등록해주세요.">
+    <span class="send" (click)="sendMessage()"></span>
+  </div>
+</div>

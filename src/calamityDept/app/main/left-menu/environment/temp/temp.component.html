@@ -1,0 +1,50 @@
+<div class="layer floating-box temp" id="temp">
+  <div class="floating-box-head">
+    <h2><span class="icon temp"></span>기온</h2>
+    <span class="close layer white" id="closeTempComponent" (click)="closeTempComponent()"></span>
+  </div>
+  <div class="floating-box-body">
+    <div class="legend-wrap">
+      <div class="dropdown">
+        <strong class="dropdown-toggle" >복사온도</strong>
+        <ul class="dropdown-menu">
+          <li><a href="#">복사온도</a></li>
+          <li><a href="#">인지온도</a></li>
+        </ul>
+      </div>
+      <div class="legend">
+        <div class="progressbar-wrap">
+          <div class="unit">℃</div>
+<!--          <ul class="step">
+            <li>10M</li>
+            <li>50M</li>
+            <li>100M</li>
+            <li>1KM</li>
+            <li>3KM</li>
+          </ul>-->
+          <strong class="progressbar"></strong>
+          <div class="temp-limited">
+            <span class="low">-15</span>
+            <span class="high">35</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="select-time">
+      <label><span class="icon calendar"></span> 시간선택</label>
+      <input type="text" value="2022년 08월 14일">
+    </div>
+    <button class="btn-action">액션</button>
+    <div class="insight-wrap collapse-wrap">
+      <h3>인사이트 <i class="collapse-call"></i></h3>
+      <div class="collapse">
+        <ul class="list-insight">
+          <li><a href="#">상세기온 예측자료</a></li>
+<!--          <li><a href="#">결빙사고다발구간 분석</a></li>
+          <li><a href="#">상습결빙구간 분석</a></li>-->
+        </ul>
+        <button class="btn-insight-register">인사이트 등록</button>
+      </div>
+    </div>
+  </div>
+</div>

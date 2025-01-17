@@ -1,0 +1,12 @@
+<div class="layer-controls mt-5">
+  <div class="button-container d-flex gap-2">
+    <button
+      *ngFor="let river of riverTypes"
+      [class.active]="selectedRivers[river.value]"
+      (click)="toggleRiver(river.value)"
+      class="btn btn-outline-primary"
+      [disabled]="!river.value">
+      {{ river.name }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="box"  *ngIf="isPopupVisible">
+  <div class="box-header">
+    <h3 class="popupTit text-base">통계 정보</h3>
+    <button class="close-button" (click)="closeModal($event)">&times;</button>
+  </div>
+  <div class="box-body">
+    <div class="stats-button-container">
+      <button (click)="setMenu('regionalFloodChart')" class="stats-button">
+        침수 통계 보기
+      </button>
+    </div>
+    <div class="stats-button-container">
+      <button (click)="setMenu('buildingStats')" class="stats-button">
+        충청북도 노후건축물 통계 보기
+      </button>
+    </div>
+    <div class="stats-button-container">
+      <button (click)="setMenu('floodStats')" class="stats-button">
+        충청북도 피해 통계 보기
+      </button>
+    </div>
+  </div>
+</div>

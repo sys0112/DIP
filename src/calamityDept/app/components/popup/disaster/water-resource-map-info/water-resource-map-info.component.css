@@ -1,0 +1,92 @@
+.waterinfo-control-panel {
+  position: fixed;
+  top: 110px;
+  left: 430px;
+  background-color: rgba(30, 30, 30, 0.9);
+  border-radius: 8px;
+  width: 255px;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.waterinfo-control-panel {
+  width: 255px;
+  padding: 10px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  text-align: center;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.close-button {
+  cursor: pointer;
+  font-size: 24px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.waterinfo-control-panel .panel-header h3 {
+  font-size: 13px;
+  color: #f5f5f5;
+}
+
+.waterinfo-button-group {
+  box-sizing: border-box;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  color: #f5f5f5;
+}
+
+.waterinfo-button-group button {
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #f5f5f5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.waterinfo-button-group button:hover {
+  background: rgba(65, 86, 235, 0.7);
+  border-color: rgba(65, 86, 235, 0.7);
+}
+
+.waterinfo-button-group button:active {
+  background: #4156EB;
+}
+
+.waterinfo-button-group button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(65, 86, 235, 0.3);
+}
+
+/* 활성화된 버튼 스타일 */
+.waterinfo-button-group button.active {
+  background: #4156EB;
+  border-color: #4156EB;
+  color: white;
+}
+
+/* scroll */
+.popup-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.popup-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.popup-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}

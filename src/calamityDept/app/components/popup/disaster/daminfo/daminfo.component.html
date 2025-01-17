@@ -1,0 +1,94 @@
+<div class="dam-control-panel" [class.collapsed]="isPanelCollapsed" *ngIf="isPopupVisible">
+  <div class="panel-header">
+    <button (click)="selectedGroup = ''; onEntity()" class="damclass"><h3>하천 수위 정보</h3></button><small>( 주기 : 10분 ) {{formatDateTime(damDataService.latestDemTime)}}</small>
+      <div class="control-group">
+        <button (click)="filterByDamCode('D')" class="damclass"><h3>댐 정보</h3></button>
+        <button class="close-button" (click)="closeModal($event)">&times;</button>
+      </div>
+  </div>
+  <div class="dropdown-wrap">
+    <div class="dropdown-container">
+      <label for="groupName">지역 선택 :</label>
+      <select
+        id="groupName1"
+        [(ngModel)]="selectedGroup"
+        (change)="onGroupChange()"
+        class="form-select">
+        <option value="">전체</option>
+        <option *ngFor="let groupName of damGroups" [value]="groupName.area">
+          {{groupName.area}}
+        </option>
+      </select>
+    </div>
+    <div class="dropdown-container">
+      <label for="groupName2">하천 수계 선택:</label>
+      <select id="groupName2" [(ngModel)]="selectedGroupRiver" (change)="onRiverSystemGroupChange()" class="form-select">
+        <option value="" disabled selected hidden>수계 선택</option>
+        <option value="ALL">전체</option>
+        <option *ngFor="let group of riverSystemGroups" [value]="group.riverCode">
+          {{ group.area }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+
+  <div class="panel-content">
+    <table class="dam-table">
+      <thead>
+        <tr>
+          <th>관측소명</th>
+          <th>단계</th>
+          <!-- 댐을 선택했을 때 동적으로 변경되는 열들 -->
+          <th *ngIf="isDamSelected">현재수위</th>
+          <th *ngIf="isDamSelected">계획홍수위</th>
+          <th *ngIf="isDamSelected">유입량</th>
+          <th *ngIf="isDamSelected">방류량</th>
+
+          <!-- 기본 열들 -->
+          <th *ngIf="!isDamSelected">수위</th>
+          <th *ngIf="!isDamSelected">관심</th>
+          <th *ngIf="!isDamSelected">주의</th>
+          <th *ngIf="!isDamSelected">심각</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let dam of damLevels">
+          <tr *ngIf="dam.showObj"
+              (click)="onDamClick(dam)"
+              [class.selected]="selectedDam?.facilityName === dam.facilityName">
+            <td>{{ dam.facilityName }}</td>
+            <td  [ngClass]="getStatusClass(dam)">{{ dam.stage }}</td>
+            <!-- <td>{{ dam.currentLevel?.toFixed(2) || '0.00' }}  {{ getArrowCodeCharacter(dam.diffOld) }}</td> -->
+            <td>
+              {{ dam.currentLevel?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOld === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOld === 'D'" style="color: blue;">↓</span>
+            </td>
+
+            <td *ngIf="isDamSelected">
+              {{ dam.sfw?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldSfw === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldSfw === 'D'" style="color: blue;">↓</span>
+            </td>
+            <td *ngIf="isDamSelected">
+              {{ dam.inf?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldInf === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldInf === 'D'" style="color: blue;">↓</span>
+            </td>
+            <td *ngIf="isDamSelected">
+              {{ dam.tototf?.toFixed(2) || '0.00' }}
+              <span *ngIf="dam.diffOldTotof === 'U'" style="color: red;">↑</span>
+              <span *ngIf="dam.diffOldTotof === 'D'" style="color: blue;">↓</span>
+            </td>
+            
+
+            <td *ngIf="!isDamSelected" style="color: #17a2b8">{{ dam.warningLevels?.attention?.toFixed(2) || '0.00' }}</td>
+            <td *ngIf="!isDamSelected" style="color: #ffc107">{{ dam.warningLevels?.caution?.toFixed(2) || '0.00' }}</td>
+            <td *ngIf="!isDamSelected" style="color: #dc3545">{{ dam.warningLevels?.serious?.toFixed(2) || '0.00' }}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

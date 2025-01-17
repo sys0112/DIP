@@ -104,7 +104,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = (evt == 'waterDept');
       if (this.isPopupVisible) {
-        this.showRainfallPOIs()
+        // this.showRainfallPOIs()
       } else {
         this.hideRainfallPOIs();
       }
@@ -211,7 +211,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
       // POI 업데이트
       if (this.isPopupVisible) {
-        this.showRainfallPOIs();
+        // this.showRainfallPOIs();
       }
 
       console.log('강우량 데이터 갱신 완료:', new Date().toLocaleString());
@@ -300,43 +300,43 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
 
   // POI 관련 새로운 메서드들
-  private showRainfallPOIs() {
-    if (!this.viewer) return;
+  // private showRainfallPOIs() {
+  //   if (!this.viewer) return;
 
-    this.hideRainfallPOIs(); // 기존 POI 제거
+  //   this.hideRainfallPOIs(); // 기존 POI 제거
 
-    this.locationData.forEach(location => {
-      const status = this.getStatus(location.rainfall);
-      const pointEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
-        point: {
-          pixelSize: 12,
-          color: Cesium.Color.fromCssColorString(status.color),
-          outlineColor: Cesium.Color.WHITE,
-          outlineWidth: 2
-        }
-      });
+  //   this.locationData.forEach(location => {
+  //     const status = this.getStatus(location.rainfall);
+  //     const pointEntity = this.viewer.entities.add({
+  //       position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
+  //       point: {
+  //         pixelSize: 12,
+  //         color: Cesium.Color.fromCssColorString(status.color),
+  //         outlineColor: Cesium.Color.WHITE,
+  //         outlineWidth: 2
+  //       }
+  //     });
 
-      const labelEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
-        label: {
-          text: `${location.facilityName}\n강우량: ${location.rainfall}mm/h\n상태: ${status.status}`,
-          font: "15px Pretendard Bold",
-          fillColor: Cesium.Color.WHITE,
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          outlineWidth: 2,
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -10),
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
-        }
-      });
+  //     const labelEntity = this.viewer.entities.add({
+  //       position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
+  //       label: {
+  //         text: `${location.facilityName}\n강우량: ${location.rainfall}mm/h\n상태: ${status.status}`,
+  //         font: "15px Pretendard Bold",
+  //         fillColor: Cesium.Color.WHITE,
+  //         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+  //         outlineWidth: 2,
+  //         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+  //         pixelOffset: new Cesium.Cartesian2(0, -10),
+  //         backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
+  //       }
+  //     });
 
-      this.rainfallEntities[location.facilityName] = {
-        point: pointEntity,
-        label: labelEntity
-      };
-    });
-  }
+  //     this.rainfallEntities[location.facilityName] = {
+  //       point: pointEntity,
+  //       label: labelEntity
+  //     };
+  //   });
+  // }
 
   private hideRainfallPOIs() {
     if (!this.viewer) return;
@@ -376,7 +376,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     }));
 
     if (this.isPopupVisible) {
-      this.showRainfallPOIs();
+      // this.showRainfallPOIs();
     }
 
     this.checkAlertStatus();

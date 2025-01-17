@@ -1,0 +1,12 @@
+.date-input {
+  width: 142px;
+  height: 30px;
+  outline: none;
+  border: 1px solid #414349;
+  background: transparent;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}

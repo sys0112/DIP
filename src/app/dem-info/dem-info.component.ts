@@ -78,8 +78,8 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     this.showDamLevels = true;
     this.autoRefreshEnabled = true;
     if (this.showDamLevels) {
-      this.showDams();
-      this.startWaterLevelUpdates();
+      // this.showDams();
+      // this.startWaterLevelUpdates();
     }
   }
 
@@ -107,8 +107,8 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     this.showDamLevelsChange.emit(this.showDamLevels);
     this.hideDams();
     if (this.showDamLevels) {
-      this.showDams();
-      this.updateWaterLevels();
+      // this.showDams();
+      // this.updateWaterLevels();
     }
   }
 
@@ -177,44 +177,44 @@ export class DamInfoComponent implements OnInit, OnDestroy {
     return this.damLevels.filter(dam => dam.status === status).length;
   }
 
-  private showDams() {
-    if (!this.viewer) return;
+  // private showDams() {
+  //   if (!this.viewer) return;
 
-    this.damLevels.forEach(dam => {
-      if (this.damEntities[dam.facilityName]) return;
+  //   this.damLevels.forEach(dam => {
+  //     if (this.damEntities[dam.facilityName]) return;
 
-      const pointEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        point: {
-          pixelSize: 10,
-          color: Cesium.Color.BLUE,
-          outlineColor: Cesium.Color.WHITE,
-          outlineWidth: 2
-        }
-      });
+  //     const pointEntity = this.viewer.entities.add({
+  //       position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+  //       point: {
+  //         pixelSize: 10,
+  //         color: Cesium.Color.BLUE,
+  //         outlineColor: Cesium.Color.WHITE,
+  //         outlineWidth: 2
+  //       }
+  //     });
 
-      const labelEntity = this.viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
-        label: {
-          text: dam.facilityName,
-          font: "15px Pretendard Bold",
-          fillColor: Cesium.Color.WHITE,
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          outlineWidth: 2,
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -10),
-          showBackground: true, // 배경 표시 설정 추가
-          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5),
-          backgroundPadding: new Cesium.Cartesian2(7, 5) // 배경 패딩 추가
-        }
-      });
+  //     const labelEntity = this.viewer.entities.add({
+  //       position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),
+  //       label: {
+  //         text: dam.facilityName,
+  //         font: "15px Pretendard Bold",
+  //         fillColor: Cesium.Color.WHITE,
+  //         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+  //         outlineWidth: 2,
+  //         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+  //         pixelOffset: new Cesium.Cartesian2(0, -10),
+  //         showBackground: true, // 배경 표시 설정 추가
+  //         backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5),
+  //         backgroundPadding: new Cesium.Cartesian2(7, 5) // 배경 패딩 추가
+  //       }
+  //     });
 
-      this.damEntities[dam.facilityName] = {
-        point: pointEntity,
-        label: labelEntity
-      };
-    });
-  }
+  //     this.damEntities[dam.facilityName] = {
+  //       point: pointEntity,
+  //       label: labelEntity
+  //     };
+  //   });
+  // }
 
   private hideDams() {
     if (!this.viewer) return;
@@ -237,51 +237,51 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   }
 
 // updateWaterLevels 함수 수정
-  private updateWaterLevels() {
-    this.damLevels.forEach(dam => {
-      this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
-        next: (response) => {
-          if (response.content && response.content.length > 0) {
-            const latestData = response.content[0];
-            dam.currentLevel = 0;
-            dam.stage = '정상';
-            dam.status = '정상';
+  // private updateWaterLevels() {
+  //   this.damLevels.forEach(dam => {
+  //     this.waterLevelService.getWaterLevel(dam.observationCode).subscribe({
+  //       next: (response) => {
+  //         if (response.content && response.content.length > 0) {
+  //           const latestData = response.content[0];
+  //           dam.currentLevel = 0;
+  //           dam.stage = '정상';
+  //           dam.status = '정상';
 
-            if (latestData.wl !== ' ') {
-              dam.currentLevel = parseFloat(latestData.wl);
+  //           if (latestData.wl !== ' ') {
+  //             dam.currentLevel = parseFloat(latestData.wl);
 
-              // 상태와 단계를 동시에 업데이트
-              if (dam.currentLevel >= dam.warningLevels.serious) {
-                dam.status = '위험';
-                dam.stage = '위험';
-                dam.orderCode = 8;
-              } else if (dam.currentLevel >= dam.warningLevels.caution) {
-                dam.status = '주의';
-                dam.stage = '주의';
-                dam.orderCode = 6;
-              } else if (dam.currentLevel >= dam.warningLevels.attention) {
-                dam.status = '관심';
-                dam.stage = '관심';
-                dam.orderCode = 4;
-              } else {
-                dam.status = '정상';
-                dam.stage = '정상';
-                dam.orderCode = 0;
-              }
-            }
-            this.updateDamLabel(dam);
-            this.updateDamPointColor(dam); // 지도상의 포인트 색상도 업데이트
-            this.damLevels.sort((a, b) => b.currentLevel - a.currentLevel); // 수위 순서대로 정렬
-            // this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
-          }
-        },
-        error: (error) => {
-          console.error('Error fetching water level:', error);
-        }
-      });
-    });
-    // this.damLevels.sort((a, b) => b.orderCode - a.orderCode);
-  }
+  //             // 상태와 단계를 동시에 업데이트
+  //             if (dam.currentLevel >= dam.warningLevels.serious) {
+  //               dam.status = '위험';
+  //               dam.stage = '위험';
+  //               dam.orderCode = 8;
+  //             } else if (dam.currentLevel >= dam.warningLevels.caution) {
+  //               dam.status = '주의';
+  //               dam.stage = '주의';
+  //               dam.orderCode = 6;
+  //             } else if (dam.currentLevel >= dam.warningLevels.attention) {
+  //               dam.status = '관심';
+  //               dam.stage = '관심';
+  //               dam.orderCode = 4;
+  //             } else {
+  //               dam.status = '정상';
+  //               dam.stage = '정상';
+  //               dam.orderCode = 0;
+  //             }
+  //           }
+  //           this.updateDamLabel(dam);
+  //           this.updateDamPointColor(dam); // 지도상의 포인트 색상도 업데이트
+  //           this.damLevels.sort((a, b) => b.currentLevel - a.currentLevel); // 수위 순서대로 정렬
+  //           // this.damLevels.sort((a, b) => b.orderCode - a.orderCode); // 상태 순서대로 정렬
+  //         }
+  //       },
+  //       error: (error) => {
+  //         console.error('Error fetching water level:', error);
+  //       }
+  //     });
+  //   });
+  //   // this.damLevels.sort((a, b) => b.orderCode - a.orderCode);
+  // }
 
 // 지도상의 포인트 색상 업데이트 함수 추가
   private updateDamPointColor(dam: DamLevel) {
@@ -316,21 +316,21 @@ export class DamInfoComponent implements OnInit, OnDestroy {
   // Add new method to handle auto-refresh toggle
   onAutoRefreshChange() {
     if (this.autoRefreshEnabled) {
-      this.startWaterLevelUpdates();
+      // this.startWaterLevelUpdates();
     } else {
       this.stopWaterLevelUpdates();
     }
   }
 
   // Update startWaterLevelUpdates to check auto-refresh status
-  private startWaterLevelUpdates() {
-    this.updateWaterLevels();
-    if (this.updateInterval) {
-      clearInterval(this.updateInterval);
-    }
-    this.updateInterval = setInterval(() => {
-      this.updateWaterLevels();
-    }, 60 * 1000); // 10분마다 업데이트
-  }
+  // private startWaterLevelUpdates() {
+  //   this.updateWaterLevels();
+  //   if (this.updateInterval) {
+  //     clearInterval(this.updateInterval);
+  //   }
+  //   this.updateInterval = setInterval(() => {
+  //     this.updateWaterLevels();
+  //   }, 60 * 1000); // 10분마다 업데이트
+  // }
 
 }
