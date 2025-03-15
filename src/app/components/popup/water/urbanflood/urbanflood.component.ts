@@ -35,10 +35,10 @@ interface RegionBounds {
 
 const REGION_BOUNDS: RegionBounds = {
     'cheongju_seowon': {
-        west: 127.2852,
-        south: 36.4466,
-        east: 127.3874,
-        north: 36.6139
+        west: 127.4162,
+        south: 36.6060,
+        east: 127.4750,
+        north: 36.7039
     },
     'chungju': {
         west: 127.7243,
@@ -47,10 +47,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 37.2414
     },
     'cheongju_sangdang': {
-        west: 127.3374,
-        south: 36.4053,
-        east: 127.6043,
-        north: 36.7527
+        west: 127.4670,
+        south: 36.6061,
+        east: 127.4670,
+        north: 36.7011
     },
     'yeongdong': {
         west: 127.6043,
@@ -59,10 +59,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 36.3714
     },
     'cheongju_cheongwon': {
-        west: 127.2443,
-        south: 36.6121,
-        east: 127.4874,
-        north: 36.7489
+        west: 127.3550,
+        south: 36.5825,
+        east: 127.4980,
+        north: 36.7300
     },
     'boeun': {
         west: 127.5043,
@@ -83,10 +83,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 37.2714
     },
     'cheongju_heungdeok': {
-        west: 127.2143,
-        south: 36.5314,
-        east: 127.3743,
-        north: 36.6914
+        west: 127.4225,
+        south: 36.5740,
+        east: 127.5310,
+        north: 36.7135
     },
     'jeungpyeong': {
         west: 127.5243,
@@ -245,7 +245,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     },
     {
       name: '청주시 상당구',
-      value: 'jeungpyeong',
+      value: 'cheongju_sangdang',
       type: 'wms',
       coordinates: {
         lat: 36.59214948466195,
@@ -254,7 +254,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     },
     {
       name: '청주시 서원구',
-      value: 'jeungpyeong',
+      value: 'cheongju_seowon',
       type: 'wms',
       coordinates: {
         lat: 36.54729420347243,
@@ -263,7 +263,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     },
     {
       name: '청주시 흥덕구',
-      value: 'jeungpyeong',
+      value: 'cheongju_heungdeok',
       type: 'wms',
       coordinates: {
         lat: 36.64697078179165,
@@ -272,7 +272,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     },
     {
       name: '청주시 청원구',
-      value: 'jeungpyeong',
+      value: 'cheongju_cheongwon',
       type: 'wms',
       coordinates: {
         lat: 36.72057011797696,
