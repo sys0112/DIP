@@ -187,25 +187,33 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
         const response = await fetch(cctv.url_fir, {
             method: 'GET',
             headers: {
-                'Content-type': 'text/xml;charset=UTF-8',
+                'Content-type': 'application/json',
             },
         });
         if (!response.ok) {
             throw new Error(`Error: ${response.status}`);
         }
-        const responseData = await response.text();
-        const parsedData = JSON.parse(responseData);
-        cctv.url = parsedData.response.data.cctvurl;
+        const responseData = await response.json();
+        console.log(responseData); 
+
+        // const parsedData = JSON.parse(responseData);
+        cctv.url = responseData.response.data.cctvurl;
+        console.log("CCTV URL:", cctv.url);
+
+        const videoElement = document.querySelector("video");
+        if (videoElement) {
+            videoElement.src = cctv.url;
+        }
 
     } catch (error) {
         console.error('Fetch error:', error);
     }
-    finally {
-        console.error('Fetch error:', '11');
-    }
+    // finally {
+    //     console.error('Fetch error:', '11');
+    // }
 }
 
-
+// 사용안함 !!!
   private showCctvs() {
     if (!this.viewer) return;
 
@@ -242,6 +250,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
       this.cctvEntities[cctv.location] = entity;
     });
 
+// 이파일 사용안함 !!!
     this.viewer.screenSpaceEventHandler.setInputAction((click: any) => {
       const pickedObject = this.viewer.scene.pick(click.position);
       if (Cesium.defined(pickedObject) && pickedObject.id && pickedObject.id.cctvData) {
@@ -261,7 +270,7 @@ export class CctvPoiComponent implements OnInit, OnDestroy {
     });
     this.cctvEntities = {};
   }
-
+// 사용안함 !!!
   closeModal(event: MouseEvent) {
     if (
       (event.target as HTMLElement).classList.contains('modal') ||

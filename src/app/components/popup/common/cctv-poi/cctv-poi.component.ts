@@ -198,22 +198,30 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
         const response = await fetch(cctv.url_fir, {
             method: 'GET',
             headers: {
-                'Content-type': 'text/xml;charset=UTF-8',
+                'Content-type': 'application/json',
             },
         });
         if (!response.ok) {
             throw new Error(`Error: ${response.status}`);
         }
-        const responseData = await response.text();
-        const parsedData = JSON.parse(responseData);
-        cctv.url = parsedData.response.data.cctvurl;
+        const responseData = await response.json();
+        console.log(responseData); 
+
+        // const parsedData = JSON.parse(responseData);
+        cctv.url = responseData.response.data.cctvurl;
+        console.log("CCTV URL:", cctv.url);
+
+        const videoElement = document.querySelector("video");
+        if (videoElement) {
+            videoElement.src = cctv.url;
+        }
 
     } catch (error) {
         console.error('Fetch error:', error);
     }
-    finally {
-        console.error('Fetch error:', '11');
-    }
+    // finally {
+    //     console.error('Fetch error:', '11');
+    // }
 }
 
 
