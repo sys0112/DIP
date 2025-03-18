@@ -35,10 +35,10 @@ interface RegionBounds {
 
 const REGION_BOUNDS: RegionBounds = {
     'cheongju_seowon': {
-        west: 127.4162,
-        south: 36.6060,
-        east: 127.4750,
-        north: 36.7039
+        west: 127.3884,
+        south: 36.4973,
+        east: 127.4884,
+        north: 36.5973
     },
     'chungju': {
         west: 127.7243,
@@ -47,10 +47,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 37.2414
     },
     'cheongju_sangdang': {
-        west: 127.4670,
-        south: 36.6061,
-        east: 127.4670,
-        north: 36.7011
+        west: 127.5350,
+        south: 36.5421,
+        east: 127.6350,
+        north: 36.6421
     },
     'yeongdong': {
         west: 127.6043,
@@ -59,10 +59,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 36.3714
     },
     'cheongju_cheongwon': {
-        west: 127.3550,
-        south: 36.5825,
-        east: 127.4980,
-        north: 36.7300
+        west: 127.4413,
+        south: 36.6706,
+        east: 127.5413,
+        north: 36.7706
     },
     'boeun': {
         west: 127.5043,
@@ -83,10 +83,10 @@ const REGION_BOUNDS: RegionBounds = {
         north: 37.2714
     },
     'cheongju_heungdeok': {
-        west: 127.4225,
-        south: 36.5740,
-        east: 127.5310,
-        north: 36.7135
+        west: 127.3193,
+        south: 36.5970,
+        east: 127.4193,
+        north: 36.6970
     },
     'jeungpyeong': {
         west: 127.5243,
@@ -249,7 +249,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
       type: 'wms',
       coordinates: {
         lat: 36.59214948466195,
-        lng: 127.58496639095107
+        lng: 127.58496639095107,
       }
     },
     {
@@ -257,8 +257,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
       value: 'cheongju_seowon',
       type: 'wms',
       coordinates: {
-        lat: 36.54729420347243,
-        lng: 127.43841386154526
+        lat: 36.54729420347243,  
+        lng: 127.43841386154526,
       }
     },
     {
@@ -267,7 +267,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
       type: 'wms',
       coordinates: {
         lat: 36.64697078179165,
-        lng: 127.36927581806763
+        lng: 127.36927581806763,
       }
     },
     {
@@ -275,8 +275,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
       value: 'cheongju_cheongwon',
       type: 'wms',
       coordinates: {
-        lat: 36.72057011797696,
-        lng: 127.4913119762709
+        lat: 36.72057011797696, 
+        lng: 127.4913119762709,
       }
     },
 

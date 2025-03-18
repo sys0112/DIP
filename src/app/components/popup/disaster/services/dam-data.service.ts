@@ -1107,7 +1107,111 @@ export class DamDataService {
       riverSystem: "K",
       showObj: true,
       diffOld: 'N'
-    }
+    },
+    {
+      facilityName: "청주시 상당구",
+      observationCode: "1004310",
+      stage: "정상",
+      currentLevel: 0,
+      warningLevels: {
+        attention: 130.00,
+        caution: 132.00,
+        serious: 136.00
+      },
+      latitude: 36.59214948466195,
+      longitude: 127.58496639095107,
+      orderCode: 0,
+      damCode : "D",
+      dams : "E",
+      inf : 0,
+      tototf : 0,
+      sfw : 0,
+      groupName: "괴산군",
+      riverSystem: "K",
+      showObj: true,
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
+    },
+    {
+      facilityName: "청주시 서원구",
+      observationCode: "1004310",
+      stage: "정상",
+      currentLevel: 0,
+      warningLevels: {
+        attention: 130.00,
+        caution: 132.00,
+        serious: 136.00
+      },
+      latitude: 36.54729420347243,  
+      longitude: 127.43841386154526,
+      orderCode: 0,
+      damCode : "D",
+      dams : "E",
+      inf : 0,
+      tototf : 0,
+      sfw : 0,
+      groupName: "괴산군",
+      riverSystem: "K",
+      showObj: true,
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
+    },
+    {
+      facilityName: "청주시 흥덕구",
+      observationCode: "1004310",
+      stage: "정상",
+      currentLevel: 0,
+      warningLevels: {
+        attention: 130.00,
+        caution: 132.00,
+        serious: 136.00
+      },
+      latitude: 36.64697078179165,
+      longitude: 127.36927581806763,
+      orderCode: 0,
+      damCode : "D",
+      dams : "E",
+      inf : 0,
+      tototf : 0,
+      sfw : 0,
+      groupName: "괴산군",
+      riverSystem: "K",
+      showObj: true,
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
+    },
+    {
+      facilityName: "청주시 청원구",
+      observationCode: "1004310",
+      stage: "정상",
+      currentLevel: 0,
+      warningLevels: {
+        attention: 130.00,
+        caution: 132.00,
+        serious: 136.00
+      },
+      latitude: 36.72057011797696, 
+      longitude: 127.4913119762709,
+      orderCode: 0,
+      damCode : "D",
+      dams : "E",
+      inf : 0,
+      tototf : 0,
+      sfw : 0,
+      groupName: "괴산군",
+      riverSystem: "K",
+      showObj: true,
+      diffOld: 'N',
+      diffOldInf: 'N',
+      diffOldTotof: 'N',
+      diffOldSfw: 'N'
+    },
   ];
 
     // 상태를 관리하는 BehaviorSubject 생성

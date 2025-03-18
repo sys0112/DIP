@@ -557,6 +557,9 @@ export class PopUpDamInfoComponent implements OnInit, OnDestroy {
       if (dam.dams === 'D') {
         labelText = `대권역: 한강\n중권역: ${dam.groupName}\n표준유역: ${dam.groupName}\n현재수위: ${dam.currentLevel}\n계획홍수위: ${dam.sfw}\n유입량: ${dam.inf}\n방류량: ${dam.tototf}`;
       }
+      else if (dam.dams ==='E') {
+        labelText = `${dam.facilityName}\n상태: ${dam.status}`
+      }
 
       const pointEntity = this.viewer.entities.add({
         position: Cesium.Cartesian3.fromDegrees(dam.longitude, dam.latitude),

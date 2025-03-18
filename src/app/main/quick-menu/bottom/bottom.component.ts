@@ -23,7 +23,13 @@ export class BottomComponent {
   }
 
   zoomIn() {
-    this.cesiumCameraService.zoomIn(this.viewer);
+    //console.log("zoomIn_call");
+    const altitude = this.viewer.camera.positionCartographic.height; // 카메라의 고도 가져오기
+    //console.log(`zic 카메라 고도: ${altitude} 미터. `);
+
+    if (altitude > 80000 ) { // 
+      this.cesiumCameraService.zoomIn(this.viewer);  
+    }
   }
 
   zoomOut() {

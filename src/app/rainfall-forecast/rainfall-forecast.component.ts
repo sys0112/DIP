@@ -3,6 +3,7 @@ import { NotificationService } from '../notification-modal/notification.service'
 import { analyzeFlood, GlobalEvtService } from '../global-evt.service';
 import { RainfallForecastService } from './rainfall-forecast.service';
 import { interval, Subscription } from 'rxjs';
+
 interface RainfallData {
   time: string;
   displayTime: string;
@@ -45,6 +46,9 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   isPopupVisible: boolean = false;
   private isKeyPressed: { [key: string]: boolean } = {};
   showAlert: boolean = false;
+  maxRainfallFacility: string = '';
+  rainingLocation : any;
+  rainedLocation : any;
   private rainfallEntities: { [key: string]: { point: any; label: any } } = {};
 
   // 지역별 위치 데이터
@@ -64,11 +68,11 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   ];
 
   private alertlocationData: AlertLocation[] = [
-    { facilityName: "괴산군", englishName: "goesan", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0 },
-    { facilityName: "단양군", englishName: "danyang", f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
-    { facilityName: "보은군", englishName: "boeun",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0 },
-    { facilityName: "영동군", englishName: "yeongdong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0 },
-    { facilityName: "옥천군", englishName: "okcheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
+    { facilityName: "괴산군", englishName: "goesan", f00: 0, f03:1, f06:0, f12:0,   isCheck : 0 },
+    { facilityName: "단양군", englishName: "danyang", f00: 1, f03:0, f06:2, f12:0,  isCheck : 0  },
+    { facilityName: "보은군", englishName: "boeun",   f00: 0, f03:1, f06:1, f12:0,  isCheck : 0 },
+    { facilityName: "영동군", englishName: "yeongdong",   f00: 0, f03:1, f06:2, f12:0, isCheck : 0 },
+    { facilityName: "옥천군", englishName: "okcheon",   f00: 2, f03:0, f06:4, f12:0,  isCheck : 0  },
     { facilityName: "음성군", englishName: "eumseong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },
     { facilityName: "제천시", englishName: "jecheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
     { facilityName: "증평군", englishName: "jeungpyeong",  f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },
@@ -77,12 +81,16 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     { facilityName: "충주시", englishName: "chungju", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0  }
   ];
 
+  
+
 
   // 각 시간대별 강우량 데이터
   currentRainfall: number = 0;
   threeHourRainfall: number = 0;
   sixHourRainfall: number = 0;
   twelveHourRainfall: number = 0;
+  facilityName: string;
+
 
   // 각 시간대별 상태
   currentStatus: { status: string; color: string } = { status: '정상', color: '#28a745' };
@@ -121,6 +129,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
     setInterval(() => this.checkRainfallDurationValue(), 3000);
 
+    //이 파일 사용 중 !!!
     setInterval(() => this.fullLocationUpdate(), 30000);
 
     // 지역 선택 이벤트 구독
@@ -136,60 +145,171 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     setInterval(() => this.loadRainfallData(), 5 * 60 * 1000);
   }
   
+  //이 파일 사용 중 !!!
   fullLocationUpdate() {
+    // let maxRainfallLocation = this.alertlocationData[0];
+    let maxRainfallLocation: AlertLocation = { facilityName: "", englishName: "", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0 };
+
+    
     for (let i = 0; i < this.alertlocationData.length; i++) {
-      // console.log(`Index: ${i}, Value: ${this.alertlocationData[i]}`);
-      this.rainFallDataUpdate(this.alertlocationData[i]); 
-      // setTimeout(() => {null;},5000);
-    }
-    console.log(this.alertlocationData);
-  }
-  
-  rainFallDataUpdate(argLocal?: AlertLocation) {
 
-    if (!argLocal) {
-      console.log("argLocal is undefined");
-      return;
-    }
+      fetch(`/calamityDept/assets/data/rainfall/rain_data/${this.alertlocationData[i].englishName}.json`)
+      .then(response => response.json())
+      .then(jsonData => {
+        this.alertlocationData[i].f00 = parseFloat(jsonData.now_tm);
+        this.alertlocationData[i].f03 = parseFloat(jsonData.thr_tm);
+        this.alertlocationData[i].f06 = parseFloat(jsonData.six_tm);
+        this.alertlocationData[i].f12 = parseFloat(jsonData.nin_tm);
 
-    console.log('Fetching rainfall data for:', argLocal.englishName);
-
-    this.rainfallService.getRainfallData(argLocal.englishName).subscribe(data => {
-
-      // debugger;
-      argLocal.f00 = parseFloat(data.now_tm);
-      argLocal.f03 = parseFloat(data.thr_tm);
-      argLocal.f06 = parseFloat(data.six_tm);
-      argLocal.f12 = parseFloat(data.nin_tm);
-      argLocal.readTime = new Date();
-
-      //각 강수량 값 로그 출력
-      console.log(`Rainfall values for ${argLocal.englishName}:`);
-      console.log(`  f00 (Current rainfall): ${argLocal.f00}`);
-      console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
-      console.log(`  f06 (6-hour rainfall): ${argLocal.f06}`);
-      console.log(`  f12 (12-hour rainfall): ${argLocal.f12}`);
+        console.log(`✅ Data fetched for ${this.alertlocationData[i].englishName}:`, jsonData);
+        Object.assign(this.alertlocationData[i], jsonData);
+      })
+      .catch(error => {
+        console.warn(`No data found for ${this.alertlocationData[i].englishName}`);
+      });
       
-      if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
-        argLocal.eventTime = new Date();
+      
+
+      if (this.alertlocationData[i].f00 > maxRainfallLocation.f00) {
+        maxRainfallLocation = this.alertlocationData[i];  // f00 값이 더 큰 경우 maxRainfallLocation 업데이트
+      }
+      // console.log(`Index: ${i}, Value: ${this.alertlocationData[i]}`);
+      // this.rainFallDataUpdate(this.alertlocationData[i]); 
+      this.currentRainfall = maxRainfallLocation.f00;
+      this.threeHourRainfall = maxRainfallLocation.f03;
+      this.sixHourRainfall = maxRainfallLocation.f06;
+      this.twelveHourRainfall = maxRainfallLocation.f12;
+      this.facilityName = maxRainfallLocation.facilityName;
+
+
+      if( maxRainfallLocation.f00 >= 15 || maxRainfallLocation.f03 >= 15 || maxRainfallLocation.f06 >= 15 || maxRainfallLocation.f12 >= 15 ) {
+        maxRainfallLocation.eventTime = new Date();
         this.showAlert = true;
       } else {
-        argLocal.eventTime = null;
+        maxRainfallLocation.eventTime = null;
+      }
+    }
+  }
+  
+  //이 파일 사용 중 !!!
+  // rainFallDataUpdate(argLocal?: AlertLocation) {
+
+  //   if (!argLocal) {
+  //     console.log("argLocal is undefined");
+  //     return;
+  //   }
+
+  //   console.log('Fetching rainfall data for:', argLocal.englishName);
+
+  //   // this.rainfallService.getRainfallData(argLocal.englishName).subscribe(data => {
+  //     // alertlocationData에서 해당 지역 데이터 찾기
+  //     const locationData = this.alertlocationData.find(item => item.englishName === argLocal.englishName);
+
+  //     if (!locationData) {
+  //       console.warn(`해당 위치(${argLocal.englishName})에 대한 데이터를 찾을 수 없습니다.`);
+  //       return;
+  //     }
+
+  //     // debugger;
+  //     // argLocal.f00 = parseFloat(data.now_tm);
+  //     // argLocal.f03 = parseFloat(data.thr_tm);
+  //     // argLocal.f06 = parseFloat(data.six_tm);
+  //     // argLocal.f12 = parseFloat(data.nin_tm);
+
+  //     argLocal.f00 = locationData.f00;
+  //     argLocal.f03 = locationData.f03;
+  //     argLocal.f06 = locationData.f06;
+  //     argLocal.f12 = locationData.f12;
+  //     argLocal.readTime = new Date();
+
+  //     //각 강수량 값 로그 출력
+  //     console.log(`Rainfall values for ${argLocal.englishName}:`);
+  //     console.log(`  f00 (Current rainfall): ${argLocal.f00}`);
+  //     console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
+  //     console.log(`  f06 (6-hour rainfall): ${argLocal.f06}`);
+  //     console.log(`  f12 (12-hour rainfall): ${argLocal.f12}`);
+
+
+  //     if( this.rainedLocation.f00 = null ) {
+  //       this.rainedLocation.f00 = 0;
+  //     }
+
+  //     if( this.rainedLocation.f00 >= argLocal.f00 ) {
+  //       this.rainedLocation = this.rainedLocation ;
+  //     } else {
+  //       this.rainedLocation = argLocal; 
+  //     }
+
+
+  //     // this.maxRainfallFacility = maxFacility.facilityName;  // 최대 강수량 지역 업데이트
+  //     // this.rainingLocation = maxFacility.facilityName;  // 최대 강수량 지역 업데이트
+
+      
+  //     if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
+  //       argLocal.eventTime = new Date();
+  //       this.showAlert = true;
+  //     } else {
+  //       argLocal.eventTime = null;
+  //     }
+
+  //     // this.currentStatus = this.rainfallService.getStatus(this.currentRainfall);
+  //     // this.threeHourStatus = this.rainfallService.getStatus(this.threeHourRainfall);
+  //     // this.sixHourStatus = this.rainfallService.getStatus(this.sixHourRainfall);
+  //     // this.twelveHourStatus = this.rainfallService.getStatus(this.twelveHourRainfall);
+
+  //     // Show alert if any rainfall is in dangerous level
+  //     // this.showAlert = [this.currentRainfall, this.threeHourRainfall,
+  //       // this.sixHourRainfall, this.twelveHourRainfall]
+  //       // .some(rainfall => rainfall >= 70);
+  //   // });
+    
+
+  // }
+
+    //이 파일 사용 중 !!!
+    rainFallDataUpdate(argLocal?: AlertLocation) {
+
+      if (!argLocal) {
+        console.log("argLocal is undefined");
+        return;
       }
 
-      // this.currentStatus = this.rainfallService.getStatus(this.currentRainfall);
-      // this.threeHourStatus = this.rainfallService.getStatus(this.threeHourRainfall);
-      // this.sixHourStatus = this.rainfallService.getStatus(this.sixHourRainfall);
-      // this.twelveHourStatus = this.rainfallService.getStatus(this.twelveHourRainfall);
+      console.log('Fetching rainfall data for:', argLocal.englishName);
+  
+        // JSON 파일 경로 설정
+      const jsonFilePath = `/assets/data/rainfall/rain_data/${argLocal.englishName}.json`;
 
-      // Show alert if any rainfall is in dangerous level
-      // this.showAlert = [this.currentRainfall, this.threeHourRainfall,
-        // this.sixHourRainfall, this.twelveHourRainfall]
-        // .some(rainfall => rainfall >= 70);
-    });
+      try {
+        // JSON 파일 존재 시 읽고, `argLocal` 업데이트
+        const jsonData = require(jsonFilePath);
+        Object.assign(argLocal, jsonData, { readTime: new Date() });
+      } catch (error) {
+        console.warn(`No data found for ${argLocal.englishName} at ${jsonFilePath}`);
+
   }
 
+        // 각 강수량 값 로그 출력
+        // console.log(`Rainfall values for ${argLocal.englishName}:`);
+        // console.log(`  f00 (Current rainfall): ${argLocal.f00}`);
+        // console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
+        // console.log(`  f06 (6-hour rainfall): ${argLocal.f06}`);
+        // console.log(`  f12 (12-hour rainfall): ${argLocal.f12}`);
   
+  
+        
+        if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
+          argLocal.eventTime = new Date();
+          this.showAlert = true;
+        } else {
+          argLocal.eventTime = null;
+        }
+
+      
+  
+    }
+
+  
+
   loadRainfallData(location?: string) {
     this.rainfallService.getRainfallData(location).subscribe(data => {
       // debugger;
@@ -206,17 +326,19 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       // Show alert if any rainfall is in dangerous level
       this.showAlert = [this.currentRainfall, this.threeHourRainfall,
         this.sixHourRainfall, this.twelveHourRainfall]
-        .some(rainfall => rainfall >= 70);
+        .some(rainfall => rainfall >= 90);
       this.checkAlertStatus();
 
       // POI 업데이트
       if (this.isPopupVisible) {
-        // this.showRainfallPOIs();
+        this.showRainfallPOIs();
       }
 
       console.log('강우량 데이터 갱신 완료:', new Date().toLocaleString());
     });
   }
+
+
   ngOnDestroy() {
     this.hideRainfallPOIs();
     if (this.updateSubscription) {
@@ -300,43 +422,43 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
 
   // POI 관련 새로운 메서드들
-  // private showRainfallPOIs() {
-  //   if (!this.viewer) return;
+  private showRainfallPOIs() {
+    if (!this.viewer) return;
 
-  //   this.hideRainfallPOIs(); // 기존 POI 제거
+    this.hideRainfallPOIs(); // 기존 POI 제거
 
-  //   this.locationData.forEach(location => {
-  //     const status = this.getStatus(location.rainfall);
-  //     const pointEntity = this.viewer.entities.add({
-  //       position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
-  //       point: {
-  //         pixelSize: 12,
-  //         color: Cesium.Color.fromCssColorString(status.color),
-  //         outlineColor: Cesium.Color.WHITE,
-  //         outlineWidth: 2
-  //       }
-  //     });
+    this.locationData.forEach(location => {
+      const status = this.getStatus(location.rainfall);
+      const pointEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
+        point: {
+          pixelSize: 12,
+          color: Cesium.Color.fromCssColorString(status.color),
+          outlineColor: Cesium.Color.WHITE,
+          outlineWidth: 2
+        }
+      });
 
-  //     const labelEntity = this.viewer.entities.add({
-  //       position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
-  //       label: {
-  //         text: `${location.facilityName}\n강우량: ${location.rainfall}mm/h\n상태: ${status.status}`,
-  //         font: "15px Pretendard Bold",
-  //         fillColor: Cesium.Color.WHITE,
-  //         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-  //         outlineWidth: 2,
-  //         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-  //         pixelOffset: new Cesium.Cartesian2(0, -10),
-  //         backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
-  //       }
-  //     });
+      const labelEntity = this.viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(location.longitude, location.latitude),
+        label: {
+          text: `${location.facilityName}\n강우량: ${location.rainfall}mm/h\n상태: ${status.status}`,
+          font: "15px Pretendard Bold",
+          fillColor: Cesium.Color.WHITE,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          outlineWidth: 2,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -10),
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.5)
+        }
+      });
 
-  //     this.rainfallEntities[location.facilityName] = {
-  //       point: pointEntity,
-  //       label: labelEntity
-  //     };
-  //   });
-  // }
+      this.rainfallEntities[location.facilityName] = {
+        point: pointEntity,
+        label: labelEntity
+      };
+    });
+  }
 
   private hideRainfallPOIs() {
     if (!this.viewer) return;
