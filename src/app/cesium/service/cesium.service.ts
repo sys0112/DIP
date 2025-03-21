@@ -33,7 +33,7 @@ export class CesiumService {
 
     var selLayer = layers[0];
     var wms = new Cesium.WebMapTileServiceImageryProvider({
-      url : `http://api.vworld.kr/req/wmts/1.0.0/${vworld_key}/${selLayer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${selLayer.tileType}`,
+      url : `https://api.vworld.kr/req/wmts/1.0.0/${vworld_key}/${selLayer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${selLayer.tileType}`,
       layer : 'Base',
       style : 'default',
       maximumLevel: 19,

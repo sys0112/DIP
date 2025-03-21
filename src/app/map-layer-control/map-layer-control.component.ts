@@ -47,7 +47,7 @@ export class MapLayerControlComponent  implements OnInit {
     if (!this.viewer || !this.vworldKey) return;
 
     const imageryProvider = new Cesium.WebMapTileServiceImageryProvider({
-      url: `http://api.vworld.kr/req/wmts/1.0.0/${this.vworldKey}/${layer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${layer.tileType}`,
+      url: `https://api.vworld.kr/req/wmts/1.0.0/${this.vworldKey}/${layer.layer}/{TileMatrix}/{TileRow}/{TileCol}.${layer.tileType}`,
       layer: layer.layer,
       style: 'default',
       maximumLevel: 19,

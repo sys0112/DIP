@@ -68,11 +68,11 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   ];
 
   private alertlocationData: AlertLocation[] = [
-    { facilityName: "괴산군", englishName: "goesan", f00: 0, f03:1, f06:0, f12:0,   isCheck : 0 },
-    { facilityName: "단양군", englishName: "danyang", f00: 1, f03:0, f06:2, f12:0,  isCheck : 0  },
-    { facilityName: "보은군", englishName: "boeun",   f00: 0, f03:1, f06:1, f12:0,  isCheck : 0 },
-    { facilityName: "영동군", englishName: "yeongdong",   f00: 0, f03:1, f06:2, f12:0, isCheck : 0 },
-    { facilityName: "옥천군", englishName: "okcheon",   f00: 2, f03:0, f06:4, f12:0,  isCheck : 0  },
+    { facilityName: "괴산군", englishName: "goesan", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0 },
+    { facilityName: "단양군", englishName: "danyang", f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
+    { facilityName: "보은군", englishName: "boeun",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0 },
+    { facilityName: "영동군", englishName: "yeongdong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0 },
+    { facilityName: "옥천군", englishName: "okcheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
     { facilityName: "음성군", englishName: "eumseong",   f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },
     { facilityName: "제천시", englishName: "jecheon",   f00: 0, f03:0, f06:0, f12:0,  isCheck : 0  },
     { facilityName: "증평군", englishName: "jeungpyeong",  f00: 0, f03:0, f06:0, f12:0, isCheck : 0  },

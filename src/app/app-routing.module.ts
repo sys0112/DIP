@@ -9,18 +9,18 @@ import { HomeComponent } from './home/home.component';
 import { CctvPageComponent } from './cctv-page/cctv-page.component';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent, pathMatch: 'full' },
+  { path: 'calamityDept', component: HomeComponent, pathMatch: 'full' },
   { path: 'callback', component: CallbackComponent },
   { path: 'gis', component: GisComponent },
   { path: 'sewerpipe', component: SewerpipeComponent },
   { path: 'floor', component: FloorComponent },
   { path: 'cctv', component: CctvPageComponent },
-  { path: 'calamityDept', component: HomeComponent },
-  { path: 'waterDept', component: HomeComponent},
+  { path: 'calamityDept/calamityDept', component: HomeComponent },
+  { path: 'calamityDept/waterDept', component: HomeComponent},
   // assets 경로는 라우팅에서 제외
   { path: 'assets', children: [] },  // assets 경로를 위한 빈 라우트
   // 그 외 모든 경로는 gis로 리다이렉트
-  { path: '**', redirectTo: 'gis' }
+  { path: '**', redirectTo: 'calamityDept' }
 ];
 
 @NgModule({
