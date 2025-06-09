@@ -23,10 +23,10 @@ interface LocationData {
 interface AlertLocation{
   facilityName: string;
   englishName: string;
-  readTime? : Date; // 검사시간 
-  eventTime? : Date; // 발생시간 
-  sendTime? : Date; // 발송시간 
-  isCheck? : number; // 발생확인 여부 
+  readTime? : Date; // 검사시간
+  eventTime? : Date; // 발생시간
+  sendTime? : Date; // 발송시간
+  isCheck? : number; // 발생확인 여부
   f00? : number;
   f03? : number;
   f06? : number;
@@ -81,7 +81,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     { facilityName: "충주시", englishName: "chungju", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0  }
   ];
 
-  
+
 
 
   // 각 시간대별 강우량 데이터
@@ -144,13 +144,13 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     // Refresh data every 5 minutes
     setInterval(() => this.loadRainfallData(), 5 * 60 * 1000);
   }
-  
+
   //이 파일 사용 중 !!!
   fullLocationUpdate() {
     // let maxRainfallLocation = this.alertlocationData[0];
     let maxRainfallLocation: AlertLocation = { facilityName: "", englishName: "", f00: 0, f03:0, f06:0, f12:0,   isCheck : 0 };
 
-    
+
     for (let i = 0; i < this.alertlocationData.length; i++) {
 
       fetch(`/calamityDept/assets/data/rainfall/rain_data/${this.alertlocationData[i].englishName}.json`)
@@ -167,14 +167,14 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       .catch(error => {
         console.warn(`No data found for ${this.alertlocationData[i].englishName}`);
       });
-      
-      
+
+
 
       if (this.alertlocationData[i].f00 > maxRainfallLocation.f00) {
         maxRainfallLocation = this.alertlocationData[i];  // f00 값이 더 큰 경우 maxRainfallLocation 업데이트
       }
       // console.log(`Index: ${i}, Value: ${this.alertlocationData[i]}`);
-      // this.rainFallDataUpdate(this.alertlocationData[i]); 
+      // this.rainFallDataUpdate(this.alertlocationData[i]);
       this.currentRainfall = maxRainfallLocation.f00;
       this.threeHourRainfall = maxRainfallLocation.f03;
       this.sixHourRainfall = maxRainfallLocation.f06;
@@ -190,7 +190,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       }
     }
   }
-  
+
   //이 파일 사용 중 !!!
   // rainFallDataUpdate(argLocal?: AlertLocation) {
 
@@ -237,14 +237,14 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   //     if( this.rainedLocation.f00 >= argLocal.f00 ) {
   //       this.rainedLocation = this.rainedLocation ;
   //     } else {
-  //       this.rainedLocation = argLocal; 
+  //       this.rainedLocation = argLocal;
   //     }
 
 
   //     // this.maxRainfallFacility = maxFacility.facilityName;  // 최대 강수량 지역 업데이트
   //     // this.rainingLocation = maxFacility.facilityName;  // 최대 강수량 지역 업데이트
 
-      
+
   //     if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
   //       argLocal.eventTime = new Date();
   //       this.showAlert = true;
@@ -262,7 +262,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
   //       // this.sixHourRainfall, this.twelveHourRainfall]
   //       // .some(rainfall => rainfall >= 70);
   //   // });
-    
+
 
   // }
 
@@ -275,7 +275,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       }
 
       console.log('Fetching rainfall data for:', argLocal.englishName);
-  
+
         // JSON 파일 경로 설정
       const jsonFilePath = `/assets/data/rainfall/rain_data/${argLocal.englishName}.json`;
 
@@ -294,9 +294,9 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
         // console.log(`  f03 (3-hour rainfall): ${argLocal.f03}`);
         // console.log(`  f06 (6-hour rainfall): ${argLocal.f06}`);
         // console.log(`  f12 (12-hour rainfall): ${argLocal.f12}`);
-  
-  
-        
+
+
+
         if( argLocal.f00 >= 15 || argLocal.f03 >= 15 || argLocal.f06 >= 15 || argLocal.f12 >= 15 ) {
           argLocal.eventTime = new Date();
           this.showAlert = true;
@@ -304,11 +304,11 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
           argLocal.eventTime = null;
         }
 
-      
-  
+
+
     }
 
-  
+
 
   loadRainfallData(location?: string) {
     this.rainfallService.getRainfallData(location).subscribe(data => {

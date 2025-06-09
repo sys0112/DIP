@@ -21,7 +21,7 @@ export class SewerpipeComponent {
               public authService: AuthService) { }
 
 
-  title = 'Urban and City Flood AI Simulation Anti Disaster System';
+  title = 'DIP System';
 
   /** viewer 객체 **/
   viewer: any = undefined;

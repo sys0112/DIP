@@ -42,16 +42,16 @@ export class ModalEditEmergencyContactsComponent {
           email: 'chungbukcb@gmail.com',
           mainContact: {
             role: '주무관',
-            name: '윤종진',
+            name: '김도현',
             department: '하수도팀',
-            phone: '043-220-4095'
+            phone: '043-999-99995'
           },
           subContacts: [
             {
               role: '주무관',
-              name: '윤종진',
+              name: '김도현',
               department: '하수도팀',
-              phone: '043-220-4095'
+              phone: '043-999-99995'
             }
           ]
         }
@@ -66,7 +66,7 @@ export class ModalEditEmergencyContactsComponent {
     // 편집 시작할 때 현재 데이터 백업
     this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
   }
-  
+
   showStatsModal() {
     this.isModalVisible = true;
     this.toggleEditMode();

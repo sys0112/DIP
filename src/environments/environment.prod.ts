@@ -1,7 +1,7 @@
 export const environment = {
   server :  'http://203.245.2.252',
-  vworldAPIKey: 'B02C4260-6747-3DFF-BC31-39F203092038',
-  geoserver : 'https://dosiwanc.shop/geoserver',
+  vworldAPIKey: 'C10C97B7-80F3-357C-9B8D-7F5CD1ED7C5B',
+  geoserver : 'http://211.230.2.71:50002/geoserver',
   apiserver : 'http://203.245.2.252/api',
   cctvAPIKey : 'a1b4f4e498ca4b92befa27e4e79302eb',
   basePath: 'http://localhost:4200',

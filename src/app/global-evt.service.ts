@@ -17,7 +17,8 @@ export class GlobalEvtService {
 
 export let analyzeFlood = {
   rainDuration  : 0,
-  rainFall      : 0 
+  rainFall      : 0,
+  selectedTime : '',
 };
 
 

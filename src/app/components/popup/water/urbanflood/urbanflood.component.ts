@@ -111,6 +111,12 @@ const REGION_BOUNDS: RegionBounds = {
         south: 36.8914,
         east: 127.6443,
         north: 37.2114
+    },
+    'ph': {
+        west: 129.394580,
+        south: 35.949875,
+        east: 129.428619,
+        north: 36.000483
     }
 };
 
@@ -148,6 +154,8 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
 
     durations = [30, 60, 90, 120];
     rainfalls = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+    // '0000' ~ '0143'
+    times = []
     selectedLocation: string = '';
     wmsLayers: any = [];
 
@@ -155,132 +163,146 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     currentDataSource: any = null;
     selectedDuration: number = 30;
     selectedRainfall: number = 10;
+    selectedTime: string = '';
 
     constructor(
         public globalEvtSvc: GlobalEvtService,
         private rainfallService: RainfallForecastService,) {
+      const numbers1 = [];
+      for (let i = 0; i <= 143; i++) {
+        this.times.push(i.toString().padStart(4, '0'));
+      }
     }
 
-  locations: Location[] = [
-    {
-      name: '옥천군',
-      value: 'okcheon',
-      type: 'wms',
-      coordinates: {
-        lat: 36.30355,
-        lng: 127.5736333
-      }
-    },
-    {
-      name: '괴산군',
-      value: 'goesan',
-      type: 'wms',
-      coordinates: {
-        lat: 36.81243056,
-        lng: 127.7888306
-      }
-    },
-    {
-      name: '단양군',
-      value: 'danyang',
-      type: 'wms',
-      coordinates: {
-        lat: 36.98178056,
-        lng: 128.3678417
-      }
-    },
-    {
-      name: '보은군',
-      value: 'boeun',
-      type: 'wms',
-      coordinates: {
-        lat: 36.48653333,
-        lng: 127.7316083
-      }
-    },
-    {
-      name: '영동군',
-      value: 'yeongdong',
-      type: 'wms',
-      coordinates: {
-        lat: 36.17205833,
-        lng: 127.7856111
-      }
-    },
-    {
-      name: '음성군',
-      value: 'eumseong',
-      type: 'wms',
-      coordinates: {
-        lat: 36.93740556,
-        lng: 127.6926222
-      }
-    },
-    {
-      name: '제천시',
-      value: 'jecheon',
-      type: 'wms',
-      coordinates: {
-        lat: 37.12976944,
-        lng: 128.1931528
-      }
-    },
-    {
-      name: '증평군',
-      value: 'jeungpyeong',
-      type: 'wms',
-      coordinates: {
-        lat: 36.78218056,
-        lng: 127.5832889
-      }
-    },
-    {
-      name: '충주시',
-      value: 'chungju',
-      type: 'wms',
-      coordinates: {
-        lat: 36.98818056,
-        lng: 127.9281444
-      }
-    },
-    {
-      name: '청주시 상당구',
-      value: 'cheongju_sangdang',
-      type: 'wms',
-      coordinates: {
-        lat: 36.59214948466195,
-        lng: 127.58496639095107,
-      }
-    },
-    {
-      name: '청주시 서원구',
-      value: 'cheongju_seowon',
-      type: 'wms',
-      coordinates: {
-        lat: 36.54729420347243,  
-        lng: 127.43841386154526,
-      }
-    },
-    {
-      name: '청주시 흥덕구',
-      value: 'cheongju_heungdeok',
-      type: 'wms',
-      coordinates: {
-        lat: 36.64697078179165,
-        lng: 127.36927581806763,
-      }
-    },
-    {
-      name: '청주시 청원구',
-      value: 'cheongju_cheongwon',
-      type: 'wms',
-      coordinates: {
-        lat: 36.72057011797696, 
-        lng: 127.4913119762709,
-      }
-    },
+    locations: Location[] = [
+      {
+        name: '옥천군',
+        value: 'okcheon',
+        type: 'wms',
+        coordinates: {
+          lat: 36.30355,
+          lng: 127.5736333
+        }
+      },
+      {
+        name: '괴산군',
+        value: 'goesan',
+        type: 'wms',
+        coordinates: {
+          lat: 36.81243056,
+          lng: 127.7888306
+        }
+      },
+      {
+        name: '단양군',
+        value: 'danyang',
+        type: 'wms',
+        coordinates: {
+          lat: 36.98178056,
+          lng: 128.3678417
+        }
+      },
+      {
+        name: '보은군',
+        value: 'boeun',
+        type: 'wms',
+        coordinates: {
+          lat: 36.48653333,
+          lng: 127.7316083
+        }
+      },
+      {
+        name: '영동군',
+        value: 'yeongdong',
+        type: 'wms',
+        coordinates: {
+          lat: 36.17205833,
+          lng: 127.7856111
+        }
+      },
+      {
+        name: '음성군',
+        value: 'eumseong',
+        type: 'wms',
+        coordinates: {
+          lat: 36.93740556,
+          lng: 127.6926222
+        }
+      },
+      {
+        name: '제천시',
+        value: 'jecheon',
+        type: 'wms',
+        coordinates: {
+          lat: 37.12976944,
+          lng: 128.1931528
+        }
+      },
+      {
+        name: '증평군',
+        value: 'jeungpyeong',
+        type: 'wms',
+        coordinates: {
+          lat: 36.78218056,
+          lng: 127.5832889
+        }
+      },
+      {
+        name: '충주시',
+        value: 'chungju',
+        type: 'wms',
+        coordinates: {
+          lat: 36.98818056,
+          lng: 127.9281444
+        }
+      },
+      {
+        name: '청주시 상당구',
+        value: 'cheongju_sangdang',
+        type: 'wms',
+        coordinates: {
+          lat: 36.59214948466195,
+          lng: 127.58496639095107,
+        }
+      },
+      {
+        name: '청주시 서원구',
+        value: 'cheongju_seowon',
+        type: 'wms',
+        coordinates: {
+          lat: 36.54729420347243,
+          lng: 127.43841386154526,
+        }
+      },
+      {
+        name: '청주시 흥덕구',
+        value: 'cheongju_heungdeok',
+        type: 'wms',
+        coordinates: {
+          lat: 36.64697078179165,
+          lng: 127.36927581806763,
+        }
+      },
+      {
+        name: '청주시 청원구',
+        value: 'cheongju_cheongwon',
+        type: 'wms',
+        coordinates: {
+          lat: 36.72057011797696,
+          lng: 127.4913119762709,
+        }
+      },
+      {
+        name: '포항시(힌남노)',
+        value: 'ph',
+        type: 'wms',
+        coordinates: {
+          lat: 36.72057011797696,
+          lng: 127.4913119762709,
+        }
+      },
 
-  ];
+    ];
     availableLayers: FloodLayer[] = [
         {
             "layer_name": "flood_sim_okcheon_60_120_max",
@@ -9652,7 +9674,6 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
   onLocationChange() {
     // 기존 WMS 레이어 제거
     this.removeWmsLayer();
-    debugger;
     this.rainfallService.rainFallFcstEvt.emit(this.selectedLocation)
     this.activeLayer = null;
 
@@ -9724,64 +9745,89 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
       }
     }
   }
+  analyzeFlood() {
+    // 기존 레이어 제거
+    this.removeWmsLayer();
+    debugger;
+    const selectedLoc = this.locations.find(loc => loc.value === this.selectedLocation);
+    if (!selectedLoc || selectedLoc.type !== 'wms') return;
 
-    analyzeFlood() {
-        // 기존 레이어 제거
-        this.removeWmsLayer();
+    let layerName: string;
 
-        const selectedLoc = this.locations.find(loc => loc.value === this.selectedLocation);
-        if (!selectedLoc || selectedLoc.type !== 'wms') return;
-
-        // 새로운 레이어 이름 생성
-        const layerName = `floorcity:flood_sim_${selectedLoc.value}_${this.selectedDuration}_${this.selectedRainfall}_max`;
-
-        // WMS 레이어 추가
-        const wmsUrl = environment.geoserver + '/floorcity/wms';
-
-        const bounds = REGION_BOUNDS[selectedLoc.value];
-        if (!bounds) return;
-
-        const layer = new Cesium.WebMapServiceImageryProvider({
-            url: wmsUrl,
-            layers: layerName,
-            parameters: {
-                service: 'WMS',
-                version: '1.1.0',
-                request: 'GetMap',
-                styles: '',
-                format: 'image/png',
-                transparent: true
-            }
-        });
-
-        const addedLayer = this.viewer.imageryLayers.addImageryProvider(layer);
-        this.wmsLayers = [{
-            location: selectedLoc.value,
-            duration: this.selectedDuration,
-            rainfall: this.selectedRainfall,
-            layer: addedLayer
-        }];
-
-        this.activeLayer = layerName;
-
-        of(null)
-            .pipe(delay(4000)) // 2초 지연
-            .subscribe(() => {
-        // console.log('End sleep after 2 seconds!');
-        analyzeFlood.rainDuration   = this.selectedDuration;
-        analyzeFlood.rainFall       = this.selectedRainfall;
-      });
-
-        // analyzeFlood.rainDuration   = this.selectedDuration;
-        // analyzeFlood.rainFall       = this.selectedRainfall;
-        // console.log(analyzeFlood.rainDuration+ " " + analyzeFlood.rainFall);
+    // selectedLocation이 'ph'인 경우 특별 처리
+    if (this.selectedLocation === 'ph') {
+      if (!this.selectedTime) {
+        console.warn('selectedTime이 설정되지 않았습니다.');
+        return;
+      }
+      // ph인 경우 overflow_h_ + selectedTime 형태로 레이어명 생성
+      layerName = `floorcity:overflow_h_${this.selectedTime}`;
+    } else {
+      // 기존 로직: 일반적인 flood_sim 레이어
+      layerName = `floorcity:flood_sim_${selectedLoc.value}_${this.selectedDuration}_${this.selectedRainfall}_max`;
     }
 
+    // WMS 레이어 추가
+    const wmsUrl = environment.geoserver + '/floorcity/wms';
+
+    const bounds = REGION_BOUNDS[selectedLoc.value];
+    if (!bounds) return;
+
+    const layer = new Cesium.WebMapServiceImageryProvider({
+      url: wmsUrl,
+      layers: layerName,
+      parameters: {
+        service: 'WMS',
+        version: '1.1.0',
+        request: 'GetMap',
+        styles: '',
+        format: 'image/png',
+        transparent: true
+      }
+    });
+
+    const addedLayer = this.viewer.imageryLayers.addImageryProvider(layer);
+
+    // wmsLayers 배열 업데이트 (ph인 경우와 일반 경우 구분)
+    if (this.selectedLocation === 'ph') {
+      this.wmsLayers = [{
+        location: selectedLoc.value,
+        duration: null,  // ph인 경우 duration은 null
+        rainfall: null,  // ph인 경우 rainfall은 null
+        time: this.selectedTime,  // time 속성 추가
+        layer: addedLayer
+      }];
+    } else {
+      this.wmsLayers = [{
+        location: selectedLoc.value,
+        duration: this.selectedDuration,
+        rainfall: this.selectedRainfall,
+        layer: addedLayer
+      }];
+    }
+
+    this.activeLayer = layerName;
+
+    of(null)
+      .pipe(delay(4000)) // 4초 지연
+      .subscribe(() => {
+        // console.log('End sleep after 4 seconds!');
+        if (selectedLoc.value === 'ph') {
+          // ph인 경우 시간 정보 설정
+          analyzeFlood.selectedTime = this.selectedTime;
+        } else {
+          // 일반적인 경우 강우 정보 설정
+          analyzeFlood.rainDuration = this.selectedDuration;
+          analyzeFlood.rainFall = this.selectedRainfall;
+        }
+      });
+  }
 
 
     onLayerChange() {
         // 선택값 변경 시에는 레이어를 바로 변경하지 않음
-        console.log(`Selected: Duration ${this.selectedDuration}min, Rainfall ${this.selectedRainfall}mm`);
+      console.log(`Selected: Duration ${this.selectedDuration}min, Rainfall ${this.selectedRainfall}mm`);
+      this.analyzeFlood();
     }
 
     // 바운딩 박스 엔티티를 저장할 변수

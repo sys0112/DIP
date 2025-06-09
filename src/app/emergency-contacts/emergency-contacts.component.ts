@@ -407,16 +407,16 @@ export class EmergencyContactsComponent {
           region: '충청북도 수자원 관리과',
           mainContact: {
             role: '주무관',
-            name: '윤종진',
+            name: '김도현',
             department: '하수도팀',
-            phone: '043-220-4095'
+            phone: '043-999-99995'
           },
           subContacts: [
             {
               role: '주무관',
-              name: '윤종진',
+              name: '김도현',
               department: '하수도팀',
-              phone: '043-220-4095'
+              phone: '043-999-99995'
             }
           ]
         }

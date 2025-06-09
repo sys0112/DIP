@@ -34,34 +34,34 @@ export class PopupEmergencyContactsComponent implements OnInit{
   isEditMode = false;
   hasUnsavedChanges = false;
   backupContacts: EmergencyContact[] = [];
-  
+
   // emergencyContacts: EmergencyContact[] = [
   //   {
   //     region: '충청북도 수자원 관리과',
   //     mainContact: {
   //       role: '주무관',
-  //       name: '윤종진',
+  //       name: '김도현',
   //       department: '하수도팀',
-  //       phone: '043-220-4095'
+  //       phone: '043-999-99995'
   //     },
   //     subContacts: [
   //       {
   //         role: '주무관',
-  //         name: '윤종진',
+  //         name: '김도현',
   //         department: '하수도팀',
-  //         phone: '043-220-4095'
+  //         phone: '043-999-99995'
   //       },
   //       {
   //         role: '주무관',
-  //         name: '윤종진',
+  //         name: '김도현',
   //         department: '하수도팀',
-  //         phone: '043-220-4095'
+  //         phone: '043-999-99995'
   //       },
   //       {
   //         role: '주무관',
-  //         name: '윤종진',
+  //         name: '김도현',
   //         department: '하수도팀',
-  //         phone: '043-220-4095'
+  //         phone: '043-999-99995'
   //       }
   //     ]
   //   },
@@ -75,9 +75,9 @@ export class PopupEmergencyContactsComponent implements OnInit{
     this.loadBaseContacts();
     this.globalEvtSvc.DeptNameEvt.subscribe((evt) => {
       this.isPopupVisible = false;
-      
 
-      
+
+
     });
 
     this.globalEvtSvc.menuEvt.subscribe((evt) => {
@@ -92,10 +92,10 @@ export class PopupEmergencyContactsComponent implements OnInit{
     let checkInterval = setInterval(() => {
       this.checkStatus();
     }, 1000); // 1000ms = 1초
-    
+
   }
 
-  
+
 
   checkStatus() {
     let status = localStorage.getItem('status');
@@ -120,35 +120,35 @@ export class PopupEmergencyContactsComponent implements OnInit{
           mainContact: {
             idx : '1',
             role: '주무관',
-            name: '윤종진',
+            name: '김도현',
             department: '하수도팀',
             mail: 'aaa@bbb.com',
-            phone: '043-220-4095'
+            phone: '043-999-99995'
           },
           subContacts: [
             {
               idx : '3',
               role: '주무관',
-              name: '윤종진',
+              name: '김도현',
               department: '하수도팀',
               mail: 'aaa@bbb.com',
-              phone: '043-220-4095'
+              phone: '043-999-99995'
             },
             {
               idx : '4',
               role: '주무관',
-              name: '윤종진',
+              name: '김도현',
               department: '하수도팀',
               mail: 'aaa@bbb.com',
-              phone: '043-220-4095'
+              phone: '043-999-99995'
             },
             {
               idx : '5',
               role: '주무관',
-              name: '윤종진',
+              name: '김도현',
               department: '하수도팀',
               mail: 'aaa@bbb.com',
-              phone: '043-220-4095'
+              phone: '043-999-99995'
             }
           ]
         },
@@ -163,7 +163,7 @@ export class PopupEmergencyContactsComponent implements OnInit{
     // 저장 성공 시 현재 데이터를 새로운 백업으로 설정
     this.backupContacts = JSON.parse(JSON.stringify(this.emergencyContacts));
     alert('저장되었습니다.');
-  }  
+  }
 
   showStatsPopup() {
     this.isPopupVisible = !this.isPopupVisible;

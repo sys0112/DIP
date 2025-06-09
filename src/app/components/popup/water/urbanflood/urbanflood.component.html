@@ -1,7 +1,7 @@
 <div class="box" *ngIf="isPopupVisible">
   <div class="box-header">
     <h3 class="popupTit text-base">도시 침수 예측</h3>
-    <button class="close-button" (click)="closeModal($event)">&times;</button>
+   <button class="close-button" (click)="closeModal($event)">&times;</button>
   </div>
   <div class="box-body">
     <!-- 위치 선택 드롭다운 추가 -->
@@ -15,7 +15,7 @@
       </select>
     </div>
 
-    <div class="dropdown-container">
+    <div class="dropdown-container" *ngIf="selectedLocation != 'ph'">
       <label for="duration">지속시간 선택:</label>
       <select id="duration" [(ngModel)]="selectedDuration" (change)="onLayerChange()" class="form-select">
         <option *ngFor="let duration of durations" [value]="duration">
@@ -24,11 +24,20 @@
       </select>
     </div>
 
-    <div class="dropdown-container">
+    <div class="dropdown-container" *ngIf="selectedLocation != 'ph'">
       <label for="rainfall">강우량 선택:</label>
       <select id="rainfall" [(ngModel)]="selectedRainfall" (change)="onLayerChange()" class="form-select">
         <option *ngFor="let rainfall of rainfalls" [value]="rainfall">
           {{rainfall}}mm
+        </option>
+      </select>
+    </div>
+
+    <div class="dropdown-container" *ngIf="selectedLocation == 'ph'">
+      <label for="rainfall">시간 선택:</label>
+      <select id="rainfall" [(ngModel)]="selectedTime" (change)="onLayerChange()" class="form-select">
+        <option *ngFor="let time of times" [value]="time">
+          {{time}} min
         </option>
       </select>
     </div>
