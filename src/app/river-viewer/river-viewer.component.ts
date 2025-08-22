@@ -32,9 +32,9 @@ export class RiverViewerComponent implements OnDestroy {
 
   riverTypes = [
     // { name: '하천 선택', value: '' },
-    { name: '국가하천', value: 'national', url: '/calamityDept/assets/data/river/national_river.geojson', color: Cesium.Color.BLUE },
-    { name: '지방1급하천', value: 'regional1', url: '/calamityDept/assets/data/river/national_river_class1.geojson', color: Cesium.Color.GREEN },
-    { name: '지방2급하천', value: 'regional2', url: '/calamityDept/assets/data/river/national_river_class2.geojson', color: Cesium.Color.RED }
+    { name: '국가하천', value: 'national', url: '/assets/data/river/national_river.geojson', color: Cesium.Color.BLUE },
+    { name: '지방1급하천', value: 'regional1', url: '/assets/data/river/national_river_class1.geojson', color: Cesium.Color.GREEN },
+    { name: '지방2급하천', value: 'regional2', url: '/assets/data/river/national_river_class2.geojson', color: Cesium.Color.RED }
   ];
 
   selectedRivers: { [key: string]: boolean } = {

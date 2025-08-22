@@ -1,0 +1,31 @@
+# 1. Use official Node.js image as the base image
+FROM node:18
+
+# 2. Set the working directory inside the container
+WORKDIR /usr/src/app
+
+# 3. vi 등 편집기 툴 설치 (옵션: curl, net-tools 포함)
+RUN apt-get update && \
+    apt-get install -y vim curl net-tools iputils-ping && \
+    rm -rf /var/lib/apt/lists/*
+
+# SSL 인증서 복사
+COPY dosiwanc_shop__rsa.key /etc/ssl/dosiwanc_shop__rsa.key
+COPY dosiwanc_shop__bundle.pem /etc/ssl/dosiwanc_shop__bundle.pem
+
+# 3. Copy package.json and package-lock.json
+# (if you have a lock file) into the container
+COPY package*.json ./
+
+# 4. Install dependencies
+RUN npm install
+
+# 5. Copy the rest of your application code into the container
+COPY . .
+
+# 6. Expose the port that the app will run on
+EXPOSE 50013
+
+# 7. Start the app
+CMD ["node", "mserver.js"]
+

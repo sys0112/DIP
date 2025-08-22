@@ -175,123 +175,123 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
     }
 
     locations: Location[] = [
-      {
-        name: '옥천군',
-        value: 'okcheon',
-        type: 'wms',
-        coordinates: {
-          lat: 36.30355,
-          lng: 127.5736333
-        }
-      },
-      {
-        name: '괴산군',
-        value: 'goesan',
-        type: 'wms',
-        coordinates: {
-          lat: 36.81243056,
-          lng: 127.7888306
-        }
-      },
-      {
-        name: '단양군',
-        value: 'danyang',
-        type: 'wms',
-        coordinates: {
-          lat: 36.98178056,
-          lng: 128.3678417
-        }
-      },
-      {
-        name: '보은군',
-        value: 'boeun',
-        type: 'wms',
-        coordinates: {
-          lat: 36.48653333,
-          lng: 127.7316083
-        }
-      },
-      {
-        name: '영동군',
-        value: 'yeongdong',
-        type: 'wms',
-        coordinates: {
-          lat: 36.17205833,
-          lng: 127.7856111
-        }
-      },
-      {
-        name: '음성군',
-        value: 'eumseong',
-        type: 'wms',
-        coordinates: {
-          lat: 36.93740556,
-          lng: 127.6926222
-        }
-      },
-      {
-        name: '제천시',
-        value: 'jecheon',
-        type: 'wms',
-        coordinates: {
-          lat: 37.12976944,
-          lng: 128.1931528
-        }
-      },
-      {
-        name: '증평군',
-        value: 'jeungpyeong',
-        type: 'wms',
-        coordinates: {
-          lat: 36.78218056,
-          lng: 127.5832889
-        }
-      },
-      {
-        name: '충주시',
-        value: 'chungju',
-        type: 'wms',
-        coordinates: {
-          lat: 36.98818056,
-          lng: 127.9281444
-        }
-      },
-      {
-        name: '청주시 상당구',
-        value: 'cheongju_sangdang',
-        type: 'wms',
-        coordinates: {
-          lat: 36.59214948466195,
-          lng: 127.58496639095107,
-        }
-      },
-      {
-        name: '청주시 서원구',
-        value: 'cheongju_seowon',
-        type: 'wms',
-        coordinates: {
-          lat: 36.54729420347243,
-          lng: 127.43841386154526,
-        }
-      },
-      {
-        name: '청주시 흥덕구',
-        value: 'cheongju_heungdeok',
-        type: 'wms',
-        coordinates: {
-          lat: 36.64697078179165,
-          lng: 127.36927581806763,
-        }
-      },
-      {
-        name: '청주시 청원구',
-        value: 'cheongju_cheongwon',
-        type: 'wms',
-        coordinates: {
-          lat: 36.72057011797696,
-          lng: 127.4913119762709,
-        }
-      },
+    //   {
+    //     name: '옥천군',
+    //     value: 'okcheon',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.30355,
+    //       lng: 127.5736333
+    //     }
+    //   },
+    //   {
+    //     name: '괴산군',
+    //     value: 'goesan',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.81243056,
+    //       lng: 127.7888306
+    //     }
+    //   },
+    //   {
+    //     name: '단양군',
+    //     value: 'danyang',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.98178056,
+    //       lng: 128.3678417
+    //     }
+    //   },
+    //   {
+    //     name: '보은군',
+    //     value: 'boeun',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.48653333,
+    //       lng: 127.7316083
+    //     }
+    //   },
+    //   {
+    //     name: '영동군',
+    //     value: 'yeongdong',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.17205833,
+    //       lng: 127.7856111
+    //     }
+    //   },
+    //   {
+    //     name: '음성군',
+    //     value: 'eumseong',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.93740556,
+    //       lng: 127.6926222
+    //     }
+    //   },
+    //   {
+    //     name: '제천시',
+    //     value: 'jecheon',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 37.12976944,
+    //       lng: 128.1931528
+    //     }
+    //   },
+    //   {
+    //     name: '증평군',
+    //     value: 'jeungpyeong',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.78218056,
+    //       lng: 127.5832889
+    //     }
+    //   },
+    //   {
+    //     name: '충주시',
+    //     value: 'chungju',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.98818056,
+    //       lng: 127.9281444
+    //     }
+    //   },
+    //   {
+    //     name: '청주시 상당구',
+    //     value: 'cheongju_sangdang',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.59214948466195,
+    //       lng: 127.58496639095107,
+    //     }
+    //   },
+    //   {
+    //     name: '청주시 서원구',
+    //     value: 'cheongju_seowon',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.54729420347243,
+    //       lng: 127.43841386154526,
+    //     }
+    //   },
+    //   {
+    //     name: '청주시 흥덕구',
+    //     value: 'cheongju_heungdeok',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.64697078179165,
+    //       lng: 127.36927581806763,
+    //     }
+    //   },
+    //   {
+    //     name: '청주시 청원구',
+    //     value: 'cheongju_cheongwon',
+    //     type: 'wms',
+    //     coordinates: {
+    //       lat: 36.72057011797696,
+    //       lng: 127.4913119762709,
+    //     }
+    //   },
       {
         name: '포항시(힌남노)',
         value: 'ph',

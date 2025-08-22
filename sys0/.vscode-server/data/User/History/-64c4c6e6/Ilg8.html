@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>GeoTIFF 32bit Viewer</title>
+  <script src="/static/geotiff.browser.min.js"></script>
+  <style>
+    canvas {
+      border: 1px solid #ccc;
+      max-width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>GeoTIFF 32bit 파일 렌더링 (GeoTIFF.js)</h2>
+  <canvas id="tiffCanvas"></canvas>
+
+  <script>
+    async function loadTIFF() {
+      const tiff = await GeoTIFF.fromUrl('/static/h002.tif');
+      const image = await tiff.getImage();
+      const width = image.getWidth();
+      const height = image.getHeight();
+      const raster = await image.readRasters({ interleave: true });
+
+      const canvas = document.getElementById('tiffCanvas');
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+      const imageData = ctx.createImageData(width, height);
+
+      const min = Math.min(...raster);
+      const max = Math.max(...raster);
+
+      console.log("Raster min:", min, "max:", max);
+
+      for (let i = 0; i < width * height; i++) {
+        let val = raster[i];
+        // 안전하게 0~255로 변환
+        val = ((val - min) / (max - min)) * 255;
+        val = Math.max(0, Math.min(255, val));
+        imageData.data[i * 4 + 0] = val;
+        imageData.data[i * 4 + 1] = val;
+        imageData.data[i * 4 + 2] = val;
+        imageData.data[i * 4 + 3] = 255;
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+    }
+
+    loadTIFF().catch(err => {
+      console.error("TIFF 렌더링 실패:", err);
+    });
+  </script>
+</body>
+</html>
