@@ -1,5 +1,6 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { GlobalEvtService } from '../../../../global-evt.service';
+import Hls from 'hls.js';
 
 
 interface CctvPoint {
@@ -18,18 +19,26 @@ declare const Cesium: any;
   templateUrl: './cctv-poi.component.html',
   styleUrls: ['./cctv-poi.component.css']
 })
+
+
 export class PopupCctvPoiComponent implements OnInit, OnDestroy {
+  @ViewChild('player', { static: false }) playerRef!: ElementRef<HTMLVideoElement>;
+  private hls?: Hls;
+
+  
+  //constructor(private cd: ChangeDetectorRef) {}
+
   @Input() viewer: any;
 
   public cctvPoints: CctvPoint[] = [
     {
-      "location": "인제 용대리",
+      "location": "옥산오창선 호죽2교",
       "max_lon": 38.22501,
       "max_lat": 128.3706,
       "min_lon": 38.22093,
       "min_lat": 128.3648,
-      "url_fir": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.36479&maxX=128.370601&minY=38.220932&maxY=38.225009&getType=json",
-      "url": "https://openapi.its.go.kr:9443/cctvInfo?apiKey=f2175151e16f4365a3ec5b1ecb489346&type=its&cctvType=2&minX=128.36479&maxX=128.370601&minY=38.220932&maxY=38.225009&getType=json"
+      "url_fir": "https://cctvsec.ktict.co.kr/5501/ThlaHQHmJqNhDc6kHQqhtsfp5C1XSS1JChfS0KvQAUJvHirnsNnVQUKyJ4851m7+413AZhO93uNohh185T4GKvwyKBdwYucd5J0dsgIAoAs=",
+      "url": "https://cctvsec.ktict.co.kr/5501/ThlaHQHmJqNhDc6kHQqhtsfp5C1XSS1JChfS0KvQAUJvHirnsNnVQUKyJ4851m7+413AZhO93uNohh185T4GKvwyKBdwYucd5J0dsgIAoAs="
     }
     // {
     //   "location": "인제 한계교차로",
@@ -169,9 +178,11 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
 
   selectCctv(cctv: CctvPoint) {
     this.selectedCctv = cctv;
+    //this.playHls(cctv.url);
+    setTimeout(() => this.playHls(cctv.url), 0);
     const centerLon = (cctv.max_lat + cctv.min_lat) / 2;
     const centerLat = (cctv.max_lon + cctv.min_lon) / 2;
-    this.fetchCctvInfo(this.selectedCctv);
+    //this.fetchCctvInfo(this.selectedCctv);
 
     // 선택된 CCTV로 카메라 이동
     // this.viewer.camera.flyTo({
@@ -190,6 +201,44 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     }
   }
 
+  
+private playHls(src: string) {
+  const video = this.playerRef?.nativeElement;
+  if (!video) return;
+
+  // 안전 장치
+  video.muted = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.crossOrigin = 'anonymous';
+
+  // 이전 인스턴스 정리
+  this.hls?.destroy();
+  this.hls = undefined;
+
+  if (Hls.isSupported()) {
+    this.hls = new Hls({
+      // 필요한 경우 열어주세요
+      // xhrSetup: xhr => { xhr.withCredentials = true; }
+      // enableWorker: true,
+      // lowLatencyMode: true,
+    });
+    this.hls.loadSource(src);
+    this.hls.attachMedia(video);
+    this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {});
+    });
+    this.hls.on(Hls.Events.ERROR, (_, data) => {
+      console.error('HLS error', data);
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    // Safari
+    video.src = src;
+    video.addEventListener('loadedmetadata', () => video.play().catch(() => {}), { once: true });
+  } else {
+    console.error('HLS not supported in this browser');
+  }
+}
   async fetchCctvInfo(cctv: CctvPoint ) { 
 
 
@@ -288,6 +337,9 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     ) {
       this.isPopupVisible = !this.isPopupVisible;
       this.selectedCctv = null;
+      this.hls?.destroy();
+      this.hls = undefined;
+      this.selectedCctv = undefined;
     }
   }
 }

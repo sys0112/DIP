@@ -17,8 +17,18 @@
         width="100%"
         height="480">
       </video> -->
-      <video *ngIf="selectedCctv" controls autoplay name="media" width="100%" height="480">
+      <!-- <video *ngIf="selectedCctv" controls autoplay name="media" width="100%" height="480">
         <source [src]="selectedCctv?.url" type="video/mp4">
+      </video> -->
+      <video #player
+            *ngIf="selectedCctv"
+            controls
+            autoplay
+            muted
+            playsinline
+            crossorigin="anonymous"
+            width="100%"
+            height="480">
       </video>
     </div>
   </div>
