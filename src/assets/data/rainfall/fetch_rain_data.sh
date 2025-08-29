@@ -11,7 +11,7 @@ cd "$output_dir" || exit 1  # rain_data 디렉토리로 이동 실패 시 종료
 
 while true; do
     for city in $cities; do  # 배열 대신 공백으로 구분된 문자열을 순회
-        response=$(curl -s "http://192.168.30.56:8088/rain?cityinfo=$city")
+        response=$(curl -s "http://localhost:8088/rain?cityinfo=$city")
         echo "$response" > "${city}.json"
         echo "Updated: ${city}.json"
     done

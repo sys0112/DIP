@@ -32,13 +32,13 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
 
   public cctvPoints: CctvPoint[] = [
     {
-      "location": "옥산오창선 호죽2교",
+      "location": "보람지하차도 위",
       "max_lon": 38.22501,
       "max_lat": 128.3706,
       "min_lon": 38.22093,
       "min_lat": 128.3648,
-      "url_fir": "https://cctvsec.ktict.co.kr/5501/ThlaHQHmJqNhDc6kHQqhtsfp5C1XSS1JChfS0KvQAUJvHirnsNnVQUKyJ4851m7+413AZhO93uNohh185T4GKvwyKBdwYucd5J0dsgIAoAs=",
-      "url": "https://cctvsec.ktict.co.kr/5501/ThlaHQHmJqNhDc6kHQqhtsfp5C1XSS1JChfS0KvQAUJvHirnsNnVQUKyJ4851m7+413AZhO93uNohh185T4GKvwyKBdwYucd5J0dsgIAoAs="
+      "url_fir": "https://cctvsec.ktict.co.kr/5678/kpyOLH8sshjZ2LqoAwf1HJv7x1+ldqxWiVPl76UQe/mFXHZDfLOE296qumWj1Eua7zTyKKak+vn5DLZIG9XduM+UT+biflbmhMUW//kygHw=",
+      "url": "https://www.utic.go.kr/jsp/map/cctvStream.jsp?cctvid=E420019&cctvname=%25EB%25B3%25B4%25EB%259E%258C%25EC%25A7%2580%25ED%2595%2598%25EC%25B0%25A8%25EB%258F%2584%2520%25EC%259C%2584&kind=Z1&cctvip=undefined&cctvch=undefined&id=20220727000000000011&cctvpasswd=undefined&cctvport=undefined&minX=127.24298373685927&minY=36.42898932317482&maxX=127.39040002378222&maxY=36.497091938784706"
     }
     // {
     //   "location": "인제 한계교차로",
@@ -179,7 +179,8 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
   selectCctv(cctv: CctvPoint) {
     this.selectedCctv = cctv;
     //this.playHls(cctv.url);
-    setTimeout(() => this.playHls(cctv.url), 0);
+    this.loadCCTVVideoUrlFromUTIC(cctv.url);
+    //setTimeout(() => this.playHls(cctv.url), 0);
     const centerLon = (cctv.max_lat + cctv.min_lat) / 2;
     const centerLat = (cctv.max_lon + cctv.min_lon) / 2;
     //this.fetchCctvInfo(this.selectedCctv);
@@ -192,7 +193,7 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     // window.popup
     // window.open(cctv.url, '_blank');
   }
-
+  
   toggleCctvPoints() {
     if (this.showCctvPoints) {
       this.showCctvs();
@@ -201,7 +202,8 @@ export class PopupCctvPoiComponent implements OnInit, OnDestroy {
     }
   }
 
-  
+
+
 private playHls(src: string) {
   const video = this.playerRef?.nativeElement;
   if (!video) return;
@@ -271,7 +273,34 @@ private playHls(src: string) {
     // finally {
     //     console.error('Fetch error:', '11');
     // }
-}
+  }
+  async loadCCTVVideoUrlFromUTIC(pageUrl: string) {
+    try {
+      const response = await fetch(pageUrl, {
+        method: "GET",
+        mode: "cors", // CORS 문제 시 'no-cors'로도 시도 (그러나 이 경우 HTML 파싱 불가)
+      });
+  
+      const htmlText = await response.text();
+  
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+  
+      // 1. <video> 태그 안의 <source src="...">에서 추출
+      const sourceEl = doc.querySelector('video source');
+      const videoUrl = sourceEl?.getAttribute('src');
+  
+      if (videoUrl) {
+        console.log('📺 CCTV video URL:', videoUrl);
+        this.playHls(videoUrl);  // 기존 함수 호출
+      } else {
+        console.error('❌ CCTV video src not found!');
+      }
+    } catch (e) {
+      console.error('🚨 Failed to fetch CCTV video URL:', e);
+    }
+  }
+  
 
 
   private showCctvs() {

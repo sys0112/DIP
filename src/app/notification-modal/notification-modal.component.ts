@@ -35,6 +35,14 @@ export class NotificationModalComponent implements OnInit {
   }
 
   onClick() {
+    const today = new Date().toISOString().split('T')[0]; // 'YYYY-MM-DD'
+    const lastSentDate = localStorage.getItem('lastEmailSentDate');
+  
+    // 이미 오늘 보냈다면 차단
+    if (lastSentDate === today) {
+      alert('오늘은 이미 알람 메일을 전송했습니다. 내일 다시 시도해 주세요.');
+      return;
+    }
     // 로컬 스토리지에서 데이터 가져오기
     const savedContacts = localStorage.getItem('emergencyContacts');
     if (!savedContacts) {
@@ -79,6 +87,7 @@ export class NotificationModalComponent implements OnInit {
         next: (response) => {
           alert('메일이 성공적으로 전송되었습니다.');
           // 세션 스토리지 비우기
+          localStorage.setItem('lastEmailSentDate', today);
           sessionStorage.removeItem('emergencyEmails');
         },
         error: (err) => alert('이메일 전송 중 오류 발생: ' + err.error.message)

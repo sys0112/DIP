@@ -130,7 +130,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
     setInterval(() => this.checkRainfallDurationValue(), 3000);
 
     //이 파일 사용 중 !!!
-    setInterval(() => this.fullLocationUpdate(), 30000);
+    setInterval(() => this.fullLocationUpdate(), 5000);
 
     // 지역 선택 이벤트 구독
     // debugger;
@@ -153,7 +153,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
 
     for (let i = 0; i < this.alertlocationData.length; i++) {
 
-      fetch(`/calamityDept/assets/data/rainfall/rain_data/${this.alertlocationData[i].englishName}.json`)
+      fetch(`/assets/data/rainfall/rain_data/${this.alertlocationData[i].englishName}.json`)
       .then(response => response.json())
       .then(jsonData => {
         this.alertlocationData[i].f00 = parseFloat(jsonData.now_tm);
