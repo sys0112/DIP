@@ -39,10 +39,10 @@ export class NotificationModalComponent implements OnInit {
     const lastSentDate = localStorage.getItem('lastEmailSentDate');
   
     // 이미 오늘 보냈다면 차단
-    if (lastSentDate === today) {
-      alert('오늘은 이미 알람 메일을 전송했습니다. 내일 다시 시도해 주세요.');
-      return;
-    }
+    // if (lastSentDate === today) {
+    //   alert('오늘은 이미 알람 메일을 전송했습니다. 내일 다시 시도해 주세요.');
+    //   return;
+    // }
     // 로컬 스토리지에서 데이터 가져오기
     const savedContacts = localStorage.getItem('emergencyContacts');
     if (!savedContacts) {
@@ -71,7 +71,7 @@ export class NotificationModalComponent implements OnInit {
     // 이메일 데이터 템플릿
     const emailData = {
       subject: `[도시침수 분석 알람] ${currentTime} 상황 정보입니다.`, // 이메일 제목
-      body: '괴산군 강우량이 20mm 이상으로 호우 예보가 발생되었습니다.', // 이메일 내용
+      body: '괴산군 강우량이 30mm 이상으로 호우 예보가 발생되었습니다.', // 이메일 내용
     };
 
     // 이메일 발송 요청에 대한 백엔드 URL
@@ -87,7 +87,7 @@ export class NotificationModalComponent implements OnInit {
         next: (response) => {
           alert('메일이 성공적으로 전송되었습니다.');
           // 세션 스토리지 비우기
-          localStorage.setItem('lastEmailSentDate', today);
+          // localStorage.setItem('lastEmailSentDate', today);
           sessionStorage.removeItem('emergencyEmails');
         },
         error: (err) => alert('이메일 전송 중 오류 발생: ' + err.error.message)
