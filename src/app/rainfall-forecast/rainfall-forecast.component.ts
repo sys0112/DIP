@@ -182,7 +182,7 @@ export class RainfallForecastComponent implements OnInit, OnDestroy {
       this.facilityName = maxRainfallLocation.facilityName;
 
 
-      if( maxRainfallLocation.f00 >= 15 || maxRainfallLocation.f03 >= 15 || maxRainfallLocation.f06 >= 15 || maxRainfallLocation.f12 >= 15 ) {
+      if( maxRainfallLocation.f00 >= 30 || maxRainfallLocation.f03 >= 30 || maxRainfallLocation.f06 >= 30 || maxRainfallLocation.f12 >= 30 ) {
         maxRainfallLocation.eventTime = new Date();
         this.showAlert = true;
       } else {

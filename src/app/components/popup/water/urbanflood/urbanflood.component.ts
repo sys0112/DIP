@@ -169,7 +169,7 @@ export class PopupUrbanfloodComponent implements OnInit, OnDestroy {
         public globalEvtSvc: GlobalEvtService,
         private rainfallService: RainfallForecastService,) {
       const numbers1 = [];
-      for (let i = 0; i <= 143; i++) {
+      for (let i = 0; i <= 35; i++) {
         this.times.push(i.toString().padStart(4, '0'));
       }
     }
