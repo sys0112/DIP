@@ -17,6 +17,8 @@ export class GlobalEvtService {
   sinkholePopupEvt = new EventEmitter<void>();
   @Output()
   landslidePopupEvt = new EventEmitter<void>();
+  @Output()
+  landslideRegionFocusEvt = new EventEmitter<string>();
 }
 
 export let analyzeFlood = {

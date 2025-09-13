@@ -1,38 +1,38 @@
-<div class="modal" *ngIf="isPopupVisible" (click)="closeModal($event)">
-  <div class="modal-content landslide-modal">
-    <div class="modal-header">
-      <h3>산사태 예측 및 모니터링</h3>
-      <button class="close-btn" (click)="isPopupVisible = false">&times;</button>
+<div class="landslide-modal" *ngIf="isPopupVisible">
+  <div class="modal-header">
+    <div class="panel-header">
+      <div style="display: flex; align-items: center;">
+        <h3>산사태 예측 및 모니터링</h3>
+        <small>( 주기 : 5초 ) {{getCurrentTime()}} 갱신</small>
+      </div>
+      <div class="control-group">
+        <button class="close-btn" (click)="isPopupVisible = false">&times;</button>
+      </div>
     </div>
+  </div>
     
     <div class="modal-body">
-      <div class="location-selector">
-        <label for="location">지역 선택:</label>
-        <select id="location" [(ngModel)]="selectedLocation" (change)="onLocationChange()">
-          <option value="">전체</option>
-          <option value="청주시">청주시</option>
-          <option value="충주시">충주시</option>
-          <option value="제천시">제천시</option>
-          <option value="보은군">보은군</option>
-          <option value="옥천군">옥천군</option>
-          <option value="영동군">영동군</option>
-          <option value="진천군">진천군</option>
-          <option value="괴산군">괴산군</option>
-          <option value="음성군">음성군</option>
-          <option value="단양군">단양군</option>
-          <option value="증평군">증평군</option>
-        </select>
-      </div>
 
       <div class="data-sections">
-        <!-- 경사면 센서 모니터링 -->
+        <!-- T200/T300 센서 모니터링 -->
         <div class="section">
-          <h4>📐 경사면 센서 모니터링 (이도 제공) - 재해위험지구 ID: 380000001</h4>
+          <h4>📐 T200/T300 센서 모니터링 (이도 제공) - 재해위험지구 ID: 380000001</h4>
+          <div class="sensor-types-info">
+            <div class="sensor-type-card">
+              <div class="sensor-type-badge T200">T200</div>
+              <div class="sensor-type-desc">표면 및 지중경사계축, 진동 계측, 지하수위 계측</div>
+            </div>
+            <div class="sensor-type-card">
+              <div class="sensor-type-badge T300">T300</div>
+              <div class="sensor-type-desc">의사정보, 기상데이터 등 종합 계측</div>
+            </div>
+          </div>
           <div class="data-table">
             <table>
               <thead>
                 <tr>
                   <th>센서ID</th>
+                  <th>센서타입</th>
                   <th>위치</th>
                   <th>Pitch 변위</th>
                   <th>Roll 변위</th>
@@ -45,6 +45,7 @@
               <tbody>
                 <tr *ngFor="let item of slopeSensorData">
                   <td class="sensor-id">{{item.sensor_id}}</td>
+                  <td><span class="sensor-type-mini" [class]="item.sensor_type || 'T200'">{{item.sensor_type || 'T200'}}</span></td>
                   <td>{{item.location}}</td>
                   <td class="displacement-data">{{item.pitch_displacement}}</td>
                   <td class="displacement-data">{{item.roll_displacement}}</td>
@@ -57,9 +58,77 @@
             </table>
           </div>
           <div class="sensor-info">
-            <p><strong>데이터 수집 주기:</strong> 1분 간격</p>
+            <p><strong>데이터 수집 주기:</strong> 5초 간격 (실시간 업데이트)</p>
             <p><strong>측정 정밀도:</strong> ±0.01° (Pitch/Roll 변위)</p>
             <p><strong>경고 기준:</strong> 변화량 ±0.03° 이상</p>
+            <p class="realtime-indicator">🔄 <span class="blinking">실시간 데이터 수집 중...</span></p>
+          </div>
+        </div>
+
+        <!-- 변위계 실시간 모니터링 -->
+        <div class="section">
+          <h4>📊 변위계 계측자료 실시간 모니터링</h4>
+          <div class="displacement-monitoring">
+            <div class="sensor-locations">
+              <div class="location-card" *ngFor="let location of ['산간계곡', '사면재해', '신에너지성장']">
+                <h5>{{location}}</h5>
+                <div class="sensor-data" *ngIf="getLatestDisplacementData(location === '산간계곡' ? 1 : location === '사면재해' ? 2 : 3) as latest">
+                  <div class="data-row">
+                    <span class="label">Pitch 변위:</span>
+                    <span class="value" [class]="Math.abs(latest.pitch) > 0.06 ? 'warning' : 'normal'">{{latest.pitch.toFixed(2)}}°</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">Roll 변위:</span>
+                    <span class="value" [class]="Math.abs(latest.roll) > 0.08 ? 'warning' : 'normal'">{{latest.roll.toFixed(2)}}°</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">재해위험지구 ID:</span>
+                    <span class="value">{{latest.disaster_zone_id}}</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">최종 업데이트:</span>
+                    <span class="value timestamp">{{latest.date}} {{latest.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="realtime-chart">
+              <h5>실시간 변위 추이</h5>
+              <div class="chart-placeholder">
+                <div class="data-table">
+                  <table class="displacement-table">
+                    <thead>
+                      <tr>
+                        <th>지역</th>
+                        <th>센서번호</th>
+                        <th>수집일시</th>
+                        <th>Pitch</th>
+                        <th>Roll</th>
+                        <th>상태</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let data of displacementData.slice(-10)" 
+                          [class]="Math.abs(data.pitch) > 0.06 || Math.abs(data.roll) > 0.08 ? 'alert-row' : ''">
+                        <td>{{data.location}}</td>
+                        <td>{{data.sensor_id}}</td>
+                        <td class="timestamp">{{data.date}} {{data.time}}</td>
+                        <td class="displacement-value">{{data.pitch.toFixed(2)}}°</td>
+                        <td class="displacement-value">{{data.roll.toFixed(2)}}°</td>
+                        <td class="status" [class]="Math.abs(data.pitch) > 0.06 || Math.abs(data.roll) > 0.08 ? 'status-warning' : 'status-normal'">
+                          {{Math.abs(data.pitch) > 0.06 || Math.abs(data.roll) > 0.08 ? '주의' : '정상'}}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="update-info">
+                <p>🔄 실시간 업데이트: <span class="blinking">5초 간격 자동 갱신</span></p>
+                <p>⚠️ 경고 기준: Pitch ±0.06° 또는 Roll ±0.08° 이상</p>
+                <p>📊 T200: 안정적 측정 | T300: 고감도 측정</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -160,6 +229,324 @@
               <h5>🎯 예측 정확도 향상 방안</h5>
               <p>현재 상관관계 분석 결과를 바탕으로 예측 모델의 정확도를 향상시키기 위한 추가 데이터 수집 및 알고리즘 개선이 진행 중입니다.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- 산사태 상세 정보 모달 -->
+<div class="modal detail-modal" *ngIf="showDetailModal" (click)="closeDetailModal()">
+  <div class="modal-content detail-modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header detail-header">
+      <h3>🏔️ {{selectedLandslideData?.name}} 상세 정보</h3>
+      <button class="close-btn" (click)="closeDetailModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body detail-body" *ngIf="selectedLandslideData">
+      <div class="detail-sections">
+        <!-- 기본 정보 -->
+        <div class="detail-section">
+          <h4>📍 기본 정보</h4>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">위치:</span>
+              <span class="value">{{selectedLandslideData.location}}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">재해위험지구 ID:</span>
+              <span class="value">{{selectedLandslideData.disasterZoneId}}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">좌표:</span>
+              <span class="value">{{selectedLandslideData.latitude}}, {{selectedLandslideData.longitude}}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">위험도:</span>
+              <span class="value risk-badge" [class]="getRiskLevelColor(selectedLandslideData.riskLevel)">
+                {{getRiskLevelText(selectedLandslideData.riskLevel)}} ({{selectedLandslideData.riskLevel}}/5)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 센서 데이터 -->
+        <div class="detail-section">
+          <h4>📐 실시간 센서 데이터</h4>
+          <div class="sensor-detail-grid">
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData">
+              <div class="sensor-label">센서 타입</div>
+              <div class="sensor-value sensor-type" [class]="selectedLandslideData.sensorData.sensorType">
+                {{selectedLandslideData.sensorData.sensorType}}
+              </div>
+            </div>
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData">
+              <div class="sensor-label">Pitch 변위</div>
+              <div class="sensor-value" [class]="Math.abs(selectedLandslideData.sensorData.pitch) > 0.06 ? 'warning' : 'normal'">
+                {{selectedLandslideData.sensorData.pitch.toFixed(2)}}°
+              </div>
+            </div>
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData">
+              <div class="sensor-label">Roll 변위</div>
+              <div class="sensor-value" [class]="Math.abs(selectedLandslideData.sensorData.roll) > 0.08 ? 'warning' : 'normal'">
+                {{selectedLandslideData.sensorData.roll.toFixed(2)}}°
+              </div>
+            </div>
+            
+            <!-- T200 센서 전용 데이터 -->
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData && selectedLandslideData.sensorData.sensorType === 'T200'">
+              <div class="sensor-label">진동 계측</div>
+              <div class="sensor-value" [class]="selectedLandslideData.sensorData.vibration > 0.3 ? 'warning' : 'normal'">
+                {{selectedLandslideData.sensorData.vibration.toFixed(2)}}mm/s
+              </div>
+            </div>
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData && selectedLandslideData.sensorData.sensorType === 'T200'">
+              <div class="sensor-label">지하수위</div>
+              <div class="sensor-value" [class]="selectedLandslideData.sensorData.groundwaterLevel > 3.5 ? 'warning' : 'normal'">
+                {{selectedLandslideData.sensorData.groundwaterLevel.toFixed(1)}}m
+              </div>
+            </div>
+            
+            <!-- T300 센서 전용 데이터 -->
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData && selectedLandslideData.sensorData.sensorType === 'T300'">
+              <div class="sensor-label">의사정보</div>
+              <div class="sensor-value">
+                {{selectedLandslideData.sensorData.medicalInfo}}
+              </div>
+            </div>
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData && selectedLandslideData.sensorData.sensorType === 'T300'">
+              <div class="sensor-label">기상 데이터</div>
+              <div class="sensor-value">
+                {{selectedLandslideData.sensorData.weatherData}}
+              </div>
+            </div>
+            
+            <div class="sensor-detail-item" *ngIf="selectedLandslideData.sensorData">
+              <div class="sensor-label">센서 상태</div>
+              <div class="sensor-status" [class]="getStatusColor(selectedLandslideData.sensorData.status)">
+                {{selectedLandslideData.sensorData.status}}
+              </div>
+            </div>
+            <div class="sensor-detail-item" *ngIf="!selectedLandslideData.sensorData">
+              <div class="sensor-label">센서 데이터</div>
+              <div class="sensor-value">데이터 로딩 중...</div>
+            </div>
+            <div class="sensor-detail-item">
+              <div class="sensor-label">최종 업데이트</div>
+              <div class="sensor-value timestamp">{{selectedLandslideData.lastUpdate}}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 위험 요인 -->
+        <div class="detail-section">
+          <h4>⚠️ 주요 위험 요인</h4>
+          <div class="risk-factors">
+            <div class="factor-item" *ngFor="let factor of selectedLandslideData.riskFactors">
+              <span class="factor-icon">⚠️</span>
+              <span class="factor-text">{{factor}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 실시간 변위 데이터 -->
+        <div class="detail-section">
+          <h4>📊 최근 변위계 데이터</h4>
+          <div class="mini-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>시간</th>
+                  <th>Pitch</th>
+                  <th>Roll</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of getFilteredDisplacementData(selectedLandslideData.name)">
+                  <td class="mini-time">{{data.time}}</td>
+                  <td class="mini-value">{{data.pitch.toFixed(2)}}°</td>
+                  <td class="mini-value">{{data.roll.toFixed(2)}}°</td>
+                  <td class="mini-status" [class]="Math.abs(data.pitch) > 0.06 || Math.abs(data.roll) > 0.08 ? 'status-warning' : 'status-normal'">
+                    {{Math.abs(data.pitch) > 0.06 || Math.abs(data.roll) > 0.08 ? '주의' : '정상'}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 권장 조치 -->
+        <div class="detail-section">
+          <h4>🛡️ 권장 조치사항</h4>
+          <div class="recommendations">
+            <div class="recommendation-item" *ngIf="selectedLandslideData.riskLevel >= 4">
+              <span class="rec-icon">🚨</span>
+              <span class="rec-text">즉시 대피 및 접근 금지</span>
+            </div>
+            <div class="recommendation-item" *ngIf="selectedLandslideData.riskLevel === 3">
+              <span class="rec-icon">⚠️</span>
+              <span class="rec-text">지속적인 모니터링 필요</span>
+            </div>
+            <div class="recommendation-item" *ngIf="selectedLandslideData.riskLevel <= 2">
+              <span class="rec-icon">✅</span>
+              <span class="rec-text">정기적인 점검 실시</span>
+            </div>
+            <div class="recommendation-item">
+              <span class="rec-icon">📞</span>
+              <span class="rec-text">비상상황 시 119 또는 재해관리본부 연락</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 지역별 상세 모니터링 모달 -->
+<div class="modal region-detail-modal" *ngIf="showRegionDetailModal" (click)="closeRegionDetailModal()">
+  <div class="modal-content region-detail-content" (click)="$event.stopPropagation()">
+    <div class="modal-header region-detail-header">
+      <h3>🏔️ {{selectedRegion}} 지역 실시간 모니터링</h3>
+      <div class="region-status-indicator" [class]="getRegionStatus(selectedRegion)">
+        {{getRegionStatus(selectedRegion)}}
+      </div>
+      <button class="close-btn" (click)="closeRegionDetailModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body region-detail-body" *ngIf="selectedRegion">
+      <div class="region-summary">
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="card-icon">📍</div>
+            <div class="card-content">
+              <div class="card-title">모니터링 지점</div>
+              <div class="card-value">{{selectedRegionPOIs.length}}개소</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="card-icon">⚠️</div>
+            <div class="card-content">
+              <div class="card-title">이상탐지 건수</div>
+              <div class="card-value anomaly-count">{{getRegionAnomalyCount(selectedRegion)}}건</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="card-icon">🔄</div>
+            <div class="card-content">
+              <div class="card-title">상태</div>
+              <div class="card-value" [class]="getRegionStatus(selectedRegion)">{{getRegionStatus(selectedRegion)}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실시간 변위계 데이터 테이블 -->
+      <div class="region-data-section">
+        <h4>📊 실시간 변위계 계측자료</h4>
+        <div class="realtime-data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>재해위험지구 ID</th>
+                <th>계측기 번호</th>
+                <th>데이터 수집 일</th>
+                <th>데이터 수집 시간</th>
+                <th>기울기 변위(Pitch)</th>
+                <th>기울기 변위(Roll)</th>
+                <th>이상탐지</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of getRegionDisplacementData(selectedRegion)" 
+                  [class]="isAnomalousReading(data.pitch, data.roll) ? 'anomaly-row' : 'normal-row'">
+                <td>{{data.disaster_zone_id}}</td>
+                <td>{{data.sensor_id}}</td>
+                <td>{{data.date}}</td>
+                <td>{{data.time}}</td>
+                <td class="pitch-value" [class]="getAnomalyLevel(data.pitch, data.roll)">
+                  {{data.pitch.toFixed(2)}}
+                </td>
+                <td class="roll-value" [class]="getAnomalyLevel(data.pitch, data.roll)">
+                  {{data.roll.toFixed(2)}}
+                </td>
+                <td class="anomaly-status">
+                  <span *ngIf="isAnomalousReading(data.pitch, data.roll)" class="anomaly-badge" [class]="getAnomalyLevel(data.pitch, data.roll)">
+                    {{getAnomalyLevel(data.pitch, data.roll)}}
+                  </span>
+                  <span *ngIf="!isAnomalousReading(data.pitch, data.roll)" class="normal-badge">정상</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- POI 상세 정보 -->
+      <div class="region-poi-section">
+        <h4>📍 지점별 상세 정보</h4>
+        <div class="poi-grid">
+          <div class="poi-card" *ngFor="let poi of selectedRegionPOIs" 
+               [class]="getRiskLevelColor(poi.riskLevel)">
+            <div class="poi-header">
+              <h5>{{poi.name}}</h5>
+              <div class="risk-level-badge" [class]="getRiskLevelColor(poi.riskLevel)">
+                위험도 {{poi.riskLevel}}/5
+              </div>
+            </div>
+            <div class="poi-coordinates">
+              <span>📍 {{poi.latitude.toFixed(6)}}, {{poi.longitude.toFixed(6)}}</span>
+            </div>
+            <div class="poi-factors">
+              <strong>위험요인:</strong>
+              <ul>
+                <li *ngFor="let factor of poi.riskFactors">{{factor}}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 이상탐지 알림 -->
+      <div class="anomaly-alerts" *ngIf="getRegionAnomalyCount(selectedRegion) > 0">
+        <h4>🚨 이상탐지 알림</h4>
+        <div class="alert-list">
+          <div class="alert-item" *ngFor="let data of getRegionAnomalousData(selectedRegion)">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+              <div class="alert-title">{{getAnomalyLevel(data.pitch, data.roll)}} 수준 이상 감지</div>
+              <div class="alert-details">
+                시간: {{data.date}} {{data.time}} | 
+                Pitch: {{data.pitch.toFixed(2)}}° | 
+                Roll: {{data.roll.toFixed(2)}}°
+              </div>
+            </div>
+            <div class="alert-level" [class]="getAnomalyLevel(data.pitch, data.roll)">
+              {{getAnomalyLevel(data.pitch, data.roll)}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 권장 조치사항 -->
+      <div class="region-recommendations">
+        <h4>🛡️ 권장 조치사항</h4>
+        <div class="rec-list">
+          <div class="rec-item" *ngIf="getRegionStatus(selectedRegion) === '위험'">
+            <span class="rec-icon">🚨</span>
+            <span class="rec-text">즉시 현장 점검 및 대피 준비</span>
+          </div>
+          <div class="rec-item" *ngIf="getRegionStatus(selectedRegion) === '주의'">
+            <span class="rec-icon">⚠️</span>
+            <span class="rec-text">지속적인 모니터링 및 현장 확인</span>
+          </div>
+          <div class="rec-item">
+            <span class="rec-icon">📞</span>
+            <span class="rec-text">이상 상황 시 재해관리본부 즉시 연락</span>
+          </div>
+          <div class="rec-item">
+            <span class="rec-icon">📊</span>
+            <span class="rec-text">1분 간격 실시간 데이터 수집 진행 중</span>
           </div>
         </div>
       </div>

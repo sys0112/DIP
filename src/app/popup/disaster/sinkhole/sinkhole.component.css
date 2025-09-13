@@ -1,50 +1,56 @@
 .sinkhole-modal {
-  max-width: 900px;
-  max-height: 80vh;
+  position: fixed;
+  top: 185px;
+  left: 15px;
+  width: 35vw;
+  height: calc(100% - 200px);
+  max-height: calc(100vh - 140px);
   overflow-y: auto;
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  color: #fff;
+  z-index: 1000;
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border-bottom: none;
-  background: linear-gradient(135deg, #4156EB, #202229);
-  color: white;
-  border-radius: 8px 8px 0 0;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .modal-header h3 {
   margin: 0;
-  color: white;
-  font-size: 1.4em;
-  font-weight: 600;
+  color: #fff;
+  font-size: 17px;
 }
 
 .close-btn {
   background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
-  opacity: 0.8;
-  transition: opacity 0.2s;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
 }
 
 .close-btn:hover {
-  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .modal-body {
-  padding: 20px;
+  max-height: calc(80vh - 60px);
+  overflow-y: auto;
+  padding: 0 5px 20px;
 }
 
 .location-selector {
   margin-bottom: 20px;
   padding: 15px;
-  background-color: #f8faff;
-  border: 1px solid #e1e8f5;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
 }
 
@@ -52,13 +58,16 @@
   display: inline-block;
   margin-right: 10px;
   font-weight: bold;
+  color: #fff;
 }
 
 .location-selector select {
   padding: 8px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 4px;
   font-size: 14px;
+  background: transparent;
+  color: #fff;
 }
 
 .data-sections {
@@ -68,7 +77,7 @@
 }
 
 .section {
-  border: 1px solid #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -76,7 +85,6 @@
 .section h4 {
   margin: 0;
   padding: 12px 16px;
-  background: linear-gradient(135deg, #4156EB, #202229);
   color: white;
   font-size: 1.1em;
   font-weight: 500;
@@ -95,17 +103,18 @@
 .data-table td {
   padding: 10px 12px;
   text-align: left;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .data-table th {
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   font-weight: 600;
-  color: #202229;
+  color: #fff;
 }
 
 .data-table tbody tr:hover {
-  background-color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Status indicators */
@@ -134,17 +143,18 @@
 /* Tech info section */
 .tech-info .tech-details {
   padding: 16px;
-  background-color: #f8f9fa;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 4px;
 }
 
 .tech-details p {
   margin: 8px 0;
   line-height: 1.5;
+  color: #fff;
 }
 
 .tech-details strong {
-  color: #202229;
+  color: #fff;
 }
 
 /* Safety Grade Modal Styles */
@@ -165,19 +175,19 @@
   max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
-  background: white;
+  background: rgb(32, 34, 41, 0.9);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: #fff;
 }
 
 .safety-grade-header {
-  background: linear-gradient(135deg, #4156EB, #202229);
   color: white;
   border-radius: 12px 12px 0 0;
 }
 
 .location-info {
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   padding: 16px;
   border-radius: 8px;
   margin-bottom: 20px;
@@ -186,12 +196,12 @@
 
 .location-info h4 {
   margin: 0 0 8px 0;
-  color: #202229;
+  color: #fff;
 }
 
 .coordinates {
   margin: 0;
-  color: #6c757d;
+  color: #fff;
   font-family: monospace;
   font-size: 0.9em;
 }
@@ -203,7 +213,7 @@
 
 .overall-grade h4 {
   margin: 0 0 16px 0;
-  color: #202229;
+  color: #fff;
 }
 
 .grade-display {
@@ -231,7 +241,7 @@
 
 .detailed-grades h4 {
   margin: 0 0 16px 0;
-  color: #202229;
+  color: #fff;
   border-bottom: 2px solid #4156EB;
   padding-bottom: 8px;
 }
@@ -248,7 +258,7 @@
 
 .grade-label {
   font-size: 0.9em;
-  color: #6c757d;
+  color: #fff;
   margin-bottom: 8px;
   font-weight: 500;
 }
@@ -273,7 +283,7 @@
 
 .specific-assessments h4 {
   margin: 0 0 16px 0;
-  color: #202229;
+  color: #fff;
   border-bottom: 2px solid #4156EB;
   padding-bottom: 8px;
 }
@@ -287,7 +297,7 @@
   display: flex;
   align-items: center;
   padding: 16px;
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   border-left: 4px solid #4156EB;
 }
@@ -306,7 +316,7 @@
 .assessment-label {
   font-size: 1.1em;
   font-weight: 500;
-  color: #202229;
+  color: #fff;
   margin-bottom: 4px;
 }
 
@@ -320,15 +330,15 @@
 }
 
 .grade-legend {
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   padding: 16px;
   border-radius: 8px;
-  border: 1px solid #e1e8f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .grade-legend h5 {
   margin: 0 0 12px 0;
-  color: #202229;
+  color: #fff;
 }
 
 .legend-items {
@@ -340,6 +350,7 @@
   display: flex;
   align-items: center;
   font-size: 0.9em;
+  color: #fff;
 }
 
 .legend-color {
@@ -358,15 +369,15 @@
 
 .cctv-monitoring h4 {
   margin: 0 0 16px 0;
-  color: #202229;
+  color: #fff;
   border-bottom: 2px solid #4156EB;
   padding-bottom: 8px;
 }
 
 .cctv-info {
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 8px;
-  border: 1px solid #e1e8f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
 }
 
@@ -394,13 +405,13 @@
 .cctv-name {
   font-size: 1.1em;
   font-weight: 600;
-  color: #202229;
+  color: #fff;
   margin-bottom: 4px;
 }
 
 .cctv-id {
   font-family: monospace;
-  color: #6c757d;
+  color: #fff;
   font-size: 0.9em;
   margin-bottom: 4px;
 }
@@ -419,20 +430,20 @@
 }
 
 .cctv-install {
-  color: #6c757d;
+  color: #fff;
   font-size: 0.9em;
 }
 
 .cctv-stream {
   margin-top: 12px;
   padding: 12px;
-  background-color: white;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 6px;
-  border: 1px solid #e1e8f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .stream-info strong {
-  color: #202229;
+  color: #fff;
   display: block;
   margin-bottom: 8px;
 }
@@ -440,13 +451,13 @@
 .stream-url {
   font-family: monospace;
   font-size: 0.9em;
-  background-color: #f8f9fa;
+  background-color: rgba(0, 0, 0, 0.3);
   padding: 8px;
   border-radius: 4px;
   word-break: break-all;
   margin-bottom: 12px;
-  color: #495057;
-  border: 1px solid #dee2e6;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .stream-buttons {
@@ -456,7 +467,7 @@
 }
 
 .stream-btn {
-  background: linear-gradient(135deg, #4156EB, #202229);
+  background: #4156EB;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -492,14 +503,14 @@
   max-height: 300px;
   background-color: #000;
   border-radius: 6px;
-  border: 1px solid #dee2e6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .video-error {
   color: #dc3545;
   text-align: center;
   padding: 20px;
-  background-color: #f8f9fa;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 6px;
   margin: 0;
 }
@@ -519,8 +530,43 @@
 }
 
 .player-info small {
-  color: #6c757d;
+  color: #fff;
   line-height: 1.4;
+}
+
+/* Scrollbar styles - calamityDept와 일치 */
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.safety-grade-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.safety-grade-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.safety-grade-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.safety-grade-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* Responsive design */
@@ -529,28 +575,28 @@
     max-width: 95vw;
     margin: 10px;
   }
-  
+
   .data-table {
     overflow-x: auto;
   }
-  
+
   .data-table table {
     min-width: 600px;
   }
-  
+
   .safety-grade-content {
     max-width: 95vw;
     margin: 10px;
   }
-  
+
   .grades-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  
+
   .grade-display {
     padding: 16px 24px;
   }
-  
+
   .grade-number {
     font-size: 1.5em;
   }

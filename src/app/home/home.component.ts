@@ -129,4 +129,8 @@ export class HomeComponent implements AfterViewInit {
     this.showMenu = menu;
     this.globalEvtSvc.DeptNameEvt.emit(menu);
   }
+
+  focusOnRegion(regionName: string) {
+    this.globalEvtSvc.landslideRegionFocusEvt.emit(regionName);
+  }
 }

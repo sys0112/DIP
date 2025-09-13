@@ -63,6 +63,13 @@
       <button *ngIf="showMenu==='sinkholeMap'" class="dept-button-menu" [class.active]="sinkhole.isPopupVisible" (click)="globalEvtSvc.sinkholePopupEvt.emit()"><a
           href="#map"><span class="tooltip">도로파손감지</span></a></button>
       <button *ngIf="showMenu==='landslideMap'" class="dept-button-menu" [class.active]="landslide.isPopupVisible" (click)="globalEvtSvc.landslidePopupEvt.emit()"><a
+          href="#map"><span class="tooltip">전체보기</span></a></button>
+      <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('산간계곡')"><a
+          href="#map"><span class="tooltip">산간계곡</span></a></button>
+      <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('사면재해')"><a
+          href="#map"><span class="tooltip">사면재해</span></a></button>
+      <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('신에너지성장')"><a
+          href="#map"><span class="tooltip">신에너지성장</span></a></button>
           href="#map"><span class="tooltip">경사면센서</span></a></button>
       <button *ngIf="showMenu==='landslideMap'" class="dept-button-menu" [class.active]="landslide.isPopupVisible" (click)="globalEvtSvc.landslidePopupEvt.emit()"><a
           href="#map"><span class="tooltip">배수유역분석</span></a></button>

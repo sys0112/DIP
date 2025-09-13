@@ -1,60 +1,123 @@
 .landslide-modal {
-  max-width: 1000px;
-  max-height: 85vh;
+  position: fixed;
+  top: 185px;
+  left: 15px;
+  width: 35vw;
+  height: calc(100% - 200px);
+  max-height: calc(100vh - 140px);
   overflow-y: auto;
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  z-index: 1000;
 }
 
+/* calamityDept 스타일과 일치 */
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border-bottom: none;
-  background: linear-gradient(135deg, #4156EB, #202229);
-  color: white;
-  border-radius: 8px 8px 0 0;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header .panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .modal-header h3 {
   margin: 0;
-  font-size: 1.4em;
+  font-size: 17px;
+  color: #fff;
+}
+
+.modal-header small {
+  color: #fff;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .close-btn {
   background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
 }
 
 .close-btn:hover {
-  color: #ccc;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .modal-body {
-  padding: 20px;
+  max-height: calc(80vh - 60px);
+  overflow-y: auto;
+  padding: 0 5px 20px;
 }
 
-.location-selector {
+.region-selector {
   margin-bottom: 20px;
   padding: 15px;
-  background-color: #f8faff;
-  border: 1px solid #e1e8f5;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
 }
 
-.location-selector label {
-  display: inline-block;
-  margin-right: 10px;
+.region-selector label {
+  display: block;
+  margin-bottom: 12px;
   font-weight: bold;
+  color: #fff;
 }
 
-.location-selector select {
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+.region-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.region-detail-btn {
+  background: #4156EB;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
   font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(65, 86, 235, 0.2);
+  min-width: 140px;
+}
+
+.region-detail-btn:hover {
+  background: linear-gradient(135deg, #3046D3, #1a1d26);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(65, 86, 235, 0.3);
+}
+
+.region-detail-btn:active {
+  transform: translateY(0);
+}
+
+.region-detail-btn.all-view {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.region-detail-btn.all-view:hover {
+  background: linear-gradient(135deg, #218838, #1e9b89);
 }
 
 .data-sections {
@@ -64,7 +127,7 @@
 }
 
 .section {
-  border: 1px solid #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -72,7 +135,6 @@
 .section h4 {
   margin: 0;
   padding: 12px 16px;
-  background: linear-gradient(135deg, #4156EB, #202229);
   color: white;
   font-size: 1.1em;
   font-weight: 500;
@@ -82,42 +144,70 @@
   padding: 16px;
 }
 
+/* 하천 수위 정보와 동일한 테이블 스타일 */
 .data-table table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 13px;
 }
 
 .data-table th,
 .data-table td {
-  padding: 10px 12px;
-  text-align: left;
-  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+  color: #fff;
 }
 
 .data-table th {
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   font-weight: 600;
-  color: #202229;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .data-table tbody tr:hover {
-  background-color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Status indicators */
-.status.status-danger {
-  color: #dc3545;
+.data-table tbody tr {
+  transition: background-color 0.15s ease-in-out;
+}
+
+/* Status indicators - 하천 수위 정보와 동일 */
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
   font-weight: bold;
+  font-size: 12px;
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+}
+
+.status.normal {
+  background-color: #28a745;
+  color: #fff;
+  border: 1px solid #28a745;
+}
+
+.status.status-danger {
+  background-color: #dc3545;
+  color: #fff;
+  border: 1px solid #dc3545;
 }
 
 .status.status-warning {
-  color: #ffc107;
-  font-weight: bold;
+  background-color: #ffc107;
+  color: #000;
+  border: 1px solid #ffc107;
 }
 
 .status.status-normal {
-  color: #28a745;
-  font-weight: bold;
+  background-color: #28a745;
+  color: #fff;
+  border: 1px solid #28a745;
 }
 
 .change-increase {
@@ -160,22 +250,6 @@
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   padding: 16px;
-  background-color: #f8f9fa;
-}
-
-.risk-card.high-risk {
-  border-color: #dc3545;
-  background-color: #f8d7da;
-}
-
-.risk-card.medium-risk {
-  border-color: #ffc107;
-  background-color: #fff3cd;
-}
-
-.risk-card.low-risk {
-  border-color: #28a745;
-  background-color: #d1eddd;
 }
 
 .risk-header {
@@ -187,7 +261,6 @@
 
 .risk-header h5 {
   margin: 0;
-  color: #2c3e50;
 }
 
 .risk-score {
@@ -195,7 +268,6 @@
   font-weight: bold;
   padding: 4px 12px;
   border-radius: 20px;
-  background-color: white;
   min-width: 50px;
   text-align: center;
 }
@@ -203,7 +275,6 @@
 .prediction {
   font-weight: bold;
   margin: 8px 0;
-  color: #495057;
 }
 
 .factors ul {
@@ -249,19 +320,20 @@
 .research-item {
   margin-bottom: 20px;
   padding: 16px;
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   border-left: 4px solid #4156EB;
   border-radius: 0 4px 4px 0;
 }
 
 .research-item h5 {
   margin: 0 0 8px 0;
-  color: #4156EB;
+  color: #fff;
 }
 
 .research-item p {
   margin: 8px 0;
   line-height: 1.6;
+  color: #fff;
 }
 
 .research-item ul {
@@ -271,6 +343,7 @@
 .research-item li {
   margin: 4px 0;
   line-height: 1.5;
+  color: #fff;
 }
 
 /* New sensor data styling */
@@ -283,48 +356,1075 @@
 .displacement-data {
   font-family: monospace;
   font-weight: bold;
-  background-color: #f8f9fa;
   text-align: center;
+  color: #fff;
 }
 
 .timestamp {
   font-size: 0.9em;
-  color: #6c757d;
+  color: #fff;
 }
 
 .sensor-info {
   margin-top: 12px;
   padding: 12px;
-  background-color: #f8faff;
+  background-color: rgba(0, 0, 0, 0.3);
   border-radius: 4px;
-  border-left: 4px solid #4156EB;
 }
 
 .sensor-info p {
   margin: 4px 0;
   font-size: 0.9em;
+  color: #fff;
 }
 
 .sensor-info strong {
-  color: #202229;
+  color: #fff;
+}
+
+/* Displacement monitoring styles */
+.displacement-monitoring {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sensor-locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.location-card {
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.location-card:hover {
+  box-shadow: 0 4px 12px rgba(65, 86, 235, 0.15);
+}
+
+.location-card h5 {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e1e8f5;
+}
+
+.sensor-data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.data-row .label {
+  font-weight: 500;
+  color: #fff;
+  font-size: 0.9em;
+}
+
+.data-row .value {
+  font-family: monospace;
+  font-weight: bold;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.data-row .value.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.data-row .value.normal {
+  background-color: #d1eddd;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.realtime-chart {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.realtime-chart h5 {
+  margin: 0;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  font-weight: 500;
+}
+
+.displacement-table {
+  font-size: 0.9em;
+}
+
+.displacement-table .displacement-value {
+  font-family: monospace;
+  font-weight: bold;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.displacement-table .alert-row {
+  background-color: #31322b !important;
+}
+
+.displacement-table .alert-row:hover {
+  background-color: #31322b !important;
+}
+
+.update-info {
+  padding: 12px 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.update-info p {
+  margin: 4px 0;
+  font-size: 0.85em;
+  color: #fff;
+}
+
+.update-info p:first-child {
+  color: #28a745;
+  font-weight: 500;
+}
+
+.update-info p:last-child {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+/* 실시간 업데이트 효과 */
+.realtime-indicator {
+  color: #28a745 !important;
+  font-weight: 600 !important;
+}
+
+.blinking {
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* 센서 값 변경 애니메이션 */
+.data-table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.sensor-value-updated {
+  background-color: #fff3cd !important;
+  animation: highlight 1s ease-out;
+}
+
+@keyframes highlight {
+  0% { background-color: #28a745; color: white; }
+  100% { background-color: transparent; }
+}
+
+/* Scrollbar styles - calamityDept와 일치 */
+.modal-body::-webkit-scrollbar,
+.detail-modal::-webkit-scrollbar,
+.region-detail-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track,
+.detail-modal::-webkit-scrollbar-track,
+.region-detail-modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body::-webkit-scrollbar-thumb,
+.detail-modal::-webkit-scrollbar-thumb,
+.region-detail-modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover,
+.detail-modal::-webkit-scrollbar-thumb:hover,
+.region-detail-modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
   .landslide-modal {
-    max-width: 95vw;
-    margin: 10px;
+    width: calc(100vw - 40px);
+    left: 10px;
+    top: 80px;
+    max-height: calc(100vh - 100px);
   }
-  
+
+  .region-buttons {
+    flex-direction: column;
+  }
+
+  .region-detail-btn {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .sensor-types-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .data-table {
     overflow-x: auto;
   }
-  
+
   .data-table table {
     min-width: 800px;
   }
-  
+
   .risk-cards {
     grid-template-columns: 1fr;
   }
+
+  .sensor-locations {
+    grid-template-columns: 1fr;
+  }
+
+  .displacement-monitoring {
+    padding: 12px;
+  }
+
+  .detail-modal {
+    width: calc(100vw - 40px);
+    right: 10px;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+  }
+
+  .region-detail-modal {
+    width: calc(100vw - 40px);
+    left: 10px;
+    transform: none;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+  }
+
+  .detail-sections {
+    padding: 12px;
+  }
+
+  .info-grid, .sensor-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .risk-factors, .recommendations {
+    gap: 8px;
+  }
+}
+
+/* Detail Modal Styles - 기존 스타일과 일치 */
+.detail-modal {
+  z-index: 20000;
+  position: fixed;
+  top: 185px;
+  right: 15px;
+  width: 35vw;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.detail-modal-content {
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-body {
+  padding: 0;
+}
+
+.detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.detail-section {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detail-section h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 1em;
+  font-weight: 500;
+}
+
+/* Info Grid */
+.info-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item .label {
+  font-weight: 500;
+  color: #fff;
+}
+
+.info-item .value {
+  font-weight: bold;
+  color: #fff;
+}
+
+.risk-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  color: white !important;
+}
+
+.risk-badge.low-risk {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.risk-badge.medium-risk {
+  background: linear-gradient(135deg, #ffc107, #fd7e14);
+}
+
+.risk-badge.high-risk {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+/* Sensor Detail Grid */
+.sensor-detail-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.sensor-detail-item {
+  text-align: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.sensor-detail-item:hover {
+  border-color: #4156EB;
+  box-shadow: 0 4px 12px rgba(65, 86, 235, 0.15);
+}
+
+.sensor-label {
+  font-size: 0.9em;
+  color: #fff;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.sensor-value {
+  font-family: monospace;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.sensor-value.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.sensor-value.normal {
+  background-color: #d1eddd;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.sensor-status {
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 1.1em;
+}
+
+/* 센서 타입별 스타일 */
+.sensor-type {
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white !important;
+  text-align: center;
+}
+
+.sensor-type.T200 {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.sensor-type.T300 {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+/* 센서 타입 정보 카드 */
+.sensor-types-info {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.sensor-type-card {
+  flex: 1;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.sensor-type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9em;
+  margin-bottom: 8px;
+}
+
+.sensor-type-badge.T200 {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.sensor-type-badge.T300 {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.sensor-type-desc {
+  font-size: 0.85em;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* 미니 센서 타입 배지 */
+.sensor-type-mini {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.8em;
+}
+
+.sensor-type-mini.T200 {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.sensor-type-mini.T300 {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+/* Risk Factors */
+.risk-factors {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.factor-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: rgba(255, 193, 7, 0.2);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 6px;
+}
+
+.factor-icon {
+  font-size: 1.2em;
+}
+
+.factor-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Mini Table */
+.mini-table {
+  padding: 16px;
+}
+
+.mini-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.mini-table th,
+.mini-table td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.mini-table th {
+  background-color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  color: #fff;
+}
+
+.mini-time {
+  font-family: monospace;
+  font-size: 0.8em;
+  color: #fff;
+}
+
+.mini-value {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.mini-status {
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Recommendations */
+.recommendations {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border-left: 4px solid #4156EB;
+}
+
+.rec-icon {
+  font-size: 1.2em;
+}
+
+.rec-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Region Detail Modal Styles - 기존 스타일과 일치 */
+.region-detail-modal {
+  z-index: 25000;
+  position: fixed;
+  top: 185px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  max-width: 1200px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.region-detail-content {
+  background: rgb(32, 34, 41, 0.9);
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+}
+
+.region-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.region-status-indicator {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: white;
+}
+
+.region-status-indicator.정상 {
+  background-color: #28a745;
+}
+
+.region-status-indicator.주의 {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.region-status-indicator.위험 {
+  background-color: #dc3545;
+}
+
+.region-detail-body {
+  padding: 20px;
+}
+
+/* Summary Cards */
+.region-summary {
+  margin-bottom: 25px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.summary-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+  border-color: #4156EB;
+  box-shadow: 0 4px 12px rgba(65, 86, 235, 0.15);
+}
+
+.card-icon {
+  font-size: 2em;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.9em;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.card-value.anomaly-count {
+  color: #dc3545;
+}
+
+.card-value.정상 {
+  color: #28a745;
+}
+
+.card-value.주의 {
+  color: #ffc107;
+}
+
+.card-value.위험 {
+  color: #dc3545;
+}
+
+/* Region Data Section */
+.region-data-section {
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.region-data-section h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 1.1em;
+}
+
+.realtime-data-table {
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.realtime-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.realtime-data-table th,
+.realtime-data-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.realtime-data-table th {
+  background-color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.realtime-data-table .normal-row {
+  background-color: #ffffff;
+}
+
+.realtime-data-table .anomaly-row {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.pitch-value, .roll-value {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.pitch-value.정상, .roll-value.정상 {
+  color: #28a745;
+}
+
+.pitch-value.경계, .roll-value.경계 {
+  color: #17a2b8;
+}
+
+.pitch-value.주의, .roll-value.주의 {
+  color: #ffc107;
+}
+
+.pitch-value.위험, .roll-value.위험 {
+  color: #dc3545;
+}
+
+.anomaly-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+}
+
+.anomaly-badge.경계 {
+  background-color: #17a2b8;
+}
+
+.anomaly-badge.주의 {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.anomaly-badge.위험 {
+  background-color: #dc3545;
+}
+
+.normal-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  background-color: #28a745;
+  color: white;
+}
+
+/* POI Grid */
+.region-poi-section {
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.region-poi-section h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 1.1em;
+}
+
+.poi-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.poi-card {
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.poi-card.low-risk {
+  border-color: #28a745;
+  background-color: #d1eddd;
+}
+
+.poi-card.medium-risk {
+  border-color: #ffc107;
+  background-color: #fff3cd;
+}
+
+.poi-card.high-risk {
+  border-color: #dc3545;
+  background-color: #f8d7da;
+}
+
+.poi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.poi-header h5 {
+  margin: 0;
+  color: #fff;
+}
+
+.risk-level-badge {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+}
+
+.risk-level-badge.low-risk {
+  background-color: #28a745;
+}
+
+.risk-level-badge.medium-risk {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.risk-level-badge.high-risk {
+  background-color: #dc3545;
+}
+
+.poi-coordinates {
+  margin: 8px 0;
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #fff;
+}
+
+.poi-factors ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.poi-factors li {
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+
+/* Anomaly Alerts */
+.anomaly-alerts {
+  margin-bottom: 25px;
+  border: 2px solid rgba(220, 53, 69, 0.5);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.anomaly-alerts h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(220, 53, 69, 0.3);
+  color: white;
+  font-size: 1.1em;
+}
+
+.alert-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: rgba(255, 193, 7, 0.2);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 6px;
+  border-left: 4px solid #dc3545;
+}
+
+.alert-icon {
+  font-size: 1.2em;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.alert-details {
+  font-size: 0.9em;
+  color: #fff;
+  font-family: monospace;
+}
+
+.alert-level {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+}
+
+.alert-level.경계 {
+  background-color: #17a2b8;
+}
+
+.alert-level.주의 {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.alert-level.위험 {
+  background-color: #dc3545;
+}
+
+/* Region Recommendations */
+.region-recommendations {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.region-recommendations h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 1.1em;
+}
+
+.rec-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border-left: 4px solid #4156EB;
+}
+
+/* Home Component Button Styles */
+.region-button-menu {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  margin: 0 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.region-button-menu:hover {
+  background: linear-gradient(135deg, #218838, #1e9b89);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
