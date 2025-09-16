@@ -1,0 +1,168 @@
+<div class="modal" *ngIf="isPopupVisible" (click)="closeModal($event)">
+  <div class="modal-content landslide-modal">
+    <div class="modal-header">
+      <h3>산사태 예측 및 모니터링</h3>
+      <button class="close-btn" (click)="isPopupVisible = false">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="location-selector">
+        <label for="location">지역 선택:</label>
+        <select id="location" [(ngModel)]="selectedLocation" (change)="onLocationChange()">
+          <option value="">전체</option>
+          <option value="청주시">청주시</option>
+          <option value="충주시">충주시</option>
+          <option value="제천시">제천시</option>
+          <option value="보은군">보은군</option>
+          <option value="옥천군">옥천군</option>
+          <option value="영동군">영동군</option>
+          <option value="진천군">진천군</option>
+          <option value="괴산군">괴산군</option>
+          <option value="음성군">음성군</option>
+          <option value="단양군">단양군</option>
+          <option value="증평군">증평군</option>
+        </select>
+      </div>
+
+      <div class="data-sections">
+        <!-- 경사면 센서 모니터링 -->
+        <div class="section">
+          <h4>📐 경사면 센서 모니터링 (이도 제공) - 재해위험지구 ID: 380000001</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>센서ID</th>
+                  <th>위치</th>
+                  <th>Pitch 변위</th>
+                  <th>Roll 변위</th>
+                  <th>경사각</th>
+                  <th>변화량</th>
+                  <th>상태</th>
+                  <th>최종 업데이트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of slopeSensorData">
+                  <td class="sensor-id">{{item.sensor_id}}</td>
+                  <td>{{item.location}}</td>
+                  <td class="displacement-data">{{item.pitch_displacement}}</td>
+                  <td class="displacement-data">{{item.roll_displacement}}</td>
+                  <td>{{item.angle}}</td>
+                  <td [class]="item.change.startsWith('+') ? 'change-increase' : (item.change.startsWith('-') ? 'change-decrease' : 'change-stable')">{{item.change}}</td>
+                  <td class="status" [class]="getStatusColor(item.status)">{{item.status}}</td>
+                  <td class="timestamp">{{item.last_update}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sensor-info">
+            <p><strong>데이터 수집 주기:</strong> 1분 간격</p>
+            <p><strong>측정 정밀도:</strong> ±0.01° (Pitch/Roll 변위)</p>
+            <p><strong>경고 기준:</strong> 변화량 ±0.03° 이상</p>
+          </div>
+        </div>
+
+        <!-- 배수유역 모니터링 -->
+        <div class="section">
+          <h4>🌊 배수유역 모니터링</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>유역</th>
+                  <th>유량</th>
+                  <th>토양수분</th>
+                  <th>강우량</th>
+                  <th>위험도</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of drainageBasinData">
+                  <td>{{item.basin}}</td>
+                  <td>{{item.flow_rate}}</td>
+                  <td>{{item.soil_moisture}}</td>
+                  <td>{{item.precipitation}}</td>
+                  <td class="risk-level" [class]="item.risk_level === '높음' ? 'high' : (item.risk_level === '보통' ? 'medium' : 'low')">
+                    {{item.risk_level}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 산사태 위험도 평가 -->
+        <div class="section">
+          <h4>⚠️ 산사태 위험도 평가</h4>
+          <div class="risk-cards">
+            <div class="risk-card" *ngFor="let item of riskAssessmentData" [class]="getRiskColor(item.risk_score)">
+              <div class="risk-header">
+                <h5>{{item.area}}</h5>
+                <div class="risk-score">{{item.risk_score}}</div>
+              </div>
+              <p class="prediction">{{item.prediction}}</p>
+              <div class="factors">
+                <strong>주요 위험 요인:</strong>
+                <ul>
+                  <li *ngFor="let factor of item.factors">{{factor}}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 상관관계 분석 -->
+        <div class="section">
+          <h4>📊 배수유역-경사면센서 상관관계 분석</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>분석 매개변수</th>
+                  <th>상관계수</th>
+                  <th>유의성</th>
+                  <th>상관 관계</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of correlationData">
+                  <td>{{item.parameter}}</td>
+                  <td class="correlation-value">{{item.correlation}}</td>
+                  <td class="significance" [class]="item.significance === '매우높음' ? 'very-high' : (item.significance === '높음' ? 'high' : 'medium')">
+                    {{item.significance}}
+                  </td>
+                  <td class="trend">{{item.trend}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 연구 정보 -->
+        <div class="section research-info">
+          <h4>🔬 연구 및 기술 정보</h4>
+          <div class="research-details">
+            <div class="research-item">
+              <h5>📡 경사면 센서 시스템</h5>
+              <p>이도(EEODO)에서 제공하는 실시간 경사면 변화 모니터링 센서 데이터를 활용하여 산사태 조기 경보 시스템을 구축합니다.</p>
+            </div>
+            <div class="research-item">
+              <h5>🌊 배수유역 상관관계 연구</h5>
+              <p><strong>연구 필요사항:</strong> 배수 유역의 수문학적 특성과 경사면 센서 데이터 간의 상관관계에 대한 심화 연구가 필요합니다.</p>
+              <ul>
+                <li>강우량-토양수분-경사 변화 간의 시계열 분석</li>
+                <li>유역별 지질학적 특성과 센서 반응성 연구</li>
+                <li>머신러닝 기반 산사태 예측 모델 개발</li>
+              </ul>
+            </div>
+            <div class="research-item">
+              <h5>🎯 예측 정확도 향상 방안</h5>
+              <p>현재 상관관계 분석 결과를 바탕으로 예측 모델의 정확도를 향상시키기 위한 추가 데이터 수집 및 알고리즘 개선이 진행 중입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

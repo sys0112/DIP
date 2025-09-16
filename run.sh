@@ -18,6 +18,8 @@ docker stop $(docker ps | grep ':9000' | awk '{print $1}')
 docker run -d -p 9000:80 --name floods-city floods-city
 
 
+
+
 docker run -d \
   --name geoserver \
   -p 8082:8080 \
@@ -82,16 +84,16 @@ docker build --platform linux/amd64 -t floods-city .
 docker save -o floods-city.tar floods-city
 
 # 3. 서버로 tar 파일 전송
-scp -r -P 50001 ./floods-city.tar dosiwa@182.213.27.103:/home/dosiwa
+scp -r -P 50001 ./floods-city.tar cnc@211.230.2.71:/home/cnc/dip-client
 
 # 4. SSH로 서버 접속 후 명령어 실행
-ssh -p 50001 dosiwa@182.213.27.103 '
+ssh -p 50001 cnc@211.230.2.71 '
 # 기존 컨테이너/이미지 정리
 docker stop floods-city || true && docker rm floods-city || true && docker rmi floods-city || true &&
 # 이미지 로드
-docker load -i ./floods-city.tar &&
+docker load -i /home/cnc/dip-client/floods-city.tar &&
 # 컨테이너 실행
-docker run -d -p 50014:80 --name floods-city floods-city
+docker run -d -p 50003:80 --name floods-city floods-city
 '
 
 
@@ -107,3 +109,8 @@ docker run -d \
   -e CORS_ALLOWED_METHODS=GET,POST,PUT,HEAD,OPTIONS \
   -v /home/dosiwa/data/geoserver_data:/opt/geoserver_data \
   docker.osgeo.org/geoserver:2.24.x
+
+
+http://211.230.2.71:50002
+
+http://211.230.2.71:50003

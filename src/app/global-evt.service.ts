@@ -13,6 +13,10 @@ export class GlobalEvtService {
   cctvEvt = new EventEmitter<string>();
   @Output()
   DeptNameEvt = new EventEmitter<string>();
+  @Output()
+  sinkholePopupEvt = new EventEmitter<void>();
+  @Output()
+  landslidePopupEvt = new EventEmitter<void>();
 }
 
 export let analyzeFlood = {

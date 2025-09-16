@@ -35,7 +35,7 @@ export class HomeComponent implements AfterViewInit {
               ) {
     this.vworld_key = environment.vworldAPIKey;
 
-    // parse http://localhost:4200/calamityDept, http://localhost:4200/waterDept
+    // parse http://localhost:4200/calamityDept, http://localhost:4200/waterDept, etc.
     const url = window.location.href;
     const urlArr = url.split('/');
     const urlDept = urlArr[urlArr.length - 1];
@@ -43,6 +43,10 @@ export class HomeComponent implements AfterViewInit {
       this.showMenu = 'calamityDept';
     } else if (urlDept == 'waterDept') {
       this.showMenu = 'waterDept';
+    } else if (urlDept == 'sinkholeMap') {
+      this.showMenu = 'sinkholeMap';
+    } else if (urlDept == 'landslideMap') {
+      this.showMenu = 'landslideMap';
     } else {
       this.showMenu = 'calamityDept';
     }

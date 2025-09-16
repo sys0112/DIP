@@ -1,0 +1,317 @@
+<div class="modal" *ngIf="isPopupVisible" (click)="closeModal($event)">
+  <div class="modal-content sinkhole-modal">
+    <div class="modal-header">
+      <h3>싱크홀 위험도 분석</h3>
+      <button class="close-btn" (click)="isPopupVisible = false">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="location-selector">
+        <label for="location">지역 선택:</label>
+        <select id="location" [(ngModel)]="selectedLocation" (change)="onLocationChange()">
+          <option value="">전체</option>
+          <option value="청주시">청주시</option>
+          <option value="충주시">충주시</option>
+          <option value="제천시">제천시</option>
+          <option value="보은군">보은군</option>
+          <option value="옥천군">옥천군</option>
+          <option value="영동군">영동군</option>
+          <option value="진천군">진천군</option>
+          <option value="괴산군">괴산군</option>
+          <option value="음성군">음성군</option>
+          <option value="단양군">단양군</option>
+          <option value="증평군">증평군</option>
+        </select>
+      </div>
+
+      <div class="data-sections">
+        <!-- 도로 파손 실시간 감지 -->
+        <div class="section">
+          <h4>🚧 도로 파손 실시간 감지 (AI-WISE CCTV)</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>위치</th>
+                  <th>심각도</th>
+                  <th>감지시간</th>
+                  <th>유형</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of roadDamageData">
+                  <td>{{item.location}}</td>
+                  <td class="severity" [class.critical]="item.severity === '심각'">{{item.severity}}</td>
+                  <td>{{item.detectedAt}}</td>
+                  <td>{{item.type}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 도로 침하 예측 -->
+        <div class="section">
+          <h4>📊 도로 침하 예측 (GNSS 기반)</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>위치</th>
+                  <th>예측 침하량</th>
+                  <th>신뢰도</th>
+                  <th>변동 추세</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of subsidenceData">
+                  <td>{{item.location}}</td>
+                  <td>{{item.prediction}}</td>
+                  <td>{{item.confidence}}</td>
+                  <td class="trend" [class.increasing]="item.trend === '증가'">{{item.trend}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 지하수 수위 모니터링 -->
+        <div class="section">
+          <h4>💧 지하수 수위 모니터링</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>관측소</th>
+                  <th>수위</th>
+                  <th>변화량</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of groundwaterData">
+                  <td>{{item.location}}</td>
+                  <td>{{item.level}}</td>
+                  <td [class.negative]="item.change.startsWith('-')">{{item.change}}</td>
+                  <td class="status" [class.warning]="item.status === '주의'">{{item.status}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GNSS 변위 측정 -->
+        <div class="section">
+          <h4>📡 GNSS 변위 측정</h4>
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>측정소</th>
+                  <th>변위량</th>
+                  <th>방향</th>
+                  <th>데이터 품질</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of gnssData">
+                  <td>{{item.station}}</td>
+                  <td>{{item.displacement}}</td>
+                  <td>{{item.direction}}</td>
+                  <td class="quality">{{item.quality}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 기술 정보 -->
+        <div class="section tech-info">
+          <h4>🔬 기술 정보</h4>
+          <div class="tech-details">
+            <p><strong>AI-WISE CCTV:</strong> 실시간 도로 파손 감지 시스템 (기존 시스템 흡수)</p>
+            <p><strong>GNSS 측량:</strong> 정밀 위치 측정을 통한 지반 변위 모니터링</p>
+            <p><strong>양자 NV센서:</strong> 미래기술 - 나노미터 수준 변위 감지 (기술이전 예정)</p>
+            <p><strong>지하수 상관분석:</strong> 지하수 변동과 지각변동 상관관계 분석 (연구 중)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 싱크홀 안전도 등급 팝업 -->
+<div class="modal safety-grade-modal" *ngIf="isSafetyGradePopupVisible" (click)="closeSafetyGradePopup()">
+  <div class="modal-content safety-grade-content" (click)="$event.stopPropagation()">
+    <div class="modal-header safety-grade-header">
+      <h3>🕳️ 싱크홀 안전도 평가</h3>
+      <button class="close-btn" (click)="closeSafetyGradePopup()">&times;</button>
+    </div>
+    
+    <div class="modal-body" *ngIf="selectedSinkholeData">
+      <div class="location-info">
+        <h4>📍 {{selectedSinkholeData.name}}</h4>
+        <p class="coordinates">좌표: {{selectedSinkholeData.latitude}}, {{selectedSinkholeData.longitude}}</p>
+      </div>
+
+      <div class="overall-grade">
+        <h4>종합 안전도</h4>
+        <div class="grade-display" [style.background-color]="getGradeColor(selectedSinkholeData.safetyGrade)">
+          <span class="grade-number">{{selectedSinkholeData.safetyGrade}}등급</span>
+          <span class="grade-text">{{getGradeText(selectedSinkholeData.safetyGrade)}}</span>
+        </div>
+      </div>
+
+      <div class="detailed-grades">
+        <h4>세부 등급 평가</h4>
+        <div class="grades-grid">
+          <div class="grade-item">
+            <div class="grade-label">1등급</div>
+            <div class="grade-value" [style.background-color]="getGradeColor(selectedSinkholeData.grades.grade1)">
+              {{selectedSinkholeData.grades.grade1}}
+            </div>
+          </div>
+          <div class="grade-item">
+            <div class="grade-label">2등급</div>
+            <div class="grade-value" [style.background-color]="getGradeColor(selectedSinkholeData.grades.grade2)">
+              {{selectedSinkholeData.grades.grade2}}
+            </div>
+          </div>
+          <div class="grade-item">
+            <div class="grade-label">3등급</div>
+            <div class="grade-value" [style.background-color]="getGradeColor(selectedSinkholeData.grades.grade3)">
+              {{selectedSinkholeData.grades.grade3}}
+            </div>
+          </div>
+          <div class="grade-item">
+            <div class="grade-label">4등급</div>
+            <div class="grade-value" [style.background-color]="getGradeColor(selectedSinkholeData.grades.grade4)">
+              {{selectedSinkholeData.grades.grade4}}
+            </div>
+          </div>
+          <div class="grade-item">
+            <div class="grade-label">5등급</div>
+            <div class="grade-value" [style.background-color]="getGradeColor(selectedSinkholeData.grades.grade5)">
+              {{selectedSinkholeData.grades.grade5}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specific-assessments">
+        <h4>분야별 평가</h4>
+        <div class="assessment-grid">
+          <div class="assessment-item">
+            <div class="assessment-icon">🏗️</div>
+            <div class="assessment-info">
+              <div class="assessment-label">지반</div>
+              <div class="assessment-grade" [style.background-color]="getGradeColor(selectedSinkholeData.grades.ground)">
+                {{selectedSinkholeData.grades.ground}}등급
+              </div>
+            </div>
+          </div>
+          <div class="assessment-item">
+            <div class="assessment-icon">💧</div>
+            <div class="assessment-info">
+              <div class="assessment-label">지하수</div>
+              <div class="assessment-grade" [style.background-color]="getGradeColor(selectedSinkholeData.grades.groundwater)">
+                {{selectedSinkholeData.grades.groundwater}}등급
+              </div>
+            </div>
+          </div>
+          <div class="assessment-item">
+            <div class="assessment-icon">⚠️</div>
+            <div class="assessment-info">
+              <div class="assessment-label">싱크홀사고 이력</div>
+              <div class="assessment-grade" [style.background-color]="getGradeColor(selectedSinkholeData.grades.accidentHistory)">
+                {{selectedSinkholeData.grades.accidentHistory}}등급
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CCTV 모니터링 정보 -->
+      <div class="cctv-monitoring" *ngIf="selectedSinkholeData.cctv">
+        <h4>📹 CCTV 실시간 모니터링</h4>
+        <div class="cctv-info">
+          <div class="cctv-details">
+            <div class="cctv-item">
+              <div class="cctv-icon">📹</div>
+              <div class="cctv-content">
+                <div class="cctv-name">{{selectedSinkholeData.cctv.name}}</div>
+                <div class="cctv-id">ID: {{selectedSinkholeData.cctv.id}}</div>
+                <div class="cctv-status" [class]="selectedSinkholeData.cctv.status === '정상' ? 'status-online' : 'status-offline'">
+                  ● {{selectedSinkholeData.cctv.status}}
+                </div>
+                <div class="cctv-install">설치일: {{selectedSinkholeData.cctv.installDate}}</div>
+              </div>
+            </div>
+            <div class="cctv-stream">
+              <div class="stream-info">
+                <strong>스트리밍 URL:</strong>
+                <div class="stream-url">{{selectedSinkholeData.cctv.streamUrl}}</div>
+                <div class="stream-buttons">
+                  <button class="stream-btn" (click)="toggleCCTVPlayer()">
+                    🎥 {{showCCTVPlayer ? '영상 숨기기' : '실시간 영상 보기'}}
+                  </button>
+                  <button class="stream-btn secondary" (click)="copyStreamUrl(selectedSinkholeData.cctv.streamUrl)">
+                    📋 URL 복사
+                  </button>
+                </div>
+              </div>
+              <!-- 비디오 플레이어 -->
+              <div class="cctv-player" *ngIf="showCCTVPlayer">
+                <video 
+                  #cctvVideo
+                  controls 
+                  autoplay 
+                  muted
+                  playsinline
+                  class="cctv-video">
+                  <source [src]="selectedSinkholeData.cctv.streamUrl" type="application/x-mpegURL">
+                  <p class="video-error">
+                    브라우저에서 HLS 스트리밍을 지원하지 않습니다.<br>
+                    <a [href]="selectedSinkholeData.cctv.streamUrl" target="_blank">직접 링크로 열기</a>
+                  </p>
+                </video>
+                <div class="player-info">
+                  <small>
+                    ⚠️ HLS 스트리밍은 일부 브라우저에서 지원되지 않을 수 있습니다.<br>
+                    Safari, iOS Safari에서 가장 잘 작동하며, Chrome/Firefox는 확장 프로그램이 필요할 수 있습니다.
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grade-legend">
+        <h5>등급 기준</h5>
+        <div class="legend-items">
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: #28a745"></div>
+            <span>1등급: 매우 안전</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: #ffc107"></div>
+            <span>2등급: 안전</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: #fd7e14"></div>
+            <span>3등급: 보통</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: #dc3545"></div>
+            <span>4등급: 위험</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background-color: #6f42c1"></div>
+            <span>5등급: 매우 위험</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

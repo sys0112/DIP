@@ -55,6 +55,8 @@ import { PopupCctvPoiComponent } from './components/popup/common/cctv-poi/cctv-p
 import { PopUpDamStatusComponent } from './components/popup/disaster/damstatus/damstatus.component';
 import { PopUpWaterResourceMapComponent } from './components/popup/disaster/water-resource-map-info/water-resource-map-info.component'
 import { ModalEditEmergencyContactsComponent } from './components/popup/common/edit-emergency-contacts/edit-emergency-contacts.component'
+import { SinkholeComponent } from './popup/disaster/sinkhole/sinkhole.component';
+import { LandslideComponent } from './popup/disaster/landslide/landslide.component';
 
 import { DamDataService } from './components/popup/disaster/services/dam-data.service';
 import { MapSelectComponent } from './main/quick-menu/map-select/map-select.component';
@@ -108,7 +110,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     PopUpWaterResourceMapComponent,
     ModalEditEmergencyContactsComponent,
     MapSelectComponent,
-    MapLayerControlComponent
+    MapLayerControlComponent,
+    SinkholeComponent,
+    LandslideComponent
   ],
   imports: [
     BrowserModule,

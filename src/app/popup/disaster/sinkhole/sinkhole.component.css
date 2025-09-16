@@ -1,0 +1,557 @@
+.sinkhole-modal {
+  max-width: 900px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: none;
+  background: linear-gradient(135deg, #4156EB, #202229);
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.location-selector {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8faff;
+  border: 1px solid #e1e8f5;
+  border-radius: 8px;
+}
+
+.location-selector label {
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.location-selector select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.data-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #4156EB, #202229);
+  color: white;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.data-table {
+  padding: 16px;
+}
+
+.data-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table th {
+  background-color: #f8faff;
+  font-weight: 600;
+  color: #202229;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Status indicators */
+.severity.critical {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.trend.increasing {
+  color: #dc3545;
+}
+
+.status.warning {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.negative {
+  color: #dc3545;
+}
+
+.quality {
+  color: #28a745;
+}
+
+/* Tech info section */
+.tech-info .tech-details {
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.tech-details p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.tech-details strong {
+  color: #202229;
+}
+
+/* Safety Grade Modal Styles */
+.safety-grade-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10001;
+}
+
+.safety-grade-content {
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.safety-grade-header {
+  background: linear-gradient(135deg, #4156EB, #202229);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.location-info {
+  background-color: #f8faff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #4156EB;
+}
+
+.location-info h4 {
+  margin: 0 0 8px 0;
+  color: #202229;
+}
+
+.coordinates {
+  margin: 0;
+  color: #6c757d;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.overall-grade {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.overall-grade h4 {
+  margin: 0 0 16px 0;
+  color: #202229;
+}
+
+.grade-display {
+  display: inline-block;
+  padding: 20px 40px;
+  border-radius: 50px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.grade-number {
+  font-size: 2em;
+  font-weight: bold;
+  display: block;
+}
+
+.grade-text {
+  font-size: 1.2em;
+  margin-top: 4px;
+}
+
+.detailed-grades {
+  margin-bottom: 24px;
+}
+
+.detailed-grades h4 {
+  margin: 0 0 16px 0;
+  color: #202229;
+  border-bottom: 2px solid #4156EB;
+  padding-bottom: 8px;
+}
+
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.grade-item {
+  text-align: center;
+}
+
+.grade-label {
+  font-size: 0.9em;
+  color: #6c757d;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.grade-value {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin: 0 auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.specific-assessments {
+  margin-bottom: 24px;
+}
+
+.specific-assessments h4 {
+  margin: 0 0 16px 0;
+  color: #202229;
+  border-bottom: 2px solid #4156EB;
+  padding-bottom: 8px;
+}
+
+.assessment-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.assessment-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background-color: #f8faff;
+  border-radius: 8px;
+  border-left: 4px solid #4156EB;
+}
+
+.assessment-icon {
+  font-size: 2em;
+  margin-right: 16px;
+  width: 60px;
+  text-align: center;
+}
+
+.assessment-info {
+  flex: 1;
+}
+
+.assessment-label {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #202229;
+  margin-bottom: 4px;
+}
+
+.assessment-grade {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.grade-legend {
+  background-color: #f8faff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e1e8f5;
+}
+
+.grade-legend h5 {
+  margin: 0 0 12px 0;
+  color: #202229;
+}
+
+.legend-items {
+  display: grid;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.9em;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 12px;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* CCTV 모니터링 스타일 */
+.cctv-monitoring {
+  margin-bottom: 24px;
+}
+
+.cctv-monitoring h4 {
+  margin: 0 0 16px 0;
+  color: #202229;
+  border-bottom: 2px solid #4156EB;
+  padding-bottom: 8px;
+}
+
+.cctv-info {
+  background-color: #f8faff;
+  border-radius: 8px;
+  border: 1px solid #e1e8f5;
+  overflow: hidden;
+}
+
+.cctv-details {
+  padding: 16px;
+}
+
+.cctv-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.cctv-icon {
+  font-size: 2em;
+  margin-right: 16px;
+  width: 60px;
+  text-align: center;
+}
+
+.cctv-content {
+  flex: 1;
+}
+
+.cctv-name {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #202229;
+  margin-bottom: 4px;
+}
+
+.cctv-id {
+  font-family: monospace;
+  color: #6c757d;
+  font-size: 0.9em;
+  margin-bottom: 4px;
+}
+
+.cctv-status {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.cctv-status.status-online {
+  color: #28a745;
+}
+
+.cctv-status.status-offline {
+  color: #dc3545;
+}
+
+.cctv-install {
+  color: #6c757d;
+  font-size: 0.9em;
+}
+
+.cctv-stream {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #e1e8f5;
+}
+
+.stream-info strong {
+  color: #202229;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stream-url {
+  font-family: monospace;
+  font-size: 0.9em;
+  background-color: #f8f9fa;
+  padding: 8px;
+  border-radius: 4px;
+  word-break: break-all;
+  margin-bottom: 12px;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+.stream-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stream-btn {
+  background: linear-gradient(135deg, #4156EB, #202229);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  font-size: 0.9em;
+}
+
+.stream-btn.secondary {
+  background: linear-gradient(135deg, #6c757d, #495057);
+}
+
+.stream-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(65, 86, 235, 0.3);
+}
+
+.stream-btn.secondary:hover {
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* CCTV 플레이어 스타일 */
+.cctv-player {
+  margin-top: 16px;
+  border-top: 1px solid #e1e8f5;
+  padding-top: 16px;
+}
+
+.cctv-video {
+  width: 100%;
+  max-height: 300px;
+  background-color: #000;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.video-error {
+  color: #dc3545;
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.video-error a {
+  color: #4156EB;
+  text-decoration: none;
+}
+
+.video-error a:hover {
+  text-decoration: underline;
+}
+
+.player-info {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.player-info small {
+  color: #6c757d;
+  line-height: 1.4;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sinkhole-modal {
+    max-width: 95vw;
+    margin: 10px;
+  }
+  
+  .data-table {
+    overflow-x: auto;
+  }
+  
+  .data-table table {
+    min-width: 600px;
+  }
+  
+  .safety-grade-content {
+    max-width: 95vw;
+    margin: 10px;
+  }
+  
+  .grades-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grade-display {
+    padding: 16px 24px;
+  }
+  
+  .grade-number {
+    font-size: 1.5em;
+  }
+}
