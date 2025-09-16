@@ -30,6 +30,9 @@
       <li [class.active]="showMenu.includes('landslideMap')">
         <a href="/calamityDept/landslideMap">산사태</a>
       </li>
+      <li [class.active]="showMenu.includes('potholeMap')">
+        <a href="http://dev.iwaz.co.kr:38085/page/ai.do">포트홀 CCTV</a>
+      </li>
     </ul>
   </header>
 
@@ -69,10 +72,11 @@
       <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('사면재해')"><a
           href="#map"><span class="tooltip">사면재해</span></a></button>
       <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('신에너지성장')"><a
-          href="#map"><span class="tooltip">신에너지성장</span></a></button>
-          href="#map"><span class="tooltip">경사면센서</span></a></button>
+        href="#map"><span class="tooltip">신에너지성장</span></a></button>
+<!--      <button *ngIf="showMenu==='landslideMap'" class="region-button-menu" (click)="focusOnRegion('경사면센서')"><a-->
+<!--        href="#map"><span class="tooltip">경사면센서</span></a></button>-->
       <button *ngIf="showMenu==='landslideMap'" class="dept-button-menu" [class.active]="landslide.isPopupVisible" (click)="globalEvtSvc.landslidePopupEvt.emit()"><a
-          href="#map"><span class="tooltip">배수유역분석</span></a></button>
+        href="#map"><span class="tooltip">배수유역분석</span></a></button>
       <!-- <button *ngIf="showMenu==='waterDept'" class="common-button-menu" [class.active]="EmergencyContact.isPopupVisible" (click)="setMenu('popupEmergencyContacts')"><a href="#map"><span
             class="tooltip">비상연락망</span></a></button> -->
     </div>
