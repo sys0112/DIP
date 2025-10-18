@@ -82,7 +82,7 @@ export class NotificationModalComponent implements OnInit {
     };
 
     // 백엔드 서버로 이메일 발송 요청
-    this.http.post<{ message: string }>('/send-emails', emailDataToSend)
+    this.http.post<{ message: string }>('https://dosiwanc.shop:51017/send-emails', emailDataToSend)
       .subscribe({
         next: (response) => {
           alert('메일이 성공적으로 전송되었습니다.');
